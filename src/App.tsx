@@ -13,6 +13,7 @@ import {
   getSet,
   listSets,
   loadDailySet,
+  localDayKey,
 } from "./data/sets";
 import { generatePlayerBanks } from "./questions/index";
 import type { QA as TopicQA } from "./questions/types";
@@ -288,7 +289,9 @@ export default function App() {
   // Why the sign-in sheet is open: custom games need an account.
   const [signInPurpose, setSignInPurpose] = useState<"stats" | "custom">("stats");
 
-  const todayGameNo = useMemo(() => getDailyGameNo(new Date()), []);
+  // State, not a one-off memo: a tab or home-screen app left open overnight
+  // must move on to the new day's game (see the day-change effect below).
+  const [todayGameNo, setTodayGameNo] = useState<number>(() => getDailyGameNo(new Date()));
   const stats = useMemo(() => computeStats(account.results), [account.results]);
   const todayResult = useMemo(
     () => account.results.find((r) => r.gameNo === todayGameNo && r.attempt === 1) ?? null,
@@ -302,29 +305,60 @@ export default function App() {
   // doesn't wait on the network: startDailyGame stays await-free, which iOS
   // needs to treat the audio/mic warm-up as part of the tap. "set_01" only
   // if the build has no dated sets at all.
-  const dailySetIdRef = useRef<string | null>(null);
-  const dailySetLoadRef = useRef<Promise<string> | null>(null);
+  // Both caches are keyed by the local day they were loaded for: the home
+  // screen's "No. N · fecha" is worked out from the clock every time it's
+  // shown, so a set cached on an earlier day would be played under today's
+  // number.
+  const dailySetIdRef = useRef<{ day: string; id: string } | null>(null);
+  const dailySetLoadRef = useRef<{ day: string; promise: Promise<string> } | null>(null);
   const loadTodaysSet = useCallback((): Promise<string> => {
-    if (!dailySetLoadRef.current) {
-      dailySetLoadRef.current = loadDailySet(new Date()).then(
-        (set) => {
-          const id = set?.id ?? "set_01";
-          dailySetIdRef.current = id;
-          // Its audio manifest too, so the first question can use it.
-          void prefetchPregeneratedAudio(id);
-          return id;
-        },
-        (err) => {
-          console.warn("Failed to load today's set:", err);
-          dailySetLoadRef.current = null; // try again on the next tap
-          return "set_01";
-        }
-      );
+    const day = localDayKey(new Date());
+    if (dailySetLoadRef.current?.day !== day) {
+      const load = {
+        day,
+        promise: loadDailySet(new Date()).then(
+          (set) => {
+            const id = set?.id ?? "set_01";
+            dailySetIdRef.current = { day, id };
+            // Its audio manifest too, so the first question can use it.
+            void prefetchPregeneratedAudio(id);
+            return id;
+          },
+          (err) => {
+            console.warn("Failed to load today's set:", err);
+            // Try again on the next tap.
+            if (dailySetLoadRef.current === load) dailySetLoadRef.current = null;
+            return "set_01";
+          }
+        ),
+      };
+      dailySetLoadRef.current = load;
     }
-    return dailySetLoadRef.current;
+    return dailySetLoadRef.current.promise;
   }, []);
+  // Today's set id if it's already loaded, so starting the game needs no await.
+  const loadedTodaysSetId = (): string | null => {
+    const loaded = dailySetIdRef.current;
+    return loaded && loaded.day === localDayKey(new Date()) ? loaded.id : null;
+  };
   useEffect(() => {
     void loadTodaysSet();
+  }, [loadTodaysSet]);
+  // The day can change while the app stays open (most often a phone resuming
+  // a backgrounded tab or home-screen app the next morning): move to the new
+  // day's number and fetch its set before "Juego de hoy" is tapped.
+  useEffect(() => {
+    const refreshDay = () => {
+      if (document.visibilityState !== "visible") return;
+      setTodayGameNo(getDailyGameNo(new Date()));
+      void loadTodaysSet();
+    };
+    document.addEventListener("visibilitychange", refreshDay);
+    window.addEventListener("focus", refreshDay);
+    return () => {
+      document.removeEventListener("visibilitychange", refreshDay);
+      window.removeEventListener("focus", refreshDay);
+    };
   }, [loadTodaysSet]);
   const [subscribeNotice, setSubscribeNotice] = useState<string | null>(null);
 
@@ -3047,7 +3081,8 @@ export default function App() {
 
   async function startDailyGame() {
     // Already loaded on open, so this normally doesn't await (see loadTodaysSet).
-    const dailySetId = dailySetIdRef.current ?? (await loadTodaysSet());
+    // After midnight in a tab that stayed open it's yesterday's, so fetch today's.
+    const dailySetId = loadedTodaysSetId() ?? (await loadTodaysSet());
     // Its pre-generated audio is the voice from here on: no device-voice
     // warm-up below (on iOS 27 any speechSynthesis use upsets the mic).
     if (SINGLE_AUDIO) void loadPregeneratedAudio(dailySetId);
@@ -4024,7 +4059,9 @@ export default function App() {
       ) : null}
 
       {screen === "home" ? (
-        <HomePage 
+        <HomePage
+          // Remount on a new day so its "No. N · fecha" follows the clock.
+          key={todayGameNo}
           onPlayGroup={openCustomGame}
           customNeedsAccount={customNeedsAccount}
           onPlay={startDailyGame}
