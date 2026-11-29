@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-01",
-    "answers": [
-      "Ada Lovelace",
-      "BASIC",
-      "cassette",
-      "DOS",
-      "Enigma",
-      "Fortran",
-      "Git",
-      "headphones",
-      "iPod",
-      "jukebox",
-      "Kraftwerk",
-      "lute",
-      "MIDI",
-      "Napster",
-      "oscillator",
-      "podcast",
-      "quicksort",
-      "router",
-      "synthesizer",
-      "tempo",
-      "USB",
-      "vocoder",
-      "Walkman",
-      "Unix",
-      "Y2K",
-      "Zoom"
-    ]
-  },
-  {
     "date": "2026-10-02",
     "answers": [
       "Andromeda",
@@ -1857,6 +1826,37 @@
       "Phoenix",
       "Yakitori",
       "Zelda"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "answers": [
+      "Art Deco",
+      "Buster Keaton",
+      "Charlie Chaplin",
+      "Diego Rivera",
+      "Ennio Morricone",
+      "Film noir",
+      "Ghibli",
+      "Hitchcock",
+      "Ingmar Bergman",
+      "James Cameron",
+      "Kubrick",
+      "Laurel and Hardy",
+      "Metropolis",
+      "Nosferatu",
+      "Oscars",
+      "Pieta",
+      "Queen",
+      "Rashomon",
+      "Surrealism",
+      "Truffaut",
+      "Un Chien Andalou",
+      "Vaudeville",
+      "Wes Anderson",
+      "Pixar",
+      "Yakuza",
+      "Zeffirelli"
     ]
   }
 ]

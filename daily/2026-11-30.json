@@ -1,0 +1,168 @@
+{
+  "id": "set-2026-11-30",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Style of the 1920s-30s known for geometric forms and chrome",
+      "answer": "Art Deco"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Silent-era comedian known as 'The Great Stone Face'",
+      "answer": "Buster Keaton"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Silent film legend who wrote, directed, and starred as the Tramp",
+      "answer": "Charlie Chaplin",
+      "alt": [
+        "Chaplin",
+        "Charles Chaplin"
+      ]
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Mexican muralist and husband of Frida Kahlo",
+      "answer": "Diego Rivera"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Italian composer famed for The Good, the Bad and the Ugly score",
+      "answer": "Ennio Morricone"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Shadow-soaked crime style of 1940s-50s Hollywood with fatalism and femmes fatales",
+      "answer": "Film noir"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Japanese animation house co-founded by Hayao Miyazaki",
+      "answer": "Ghibli"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Director nicknamed the Master of Suspense",
+      "answer": "Hitchcock"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Swedish auteur of The Seventh Seal",
+      "answer": "Ingmar Bergman"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Canadian filmmaker who directed Titanic and Avatar",
+      "answer": "James Cameron"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Director of 2001: A Space Odyssey",
+      "answer": "Kubrick"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Comedy duo behind Sons of the Desert",
+      "answer": "Laurel and Hardy"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "1927 silent sci-fi classic by Fritz Lang",
+      "answer": "Metropolis"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "1922 German Expressionist vampire film",
+      "answer": "Nosferatu"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Colloquial name for the annual awards presented by the Academy of Motion Picture Arts and Sciences",
+      "answer": "Oscars"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Michelangelo's marble sculpture of Mary cradling Jesus",
+      "answer": "Pieta",
+      "alt": [
+        "Pietà"
+      ]
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "British rock band fronted by Freddie Mercury",
+      "answer": "Queen"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "1950 film famous for its multiple conflicting testimonies",
+      "answer": "Rashomon"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Art movement of dream imagery championed by André Breton",
+      "answer": "Surrealism"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "French New Wave director of The 400 Blows",
+      "answer": "Truffaut"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "1929 Surrealist short by Luis Buñuel and Salvador Dalí",
+      "answer": "Un Chien Andalou"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Popular theatrical variety entertainment in early 20th-century America",
+      "answer": "Vaudeville"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Filmmaker known for The Grand Budapest Hotel and symmetrical frames",
+      "answer": "Wes Anderson"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Animation studio behind Toy Story and Coco",
+      "answer": "Pixar"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Japanese organized crime syndicate often depicted in cinema",
+      "answer": "Yakuza"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Italian director of Romeo and Juliet (1968)",
+      "answer": "Zeffirelli"
+    }
+  ]
+}
