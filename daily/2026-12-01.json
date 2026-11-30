@@ -1,0 +1,180 @@
+{
+  "id": "set-2026-12-01",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Cold-blooded vertebrate that typically begins life in water and later lives on land.",
+      "answer": "amphibian"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Team sport invented by James Naismith in 1891.",
+      "answer": "basketball"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Organelle where photosynthesis occurs in plant cells.",
+      "answer": "chloroplast"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Allied invasion of Normandy on June 6, 1944.",
+      "answer": "D-Day",
+      "alt": [
+        "D Day"
+      ]
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Scientific term for a red blood cell.",
+      "answer": "erythrocyte"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "In racket sports, basic stroke hit with the palm facing the direction of the shot.",
+      "answer": "forehand"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Tallest living land animal native to Africa.",
+      "answer": "giraffe"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "State of prolonged torpor used by some animals to survive winter.",
+      "answer": "hibernation"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Term for the political boundary dividing Europe during the Cold War.",
+      "answer": "Iron Curtain"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Radical political club that led the Reign of Terror during the French Revolution.",
+      "answer": "Jacobins",
+      "alt": [
+        "Jacobin Club"
+      ]
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Mitochondrial pathway that oxidizes acetyl-CoA and produces NADH, FADH2, and CO2.",
+      "answer": "Krebs cycle"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Track and field event where athletes sprint down a runway and leap into a sand pit.",
+      "answer": "long jump"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "1215 charter that limited the power of the English king.",
+      "answer": "Magna Carta"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Membrane-bound structure in eukaryotic cells that houses most genetic material.",
+      "answer": "nucleus"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Mid-19th-century conflicts between Britain and China over trade and sovereignty.",
+      "answer": "Opium Wars"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Gland that produces insulin and digestive enzymes, located behind the stomach.",
+      "answer": "pancreas"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "China’s first emperor who unified the Warring States and began construction of the Great Wall.",
+      "answer": "Qin Shi Huang",
+      "alt": [
+        "Qin Shihuang",
+        "Qin Shi Huangdi"
+      ]
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Track event in which team members take turns running segments while passing a baton.",
+      "answer": "relay",
+      "alt": [
+        "relay race"
+      ]
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Prehistoric stone circle on Salisbury Plain in England.",
+      "answer": "Stonehenge"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Narrow pass where Leonidas and his Spartan force resisted a Persian army in 480 BCE.",
+      "answer": "Thermopylae",
+      "alt": [
+        "Thermopylai"
+      ]
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Nitrogenous waste excreted by birds and many reptiles, less soluble than urea.",
+      "answer": "uric acid"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Title for a monarch’s representative governing a colony, notably in British India.",
+      "answer": "viceroy"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "1970s American political scandal that led to a president’s resignation.",
+      "answer": "Watergate",
+      "alt": [
+        "Watergate scandal"
+      ]
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Plant hormone that promotes cell elongation and directs phototropism.",
+      "answer": "auxin"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "1945 meeting of Roosevelt, Churchill, and Stalin to plan the postwar order in Europe.",
+      "answer": "Yalta Conference"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Chinese mariner and admiral who led treasure voyages across the Indian Ocean in the 15th century.",
+      "answer": "Zheng He"
+    }
+  ]
+}
