@@ -1,0 +1,168 @@
+{
+  "id": "set-2026-12-02",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Cambodian temple complex built by the Khmer Empire.",
+      "answer": "Angkor Wat"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Capital city formed from Buda and Pest on the Danube.",
+      "answer": "Budapest"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Caribbean island nation with Havana as its capital.",
+      "answer": "Cuba"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Horn of Africa country with capital of the same name.",
+      "answer": "Djibouti"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "African country formerly known as Abyssinia, capital Addis Ababa.",
+      "answer": "Ethiopia"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Italian city on the Arno, cradle of the Renaissance.",
+      "answer": "Florence"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Major British music event held near Worthy Farm in Somerset.",
+      "answer": "Glastonbury Festival",
+      "alt": [
+        "Glastonbury"
+      ]
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Central European country whose language is Uralic.",
+      "answer": "Hungary"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "North Atlantic island nation known for geysers and a capital called Reykjavik.",
+      "answer": "Iceland"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Caribbean nation whose capital is Kingston.",
+      "answer": "Jamaica"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "East African country famed for the Maasai Mara and Rift Valley.",
+      "answer": "Kenya"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "South American capital on the Pacific with colonial Plaza Mayor.",
+      "answer": "Lima"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "European capital home to the Prado Museum and the Manzanares River.",
+      "answer": "Madrid"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Scandinavian kingdom with deep fjords and capital at Oslo.",
+      "answer": "Norway"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Capital of Canada where Parliament Hill overlooks the Rideau Canal.",
+      "answer": "Ottawa"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Iberian nation bordering Spain, birthplace of fado and explorers like Vasco da Gama.",
+      "answer": "Portugal"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Andean capital near the equator at about 2,850 meters elevation.",
+      "answer": "Quito"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Italian capital built on seven hills along the Tiber.",
+      "answer": "Rome"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Capital of South Korea bisected by the Han River.",
+      "answer": "Seoul"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Marble mausoleum in Agra commissioned by Shah Jahan.",
+      "answer": "Taj Mahal"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Sovereign state comprising England, Scotland, Wales, and Northern Ireland.",
+      "answer": "United Kingdom",
+      "alt": [
+        "UK",
+        "U.K."
+      ]
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Grand royal palace near Paris built for Louis XIV and the site of a 1919 peace treaty.",
+      "answer": "Versailles"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Capital of New Zealand at the southern tip of the North Island.",
+      "answer": "Wellington"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Country between the United States and Guatemala with coasts on both the Gulf and the Pacific.",
+      "answer": "Mexico"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Arabian Peninsula nation whose historic capital is Sana'a.",
+      "answer": "Yemen"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Tanzanian archipelago in the Indian Ocean known for Stone Town.",
+      "answer": "Zanzibar"
+    }
+  ]
+}
