@@ -1,0 +1,168 @@
+{
+  "id": "set-2026-12-03",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Google's mobile operating system.",
+      "answer": "Android"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Tennis stroke hit across the body with the non-dominant side leading.",
+      "answer": "Backhand"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Threadlike DNA-bearing structure in a cell nucleus.",
+      "answer": "Chromosome"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Organized collection of structured information queried by SQL.",
+      "answer": "Database"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Thermodynamic measure of disorder in a system.",
+      "answer": "Entropy"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Swimming event category allowing any stroke, typically the front crawl.",
+      "answer": "Freestyle"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Spinning device that maintains orientation using angular momentum, used in IMUs.",
+      "answer": "Gyroscope"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Lightest chemical element, atomic number 1.",
+      "answer": "Hydrogen"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Programming tool that executes code line by line at runtime.",
+      "answer": "Interpreter"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Largest planet in the Solar System.",
+      "answer": "Jupiter"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Branch of mechanics describing motion without considering forces.",
+      "answer": "Kinematics"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Portable personal computer with a clamshell form factor.",
+      "answer": "Laptop"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Device that converts digital data to analog signals and back for internet access.",
+      "answer": "Modem"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "SI unit of force.",
+      "answer": "Newton"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Instrument that displays electrical signal voltage as a moving trace.",
+      "answer": "Oscilloscope"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Elementary particle that mediates the electromagnetic force.",
+      "answer": "Photon"
+    },
+    {
+      "letter": "Q",
+      "mode": "contains",
+      "question": "Number of wave cycles per second.",
+      "answer": "Frequency"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Electronic component that limits current, rated in ohms.",
+      "answer": "Resistor"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Action that starts play in tennis, volleyball, or table tennis.",
+      "answer": "Serve"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Optical instrument for observing distant astronomical objects.",
+      "answer": "Telescope"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Standard connector and protocol for attaching peripherals to computers.",
+      "answer": "USB",
+      "alt": [
+        "Universal Serial Bus"
+      ]
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Speed in a specified direction.",
+      "answer": "Velocity"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Wireless networking standard based on IEEE 802.11.",
+      "answer": "Wi-Fi",
+      "alt": [
+        "wifi",
+        "wi fi"
+      ]
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Planet that orbits a star other than the Sun.",
+      "answer": "Exoplanet"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Lanthanide element with symbol Yb and atomic number 70.",
+      "answer": "Ytterbium"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Data size equal to one sextillion bytes (10^21).",
+      "answer": "Zettabyte"
+    }
+  ]
+}
