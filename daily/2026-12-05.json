@@ -1,0 +1,170 @@
+{
+  "id": "set-2026-12-05",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Insect-eating African hyena relative with a mane and slender snout.",
+      "answer": "aardwolf"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Wailing spirit of Irish lore whose cry foretells death.",
+      "answer": "banshee"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Medium-sized wild cat known for long black ear tufts, native to Africa and Asia.",
+      "answer": "caracal"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Software tool that lets programmers step through code and inspect variables.",
+      "answer": "debugger"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Large flightless bird native to Australia, second in height only to the ostrich.",
+      "answer": "emu"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Cat-like carnivore of Madagascar that preys on lemurs.",
+      "answer": "fossa"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Distributed version control system popular with developers.",
+      "answer": "git"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Mischievous household spirit in English folklore, often helpful but easily offended.",
+      "answer": "hobgoblin"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Large herbivorous lizard common in tropical Americas, famed for its dewlap and crest.",
+      "answer": "iguana"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Supernatural beings from Arabian tradition, often made of smokeless fire.",
+      "answer": "jinn",
+      "alt": [
+        "djinn"
+      ]
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Leaf-eating marsupial that sleeps up to 20 hours a day in eucalyptus trees.",
+      "answer": "koala"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Short-tailed wild cat with tufted ears found in northern forests.",
+      "answer": "lynx"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Tiny New World monkey with claw-like nails, often seen with twin births.",
+      "answer": "marmoset"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Arctic whale nicknamed the sea unicorn for its long spiral tusk.",
+      "answer": "narwhal"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Nocturnal raptor with forward-facing eyes and a facial disk for directing sound.",
+      "answer": "owl"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Large cat also called a cougar or mountain lion, widespread in the Americas.",
+      "answer": "puma"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Mythical hooved creature from Chinese lore, often seen as an omen of serenity.",
+      "answer": "qilin",
+      "alt": [
+        "kirin"
+      ]
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Nocturnal North American mammal known for a masked face and dexterous paws.",
+      "answer": "raccoon"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Shape-shifting being from Scottish tales that can shed a seal skin to become human.",
+      "answer": "selkie"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Semiconductor device that amplifies or switches electronic signals.",
+      "answer": "transistor"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Water spirit from European lore, akin to a mermaid but typically without a tail.",
+      "answer": "undine"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Scavenging bird of prey with a bald head adapted for hygiene.",
+      "answer": "vulture"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Cannibalistic spirit of Algonquian legend associated with winter and insatiable hunger.",
+      "answer": "wendigo"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Open-source operating system kernel that powers many servers, desktops, and phones.",
+      "answer": "Linux"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Ape-like cryptid said to roam the snowy Himalayas.",
+      "answer": "yeti"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Low-power wireless mesh protocol based on IEEE 802.15.4 used in smart-home devices.",
+      "answer": "Zigbee",
+      "alt": [
+        "ZigBee"
+      ]
+    }
+  ]
+}
