@@ -1,0 +1,182 @@
+{
+  "id": "set-2026-12-06",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Creamy fruit central to guacamole.",
+      "answer": "Avocado"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Layered pastry of filo, nuts, and syrup from the Eastern Mediterranean.",
+      "answer": "Baklava"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Capital of Egypt.",
+      "answer": "Cairo"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Landform where a river meets the sea, built by sediment deposition.",
+      "answer": "Delta"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Capital of Scotland.",
+      "answer": "Edinburgh"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Deep-fried chickpea or fava patties common in Middle Eastern cuisine.",
+      "answer": "Falafel"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Sacred river flowing through Varanasi.",
+      "answer": "Ganges",
+      "alt": [
+        "Ganga"
+      ]
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Levantine dip made from blended chickpeas, tahini, lemon, and garlic.",
+      "answer": "Hummus"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Country formerly known as Persia.",
+      "answer": "Iran"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "West African one-pot rice dish often cooked with tomatoes and spices.",
+      "answer": "Jollof rice",
+      "alt": [
+        "Jollof"
+      ]
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Spicy fermented cabbage staple of Korean cuisine.",
+      "answer": "Kimchi",
+      "alt": [
+        "Kimchee"
+      ]
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "French city at the confluence of the Rhône and Saône.",
+      "answer": "Lyon"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Baked Greek casserole with eggplant and minced meat topped with béchamel.",
+      "answer": "Moussaka"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Edible seaweed sheets used to wrap sushi.",
+      "answer": "Nori"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Egg dish cooked in a frying pan, often folded around fillings.",
+      "answer": "Omelette",
+      "alt": [
+        "Omelet"
+      ]
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Hard cow's-milk cheese from Parma and Reggio Emilia, often grated over pasta.",
+      "answer": "Parmesan",
+      "alt": [
+        "Parmigiano-Reggiano",
+        "Parmigiano Reggiano"
+      ]
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Savory custard pie baked in a pastry crust, often with cheese and vegetables.",
+      "answer": "Quiche"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "East African country nicknamed the Land of a Thousand Hills.",
+      "answer": "Rwanda"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Largest hot desert in the world.",
+      "answer": "Sahara"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Italian dessert of coffee-soaked ladyfingers layered with mascarpone.",
+      "answer": "Tiramisu"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Fifth basic taste often described as savory.",
+      "answer": "Umami"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Goan curry known for its spicy, tangy flavor.",
+      "answer": "Vindaloo"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Pungent green paste served with sushi, made from Japanese horseradish.",
+      "answer": "Wasabi"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Capital of the country between the U.S. and Central America.",
+      "answer": "Mexico City",
+      "alt": [
+        "Ciudad de Mexico",
+        "Ciudad de México",
+        "CDMX"
+      ]
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Starchy tuber often confused with sweet potato in the U.S.",
+      "answer": "Yam"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Tube-shaped Italian pasta often baked in casseroles.",
+      "answer": "Ziti"
+    }
+  ]
+}
