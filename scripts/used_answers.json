@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-07",
-    "game_no": 280,
-    "answers": [
-      "Aquelarre",
-      "Berimbau",
-      "Catión",
-      "Dolina",
-      "Estambre",
-      "Fiyi",
-      "Gaucho",
-      "Hipótesis",
-      "Ictus",
-      "Jamaica",
-      "Lóbulo",
-      "Micelio",
-      "Nigeria",
-      "Doñana",
-      "Ofrenda",
-      "Pandereta",
-      "Queimada",
-      "Ruanda",
-      "Soluto",
-      "Tiple",
-      "Úvula",
-      "Viena",
-      "Xalapa",
-      "Yaundé",
-      "Zambra"
-    ]
-  },
-  {
     "date": "2026-10-08",
     "game_no": 281,
     "answers": [
@@ -1857,6 +1826,37 @@
       "exoesqueleto",
       "Ymir",
       "Zaurak"
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "game_no": 340,
+    "answers": [
+      "Albéniz",
+      "Barça",
+      "copla",
+      "diana",
+      "Ecuador",
+      "flecha",
+      "góspel",
+      "Huesca",
+      "penalti",
+      "Jura",
+      "lambada",
+      "milonga",
+      "Nadal",
+      "Ñuble",
+      "Osasuna",
+      "petenera",
+      "Quindío",
+      "rumba",
+      "seguidilla",
+      "tenis",
+      "Ubrique",
+      "Villarreal",
+      "Extremoduro",
+      "Yopal",
+      "zorzal"
     ]
   }
 ]
