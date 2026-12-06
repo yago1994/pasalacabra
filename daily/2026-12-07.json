@@ -1,0 +1,188 @@
+{
+  "id": "set-2026-12-07",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Armor-plated mammal; nine-banded species ranges into Texas.",
+      "answer": "Armadillo"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Fuzzy, loud-buzzing pollinator that nests underground in small colonies.",
+      "answer": "Bumblebee",
+      "alt": [
+        "bumble bee",
+        "bumble-bee"
+      ]
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Southeast Asian country with capital Phnom Penh and famed temple complex at Angkor.",
+      "answer": "Cambodia"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Wild canid of Australia known for opportunistic packs and ties to Fraser Island.",
+      "answer": "Dingo"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Spiny monotreme of Australia and New Guinea that uses a long tongue to eat ants.",
+      "answer": "Echidna"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Steep-sided coastal inlet carved by glaciers, common along Norway’s coastline.",
+      "answer": "Fjord",
+      "alt": [
+        "Fiord"
+      ]
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Pacific archipelago that inspired Darwin’s work on finches and giant tortoises.",
+      "answer": "Galapagos Islands",
+      "alt": [
+        "Galápagos Islands",
+        "Galapagos",
+        "Galápagos"
+      ]
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Central American nation with Caribbean and Pacific coasts; capital is Tegucigalpa.",
+      "answer": "Honduras"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Narrow strip of land connecting two larger landmasses, with water on both sides.",
+      "answer": "Isthmus"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Middle Eastern country bordered by Israel, Syria, Iraq, and Saudi Arabia; capital Amman.",
+      "answer": "Jordan"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Large brown seaweed forming dense underwater forests that shelter sea otters.",
+      "answer": "Kelp"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Primates endemic to Madagascar, including the ring-tailed species.",
+      "answer": "Lemur",
+      "alt": [
+        "Lemurs"
+      ]
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Largest deer species, with palmate antlers on males; called elk in Europe.",
+      "answer": "Moose"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Capital city of Kenya located on the Athi Plains near the Ngong Hills.",
+      "answer": "Nairobi"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Fish-eating raptor with reversible outer toes, often seen diving feet-first.",
+      "answer": "Osprey"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Vast temperate grasslands spanning Argentina and Uruguay.",
+      "answer": "Pampas"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Small marsupial nicknamed the \"smiling\" animal, native to Rottnest Island near Perth.",
+      "answer": "Quokka"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Pit viper whose tail segments produce a characteristic buzzing warning.",
+      "answer": "Rattlesnake"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Tropical grassland biome with seasonal rains and scattered trees, typical of East Africa.",
+      "answer": "Savanna",
+      "alt": [
+        "Savannah"
+      ]
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Nocturnal primate with enormous eyes, native to islands of Southeast Asia.",
+      "answer": "Tarsier"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Range forming part of the traditional boundary between Europe and Asia.",
+      "answer": "Ural Mountains",
+      "alt": [
+        "Urals"
+      ]
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Wild Andean camelid prized for ultrafine wool; ancestor of the domesticated alpaca.",
+      "answer": "Vicuna",
+      "alt": [
+        "Vicuña"
+      ]
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Dry desert valley or riverbed that flows only after rare rainfall.",
+      "answer": "Wadi"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "African bird that perches on large mammals and feeds on ticks.",
+      "answer": "Oxpecker"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "U.S. national park spanning Wyoming, Montana, and Idaho, famous for Old Faithful geyser.",
+      "answer": "Yellowstone",
+      "alt": [
+        "Yellowstone National Park"
+      ]
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Burrowing rodent of northern Asia that resembles a mole rat and lives in alpine meadows.",
+      "answer": "Zokor"
+    }
+  ]
+}

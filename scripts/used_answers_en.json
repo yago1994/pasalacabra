@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-07",
-    "answers": [
-      "archery",
-      "Baba Yaga",
-      "comet",
-      "dragon",
-      "epee",
-      "field goal",
-      "galaxy",
-      "Headless Horseman",
-      "Io",
-      "javelin",
-      "karate",
-      "Lyra",
-      "meteor",
-      "netball",
-      "Olympus Mons",
-      "penalty kick",
-      "quiver",
-      "Robin Hood",
-      "sprint",
-      "triathlon",
-      "umpire",
-      "volleyball",
-      "winger",
-      "expected goals",
-      "yellow card",
-      "zamboni"
-    ]
-  },
-  {
     "date": "2026-10-08",
     "answers": [
       "Apple",
@@ -1857,6 +1826,37 @@
       "Mexico City",
       "Yam",
       "Ziti"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "answers": [
+      "Armadillo",
+      "Bumblebee",
+      "Cambodia",
+      "Dingo",
+      "Echidna",
+      "Fjord",
+      "Galapagos Islands",
+      "Honduras",
+      "Isthmus",
+      "Jordan",
+      "Kelp",
+      "Lemur",
+      "Moose",
+      "Nairobi",
+      "Osprey",
+      "Pampas",
+      "Quokka",
+      "Rattlesnake",
+      "Savanna",
+      "Tarsier",
+      "Ural Mountains",
+      "Vicuna",
+      "Wadi",
+      "Oxpecker",
+      "Yellowstone",
+      "Zokor"
     ]
   }
 ]
