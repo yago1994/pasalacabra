@@ -1,0 +1,182 @@
+{
+  "id": "set-2026-12-08",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Nearest spiral galaxy to the Milky Way",
+      "answer": "Andromeda Galaxy",
+      "alt": [
+        "M31",
+        "Messier 31",
+        "The Andromeda Galaxy"
+      ]
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Composer of the Brandenburg Concertos",
+      "answer": "Bach",
+      "alt": [
+        "Johann Sebastian Bach",
+        "J. S. Bach"
+      ]
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Philosophical satire by Voltaire featuring Pangloss",
+      "answer": "Candide"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Smaller, outer moon of Mars",
+      "answer": "Deimos"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Novel about a matchmaking young woman in Highbury by Jane Austen",
+      "answer": "Emma"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Notation mark indicating a note should be held longer than its value",
+      "answer": "Fermata"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Largest moon in the Solar System",
+      "answer": "Ganymede"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Free-reed mouth instrument also called a mouth organ",
+      "answer": "Harmonica"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Volcanically active Galilean moon of Jupiter",
+      "answer": "Io"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "NASA spacecraft that entered Jupiter orbit in 2016",
+      "answer": "Juno"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Pioneering German electronic group behind Autobahn",
+      "answer": "Kraftwerk"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Novel by Nabokov narrated by Humbert Humbert",
+      "answer": "Lolita"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Saturn moon with a huge crater nicknamed Herschel that gives it a 'Death Star' look",
+      "answer": "Mimas"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Sudden brightening of a star due to surface nuclear runaways in a binary system",
+      "answer": "Nova"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Epic poem attributed to Homer about a long journey home",
+      "answer": "Odyssey",
+      "alt": [
+        "The Odyssey"
+      ]
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Rapidly rotating neutron star that emits beams of radiation",
+      "answer": "Pulsar"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "American term for a crotchet in musical notation",
+      "answer": "Quarter note"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Blue supergiant marking Orion's left foot",
+      "answer": "Rigel"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Brightest star in the night sky, in Canis Major",
+      "answer": "Sirius",
+      "alt": [
+        "Dog Star"
+      ]
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Largest moon of Neptune, with a retrograde orbit",
+      "answer": "Triton"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Constellation containing the Big Dipper asterism",
+      "answer": "Ursa Major",
+      "alt": [
+        "Great Bear"
+      ]
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Italian composer of Aida",
+      "answer": "Verdi",
+      "alt": [
+        "Giuseppe Verdi"
+      ]
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Novel by Emily Brontë set on the Yorkshire moors",
+      "answer": "Wuthering Heights"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Musical mode with a major scale and lowered seventh degree",
+      "answer": "Mixolydian"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Icy irregular moon of Saturn named after a Norse giant",
+      "answer": "Ymir"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Point in the sky directly overhead an observer",
+      "answer": "Zenith"
+    }
+  ]
+}
