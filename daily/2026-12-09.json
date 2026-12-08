@@ -1,0 +1,177 @@
+{
+  "id": "set-2026-12-09",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Landlocked South Caucasus nation between Turkey and Azerbaijan.",
+      "answer": "Armenia"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Largest country in South America by area and population.",
+      "answer": "Brazil"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Fastest land animal, capable of short sprints up to about 100 km/h.",
+      "answer": "Cheetah"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Capital city of the Republic of Ireland on the River Liffey.",
+      "answer": "Dublin"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Baltic nation whose capital is Tallinn.",
+      "answer": "Estonia"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Southeastern U.S. state known as the Sunshine State with capital Tallahassee.",
+      "answer": "Florida"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "World's largest island, an autonomous territory within the Kingdom of Denmark.",
+      "answer": "Greenland",
+      "alt": [
+        "Kalaallit Nunaat"
+      ]
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Capital city of Cuba famous for its Malecon and classic cars.",
+      "answer": "Havana"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Indigenous Arctic people of Greenland, Canada, and Alaska.",
+      "answer": "Inuit"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Major Red Sea port city in Saudi Arabia, gateway for pilgrims to Mecca.",
+      "answer": "Jeddah",
+      "alt": [
+        "Jiddah",
+        "Jidda"
+      ]
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Landlocked Central Asian country with capital Bishkek and Tian Shan mountains.",
+      "answer": "Kyrgyzstan",
+      "alt": [
+        "Kyrgyz Republic"
+      ]
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Middle Eastern country on the Mediterranean with capital Beirut and famous cedars.",
+      "answer": "Lebanon"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Indian Ocean island nation of atolls famed for overwater bungalows.",
+      "answer": "Maldives"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Low-lying European country known for tulips, windmills, and canals; capital Amsterdam.",
+      "answer": "Netherlands",
+      "alt": [
+        "Holland"
+      ]
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Japan's second-largest metropolitan area on Honshu, famous for street food like takoyaki.",
+      "answer": "Osaka"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Landlocked South American country where Spanish and Guarani are the two official languages.",
+      "answer": "Paraguay"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Direction that Muslims face during prayer toward the Kaaba.",
+      "answer": "Qibla",
+      "alt": [
+        "Qiblah"
+      ]
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Capital city of Saudi Arabia located on the Najd plateau.",
+      "answer": "Riyadh"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "European country on the Iberian Peninsula with capital Madrid.",
+      "answer": "Spain"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "East African nation home to Mount Kilimanjaro and Serengeti National Park.",
+      "answer": "Tanzania"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Central Asian country with Silk Road cities like Samarkand and Bukhara.",
+      "answer": "Uzbekistan"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Canadian Pacific coast city that hosted the 2010 Winter Olympics.",
+      "answer": "Vancouver"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Capital of Hubei province at the confluence of the Yangtze and Han rivers.",
+      "answer": "Wuhan"
+    },
+    {
+      "letter": "X",
+      "mode": "starts",
+      "question": "Bantu ethnic group and language of South Africa known for click consonants.",
+      "answer": "Xhosa"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Historic walled city in northern England famous for the Shambles and a great Gothic Minster.",
+      "answer": "York"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Coastal province in eastern China with capital Hangzhou.",
+      "answer": "Zhejiang"
+    }
+  ]
+}

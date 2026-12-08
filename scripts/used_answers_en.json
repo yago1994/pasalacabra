@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-09",
-    "answers": [
-      "aria",
-      "Beethoven",
-      "chiaroscuro",
-      "djembe",
-      "etude",
-      "fugue",
-      "Gregorian chant",
-      "Haydn",
-      "intermezzo",
-      "jota",
-      "klezmer",
-      "libretto",
-      "mosaic",
-      "nocturne",
-      "oratorio",
-      "Paganini",
-      "quena",
-      "rococo",
-      "symphony",
-      "timbre",
-      "uilleann pipes",
-      "virtuoso",
-      "Wagner",
-      "saxophone",
-      "yodeling",
-      "zouk"
-    ]
-  },
-  {
     "date": "2026-10-10",
     "answers": [
       "Artemis",
@@ -1857,6 +1826,37 @@
       "Mixolydian",
       "Ymir",
       "Zenith"
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "answers": [
+      "Armenia",
+      "Brazil",
+      "Cheetah",
+      "Dublin",
+      "Estonia",
+      "Florida",
+      "Greenland",
+      "Havana",
+      "Inuit",
+      "Jeddah",
+      "Kyrgyzstan",
+      "Lebanon",
+      "Maldives",
+      "Netherlands",
+      "Osaka",
+      "Paraguay",
+      "Qibla",
+      "Riyadh",
+      "Spain",
+      "Tanzania",
+      "Uzbekistan",
+      "Vancouver",
+      "Wuhan",
+      "Xhosa",
+      "York",
+      "Zhejiang"
     ]
   }
 ]
