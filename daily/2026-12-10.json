@@ -1,0 +1,180 @@
+{
+  "id": "set-2026-12-10",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Bellows-driven free-reed instrument with piano-style keyboard, iconic in polka and Cajun music.",
+      "answer": "accordion"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Old English hero who defeats the monster Grendel.",
+      "answer": "Beowulf"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Afro-Caribbean music from Trinidad known for witty, topical lyrics.",
+      "answer": "calypso"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Dog breed nicknamed the sausage dog, developed in Germany for badger hunting.",
+      "answer": "dachshund"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Long narrative poem celebrating heroic deeds.",
+      "answer": "epic"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Spanish art form combining guitar, passionate song, and percussive dance from Andalusia.",
+      "answer": "flamenco"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Javanese and Balinese ensemble music featuring metallophones, gongs, and drums.",
+      "answer": "gamelan"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Japanese poetic form structured in lines of 5, 7, and 5 syllables.",
+      "answer": "haiku"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Japanese art of formal flower arranging.",
+      "answer": "ikebana"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Coin-operated machine that plays selected songs in diners and bars.",
+      "answer": "jukebox"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Beat Generation author of On the Road.",
+      "answer": "Kerouac",
+      "alt": [
+        "Jack Kerouac"
+      ]
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Ancient Greek stringed instrument closely associated with Apollo.",
+      "answer": "lyre"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Heian-period author of The Tale of Genji.",
+      "answer": "Murasaki Shikibu",
+      "alt": [
+        "Lady Murasaki"
+      ]
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Classical Japanese masked drama with minimal sets and highly stylized movement.",
+      "answer": "Noh",
+      "alt": [
+        "Nō"
+      ]
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Author of 1984 and Animal Farm.",
+      "answer": "Orwell",
+      "alt": [
+        "George Orwell"
+      ]
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Fine wool shawl traditionally woven in Kashmir.",
+      "answer": "pashmina"
+    },
+    {
+      "letter": "Q",
+      "mode": "contains",
+      "question": "Blue sheep's milk cheese from southern France aged in limestone caves.",
+      "answer": "roquefort"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Epic Sanskrit poem recounting Rama's quest to rescue Sita.",
+      "answer": "Ramayana"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Pen name of the author of The Cat in the Hat.",
+      "answer": "Seuss",
+      "alt": [
+        "Dr. Seuss",
+        "Theodor Geisel"
+      ]
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Herbivore with a flexible, prehensile snout found in Central and South America and Southeast Asia.",
+      "answer": "tapir"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Amazonian monkey with a bald face and bright red head.",
+      "answer": "uakari"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Ancient Sanskrit scriptures that form the foundation of Hindu ritual and philosophy.",
+      "answer": "Vedas"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Small to medium-sized macropod native to Australia, related to kangaroos.",
+      "answer": "wallaby"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Single-reed woodwind invented by Adolphe Sax.",
+      "answer": "saxophone"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Alpine singing style featuring rapid shifts between chest voice and falsetto.",
+      "answer": "yodeling",
+      "alt": [
+        "yodel"
+      ]
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Chief deity of ancient Greek mythology, wielder of the thunderbolt.",
+      "answer": "Zeus"
+    }
+  ]
+}
