@@ -42,6 +42,7 @@ START_DATE = date(2026, 1, 1)
 DEFAULT_SETS_DIR = os.getenv("SETS_DIR", "daily/es")
 MODEL = os.getenv("OPENAI_MODEL", "gpt-5")
 MAX_PASSES = 3  # generate -> AI validate/fix -> re-validate
+MAX_REPAIRS = 3  # rounds of "rewrite just these letters" before starting over
 DEFAULT_BANK_PATH = os.getenv("BANK_PATH", "scripts/used_answers.json")
 BANK_MAX_ENTRIES = 60
 
@@ -95,20 +96,6 @@ def slug_for_topic(value: str) -> str:
     raise ValueError(f"Unknown topic: {value}")
 
 
-def normalize_topics(obj: dict, topics: List[str]) -> None:
-    """Rewrite every question's topic to its slug, in place."""
-    allowed = {TOPIC_SLUGS[t] for t in topics}
-    for q in obj.get("questions", []):
-        if not isinstance(q, dict):
-            raise ValueError("Each question entry must be an object")
-        slug = slug_for_topic(q.get("topic"))
-        if slug not in allowed:
-            raise ValueError(
-                f"Topic '{slug}' is not one of today's topics ({', '.join(sorted(allowed))})"
-            )
-        q["topic"] = slug
-
-
 def enforce_letter_constraint(letter: str, question: str, answer: str) -> None:
     q = question.strip()
     a = answer.strip()
@@ -142,7 +129,14 @@ def enforce_answer_not_in_question(question: str, answer: str) -> None:
         raise ValueError("Answer must not be contained in the question.")
 
 
-def validate_set(obj: dict, topics: List[str]) -> None:
+def answer_key(answer: str) -> str:
+    return normalize_for_letter_check(answer).strip().lower()
+
+
+def check_structure(obj: dict) -> None:
+    """Set-level shape. A failure here means the whole set has to be redone."""
+    if not isinstance(obj, dict):
+        raise ValueError("Expected a JSON object")
     if obj.get("id") != "set_01":
         raise ValueError("Expected id 'set_01'")
 
@@ -153,48 +147,71 @@ def validate_set(obj: dict, topics: List[str]) -> None:
     qs = obj.get("questions")
     if not isinstance(qs, list) or len(qs) != len(LETTERS):
         raise ValueError(f"Expected questions length {len(LETTERS)}")
+    if not all(isinstance(q, dict) for q in qs):
+        raise ValueError("Each question entry must be an object")
 
     letters = [q.get("letter") for q in qs]
     if letters != LETTERS:
         raise ValueError(f"Letters mismatch. Got {letters}")
 
-    seen_answers = set()
-    for q in qs:
-        if not isinstance(q, dict):
-            raise ValueError("Each question entry must be an object")
-        letter = q.get("letter")
-        question = q.get("question")
-        answer = q.get("answer")
-        if not isinstance(question, str) or not isinstance(answer, str) or not isinstance(letter, str):
-            raise ValueError("Each entry must have string letter/question/answer")
 
-        topic = q.get("topic")
-        if topic not in {TOPIC_SLUGS[t] for t in topics}:
-            raise ValueError(f"Entry {letter} has a missing or off-list topic: {topic}")
+def entry_problems(obj: dict, topics: List[str], excluded: set) -> dict:
+    """Letter -> what is wrong with that entry. Each one can be fixed on its own.
 
-        ans_key = normalize_for_letter_check(answer).strip().lower()
-        if ans_key in seen_answers:
-            raise ValueError(f"Duplicate answer detected: {answer}")
-        seen_answers.add(ans_key)
+    Also rewrites each valid entry's topic to its slug, in place.
+    """
+    allowed = {TOPIC_SLUGS[t] for t in topics}
+    problems = {}
+    seen = {}
+    for q in obj["questions"]:
+        letter = q["letter"]
+        try:
+            question = q.get("question")
+            answer = q.get("answer")
+            if not isinstance(question, str) or not isinstance(answer, str):
+                raise ValueError("question and answer must be strings")
 
-        enforce_letter_constraint(letter, question, answer)
-        enforce_answer_not_in_question(question, answer)
+            slug = slug_for_topic(q.get("topic"))
+            if slug not in allowed:
+                raise ValueError(f"Topic '{slug}' is not one of today's topics")
+            q["topic"] = slug
+
+            enforce_letter_constraint(letter, question, answer)
+            enforce_answer_not_in_question(question, answer)
+
+            key = answer_key(answer)
+            if key in excluded:
+                raise ValueError(f"'{answer}' was already used in a previous game")
+            if key in seen:
+                raise ValueError(f"'{answer}' is also the answer for {seen[key]}")
+            seen[key] = letter
+        except ValueError as e:
+            problems[letter] = str(e)
+    return problems
 
 
-def build_generation_prompt(today_local: date, game_no: int, topics: List[str], excluded_answers: set = None) -> str:
+def past_answers_for(letter: str, bank: list) -> List[str]:
+    """Past answers worth naming when asking for a new answer for this letter:
+    the ones given for this letter before, and any that start with it. A clash
+    with any other past answer is still caught by entry_problems."""
+    idx = LETTERS.index(letter)
+    out = set()
+    for entry in bank:
+        answers = entry.get("answers", [])
+        if idx < len(answers):
+            out.add(answers[idx])
+        out.update(a for a in answers if answer_key(a)[:1].upper() == letter)
+    return sorted(out, key=str.lower)
+
+
+# Past answers are not listed in the generation or validator prompts: with ~60
+# games in the bank that list was ~90% of each prompt. They are checked in code
+# instead, and only the clashing letters go back to the model (build_repair_prompt).
+def build_generation_prompt(today_local: date, game_no: int, topics: List[str]) -> str:
     letters_str = ", ".join(LETTERS)
-    topics_str = ", ".join(topics)
     # The model writes the slug directly, so the file is ready for the app.
     topics_with_slugs = "\n".join(f'- {t} → "{TOPIC_SLUGS[t]}"' for t in topics)
     slugs_str = ", ".join(f'"{TOPIC_SLUGS[t]}"' for t in topics)
-
-    excluded_section = ""
-    if excluded_answers:
-        excluded_list = ", ".join(sorted(excluded_answers))
-        excluded_section = f"""
-PALABRAS PROHIBIDAS (ya usadas en partidas anteriores, NO las uses como respuesta):
-[{excluded_list}]
-"""
 
     return f"""
 Genera un set diario de Pasalacabra en español (es-ES).
@@ -226,7 +243,8 @@ CAMPO "topic":
 DIFICULTAD:
 - Mezcla fácil y media.
 - Debe haber maximo 3 preguntas difíciles (nivel universitario).
-{excluded_section}
+- Evita las respuestas más trilladas de cada letra; prefiere palabras menos obvias.
+
 METADATOS:
 - id: "set_01"
 - title: "Pasalacabra {today_local.isoformat()} · No. {game_no}"
@@ -241,14 +259,9 @@ Devuelve un objeto JSON con:
 """.strip()
 
 
-def build_ai_validator_prompt(today_local: date, game_no: int, topics: List[str], obj: dict, excluded_answers: set = None) -> str:
+def build_ai_validator_prompt(today_local: date, game_no: int, topics: List[str], obj: dict) -> str:
     topics_str = ", ".join(topics)
     slugs_str = ", ".join(f'"{TOPIC_SLUGS[t]}"' for t in topics)
-
-    excluded_rule = ""
-    if excluded_answers:
-        excluded_list = ", ".join(sorted(excluded_answers))
-        excluded_rule = f"8) NINGUNA respuesta debe coincidir con estas palabras ya usadas: [{excluded_list}]\n"
 
     return f"""
 Eres un editor/validador de preguntas tipo Pasalacabra (es-ES).
@@ -264,7 +277,7 @@ Tu tarea con este JSON:
 5) Verifica mezcla de dificultad con MAXIMO 3 preguntas difíciles (nivel universitario).
 6) Respuestas cortas (ideal 1–3 palabras), con tildes correctas.
 7) Respuestas de palabras en español.
-{excluded_rule}
+
 Si TODO está bien: responde exactamente con "OK" (sin comillas, sin texto extra).
 Si hay CUALQUIER problema: devuelve SOLO el JSON corregido completo (sin Markdown, sin explicación),
 manteniendo:
@@ -277,6 +290,42 @@ manteniendo:
 
 JSON a revisar:
 {json.dumps(obj, ensure_ascii=False)}
+""".strip()
+
+
+def build_repair_prompt(topics: List[str], obj: dict, problems: dict, bank: list) -> str:
+    """Ask for new entries for the listed letters only."""
+    slugs_str = ", ".join(f'"{TOPIC_SLUGS[t]}"' for t in topics)
+    by_letter = {q["letter"]: q for q in obj["questions"]}
+
+    blocks = []
+    for letter, problem in problems.items():
+        used = past_answers_for(letter, bank)
+        blocks.append(
+            f"- Letra {letter}\n"
+            f"  Entrada actual: {json.dumps(by_letter[letter], ensure_ascii=False)}\n"
+            f"  Problema: {problem}\n"
+            f"  Ya usadas en partidas anteriores (no las repitas): [{', '.join(used)}]"
+        )
+    kept = [q.get("answer") for q in obj["questions"] if q["letter"] not in problems]
+
+    return f"""
+Corrige un set de Pasalacabra (es-ES). Escribe una entrada NUEVA solo para estas letras:
+
+{chr(10).join(blocks)}
+
+Respuestas que ya están en el set (no las repitas): [{', '.join(str(a) for a in kept)}]
+
+REGLAS para cada entrada nueva:
+- "question" empieza por "Empieza por X:" (la respuesta DEBE empezar por X)
+  o por "Contiene la X:" (la respuesta DEBE contener X).
+- La respuesta NO debe aparecer dentro de la pregunta.
+- UNA única respuesta inequívoca. Respuesta corta (1–3 palabras), en español, con tildes.
+- "topic": una de {slugs_str}, la del tema real de la pregunta.
+- Dificultad fácil o media.
+
+Devuelve SOLO JSON válido (sin Markdown), una entrada por cada letra pedida:
+{{ "questions": [ {{ "letter": "X", "topic": "...", "question": "...", "answer": "..." }} ] }}
 """.strip()
 
 
@@ -296,19 +345,38 @@ def call_openai_text(client: OpenAI, prompt: str) -> str:
     return (resp.output_text or "").strip()
 
 
-def generate_once(client: OpenAI, today_local: date, game_no: int, topics: List[str], excluded_answers: set = None) -> dict:
-    prompt = build_generation_prompt(today_local, game_no, topics, excluded_answers)
+def generate_once(client: OpenAI, today_local: date, game_no: int, topics: List[str]) -> dict:
+    prompt = build_generation_prompt(today_local, game_no, topics)
     return call_openai_json(client, prompt)
 
 
 def ai_validate_or_fix(
-    client: OpenAI, today_local: date, game_no: int, topics: List[str], obj: dict, excluded_answers: set = None
+    client: OpenAI, today_local: date, game_no: int, topics: List[str], obj: dict
 ) -> dict:
-    prompt = build_ai_validator_prompt(today_local, game_no, topics, obj, excluded_answers)
+    prompt = build_ai_validator_prompt(today_local, game_no, topics, obj)
     out = call_openai_text(client, prompt)
     if out.strip() == "OK":
         return obj
     return json.loads(out)
+
+
+def repair_until_clean(client: OpenAI, obj: dict, topics: List[str], excluded: set, bank: list) -> None:
+    """Fix bad entries in place by asking for those letters only, instead of
+    throwing the whole set away."""
+    for round_no in range(MAX_REPAIRS + 1):
+        problems = entry_problems(obj, topics, excluded)
+        if not problems:
+            return
+        if round_no == MAX_REPAIRS:
+            break
+        print(f"[repair {round_no + 1}/{MAX_REPAIRS}] " + "; ".join(f"{l}: {p}" for l, p in problems.items()))
+        reply = call_openai_json(client, build_repair_prompt(topics, obj, problems, bank))
+        new_entries = reply.get("questions", []) if isinstance(reply, dict) else []
+        by_letter = {q.get("letter"): q for q in new_entries if isinstance(q, dict)}
+        for i, q in enumerate(obj["questions"]):
+            if q["letter"] in problems and q["letter"] in by_letter:
+                obj["questions"][i] = {**by_letter[q["letter"]], "letter": q["letter"]}
+    raise ValueError(f"Still invalid after {MAX_REPAIRS} repairs: {problems}")
 
 
 def set_path_for(day: date) -> str:
@@ -342,13 +410,6 @@ def get_excluded_answers(bank: list) -> set:
     return excluded
 
 
-def validate_no_reused_answers(obj: dict, excluded: set) -> None:
-    for q in obj["questions"]:
-        ans_key = normalize_for_letter_check(q["answer"]).strip().lower()
-        if ans_key in excluded:
-            raise ValueError(f"Reused answer from a previous set: {q['answer']}")
-
-
 def update_answer_bank(
     bank_path: str, today: date, game_no: int, obj: dict, max_entries: int = BANK_MAX_ENTRIES
 ) -> None:
@@ -379,17 +440,14 @@ def generate_for(client: OpenAI, today_local: date) -> None:
 
     for attempt in range(1, MAX_PASSES + 1):
         try:
-            if obj is None:
-                obj = generate_once(client, today_local, game_no, topics, excluded)
+            obj = generate_once(client, today_local, game_no, topics)
+            check_structure(obj)
+            repair_until_clean(client, obj, topics, excluded, bank)
 
-            normalize_topics(obj, topics)
-            validate_set(obj, topics)
-            validate_no_reused_answers(obj, excluded)
-
-            obj2 = ai_validate_or_fix(client, today_local, game_no, topics, obj, excluded)
-            normalize_topics(obj2, topics)
-            validate_set(obj2, topics)
-            validate_no_reused_answers(obj2, excluded)
+            obj2 = ai_validate_or_fix(client, today_local, game_no, topics, obj)
+            if obj2 is not obj:
+                check_structure(obj2)
+                repair_until_clean(client, obj2, topics, excluded, bank)
 
             obj = obj2
             break

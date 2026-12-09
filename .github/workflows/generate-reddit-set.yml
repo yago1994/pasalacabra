@@ -33,7 +33,7 @@ jobs:
 
       - name: Generate reddit set with retries
         env:
-          OPENAI_KEY: ${{ vars.OPENAI_KEY }}
+          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
           REDDIT_TARGET_DATE: ${{ github.event.inputs.target_date }}
         run: |
           set -e
