@@ -31,7 +31,7 @@ jobs:
 
       - name: Generate daily set with retries
         env:
-          OPENAI_KEY: ${{ vars.OPENAI_KEY }}
+          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
           SETS_DIR: daily/es
           TARGET_DATE: ${{ github.event.inputs.target_date }}
         run: |

@@ -40,6 +40,7 @@ TOPICS = [
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-5")
 MAX_PASSES = 3  # generate -> AI validate/fix -> re-validate
+MAX_REPAIRS = 3  # rounds of "rewrite just these letters" before starting over
 BANK_PATH = os.getenv("REDDIT_BANK_PATH", "scripts/used_answers_en.json")
 BANK_MAX_ENTRIES = 60
 
@@ -108,53 +109,79 @@ def enforce_answer_not_in_question(question: str, answer: str) -> None:
         raise ValueError("Answer must not be contained in the question.")
 
 
-def validate_set(obj: dict) -> None:
+def answer_key(answer: str) -> str:
+    return normalize_for_letter_check(answer).lower()
+
+
+def check_structure(obj: dict) -> None:
+    """Set-level shape. A failure here means the whole set has to be redone."""
+    if not isinstance(obj, dict):
+        raise ValueError("Expected a JSON object")
     if not isinstance(obj.get("id"), str) or not obj["id"].strip():
         raise ValueError("Missing/invalid id")
 
     qs = obj.get("questions")
     if not isinstance(qs, list) or len(qs) != len(LETTERS):
         raise ValueError(f"Expected questions length {len(LETTERS)}, got {len(qs) if isinstance(qs, list) else 'n/a'}")
+    if not all(isinstance(q, dict) for q in qs):
+        raise ValueError("Each question entry must be an object")
 
     letters = [q.get("letter") for q in qs]
     if letters != LETTERS:
         raise ValueError(f"Letters mismatch or wrong order. Got {letters}")
 
-    seen_answers = set()
-    for q in qs:
-        if not isinstance(q, dict):
-            raise ValueError("Each question entry must be an object")
-        letter = q.get("letter")
-        mode = q.get("mode")
-        question = q.get("question")
-        answer = q.get("answer")
-        if not all(isinstance(x, str) for x in (letter, mode, question, answer)):
-            raise ValueError("Each entry must have string letter/mode/question/answer")
 
-        alt = q.get("alt")
-        if alt is not None and not (isinstance(alt, list) and all(isinstance(x, str) for x in alt)):
-            raise ValueError("'alt' must be an array of strings when present")
+def entry_problems(obj: dict, excluded: set) -> dict:
+    """Letter -> what is wrong with that entry. Each one can be fixed on its own."""
+    problems = {}
+    seen = {}
+    for q in obj["questions"]:
+        letter = q["letter"]
+        try:
+            mode = q.get("mode")
+            question = q.get("question")
+            answer = q.get("answer")
+            if not all(isinstance(x, str) for x in (mode, question, answer)):
+                raise ValueError("Each entry must have string mode/question/answer")
 
-        ans_key = normalize_for_letter_check(answer).lower()
-        if ans_key in seen_answers:
-            raise ValueError(f"Duplicate answer detected: {answer}")
-        seen_answers.add(ans_key)
+            alt = q.get("alt")
+            if alt is not None and not (isinstance(alt, list) and all(isinstance(x, str) for x in alt)):
+                raise ValueError("'alt' must be an array of strings when present")
 
-        enforce_letter_constraint(letter, mode, question, answer)
-        enforce_answer_not_in_question(question, answer)
+            enforce_letter_constraint(letter, mode, question, answer)
+            enforce_answer_not_in_question(question, answer)
+
+            key = answer_key(answer)
+            if key in excluded:
+                raise ValueError(f"'{answer}' was already used in a previous game")
+            if key in seen:
+                raise ValueError(f"'{answer}' is also the answer for {seen[key]}")
+            seen[key] = letter
+        except ValueError as e:
+            problems[letter] = str(e)
+    return problems
 
 
-def build_generation_prompt(topics: List[str], excluded_answers: set = None) -> str:
+def past_answers_for(letter: str, bank: list) -> List[str]:
+    """Past answers worth naming when asking for a new answer for this letter:
+    the ones given for this letter before, and any that start with it. A clash
+    with any other past answer is still caught by entry_problems."""
+    idx = LETTERS.index(letter)
+    out = set()
+    for entry in bank:
+        answers = entry.get("answers", [])
+        if idx < len(answers):
+            out.add(answers[idx])
+        out.update(a for a in answers if answer_key(a)[:1].upper() == letter)
+    return sorted(out, key=str.lower)
+
+
+# Past answers are not listed in the generation or validator prompts: with ~60
+# games in the bank that list was ~90% of each prompt. They are checked in code
+# instead, and only the clashing letters go back to the model (build_repair_prompt).
+def build_generation_prompt(topics: List[str]) -> str:
     letters_str = ", ".join(LETTERS)
     topics_str = ", ".join(topics)
-
-    excluded_section = ""
-    if excluded_answers:
-        excluded_list = ", ".join(sorted(excluded_answers))
-        excluded_section = (
-            "\nFORBIDDEN ANSWERS (already used in previous games, do NOT reuse):\n"
-            f"[{excluded_list}]\n"
-        )
 
     return f"""
 Generate a daily English trivia set for the word game "Pasalacabra".
@@ -182,7 +209,8 @@ TOPICS (use ONLY these 3): {topics_str}
 
 DIFFICULTY:
 - Mix easy and medium. At most 3 hard (university-level) questions.
-{excluded_section}
+- Avoid the most obvious stock answer for each letter; prefer less predictable words.
+
 Return a JSON object shaped exactly:
 {{
   "id": "set-daily",
@@ -191,13 +219,8 @@ Return a JSON object shaped exactly:
 """.strip()
 
 
-def build_ai_validator_prompt(topics: List[str], obj: dict, excluded_answers: set = None) -> str:
+def build_ai_validator_prompt(topics: List[str], obj: dict) -> str:
     topics_str = ", ".join(topics)
-
-    excluded_rule = ""
-    if excluded_answers:
-        excluded_list = ", ".join(sorted(excluded_answers))
-        excluded_rule = f"7) NO answer may match any already-used answer: [{excluded_list}]\n"
 
     return f"""
 You are an editor/validator for "Pasalacabra" English trivia questions.
@@ -210,7 +233,7 @@ Check this JSON:
 4) All questions are ONLY from these topics: {topics_str}.
 5) Difficulty mix with AT MOST 3 hard (university-level) questions.
 6) Short answers (ideally 1-3 words), correct English spelling.
-{excluded_rule}
+
 If EVERYTHING is fine: reply exactly "OK" (no quotes, no extra text).
 If there is ANY problem: return ONLY the corrected full JSON (no Markdown, no
 explanation), keeping:
@@ -221,6 +244,43 @@ explanation), keeping:
 
 JSON to review:
 {json.dumps(obj, ensure_ascii=False)}
+""".strip()
+
+
+def build_repair_prompt(topics: List[str], obj: dict, problems: dict, bank: list) -> str:
+    """Ask for new entries for the listed letters only."""
+    topics_str = ", ".join(topics)
+    by_letter = {q["letter"]: q for q in obj["questions"]}
+
+    blocks = []
+    for letter, problem in problems.items():
+        used = past_answers_for(letter, bank)
+        blocks.append(
+            f"- Letter {letter}\n"
+            f"  Current entry: {json.dumps(by_letter[letter], ensure_ascii=False)}\n"
+            f"  Problem: {problem}\n"
+            f"  Already used in previous games (do NOT reuse): [{', '.join(used)}]"
+        )
+    kept = [q.get("answer") for q in obj["questions"] if q["letter"] not in problems]
+
+    return f"""
+Fix a "Pasalacabra" English trivia set. Write a NEW entry for these letters only:
+
+{chr(10).join(blocks)}
+
+Answers already in the set (do NOT reuse): [{', '.join(str(a) for a in kept)}]
+
+RULES for each new entry:
+- "mode" is "starts" (answer MUST start with the letter) or "contains"
+  (answer MUST contain the letter).
+- "question" is PLAIN clue text, with no "Starts with X:" / "Contains X:" prefix.
+- The answer MUST NOT appear inside the question.
+- ONE unambiguous answer, short (1-3 words), correct English spelling.
+- Topic: one of {topics_str}. Easy or medium difficulty.
+- Optional "alt": ["..."] with common acceptable alternate spellings.
+
+Return ONLY valid JSON (no Markdown), one entry per requested letter:
+{{ "questions": [ {{ "letter": "X", "mode": "starts", "question": "...", "answer": "..." }} ] }}
 """.strip()
 
 
@@ -237,15 +297,34 @@ def call_openai_text(client: OpenAI, prompt: str) -> str:
     return (resp.output_text or "").strip()
 
 
-def generate_once(client: OpenAI, topics: List[str], excluded_answers: set = None) -> dict:
-    return call_openai_json(client, build_generation_prompt(topics, excluded_answers))
+def generate_once(client: OpenAI, topics: List[str]) -> dict:
+    return call_openai_json(client, build_generation_prompt(topics))
 
 
-def ai_validate_or_fix(client: OpenAI, topics: List[str], obj: dict, excluded_answers: set = None) -> dict:
-    out = call_openai_text(client, build_ai_validator_prompt(topics, obj, excluded_answers))
+def ai_validate_or_fix(client: OpenAI, topics: List[str], obj: dict) -> dict:
+    out = call_openai_text(client, build_ai_validator_prompt(topics, obj))
     if out.strip() == "OK":
         return obj
     return json.loads(out)
+
+
+def repair_until_clean(client: OpenAI, obj: dict, topics: List[str], excluded: set, bank: list) -> None:
+    """Fix bad entries in place by asking for those letters only, instead of
+    throwing the whole set away."""
+    for round_no in range(MAX_REPAIRS + 1):
+        problems = entry_problems(obj, excluded)
+        if not problems:
+            return
+        if round_no == MAX_REPAIRS:
+            break
+        print(f"[repair {round_no + 1}/{MAX_REPAIRS}] " + "; ".join(f"{l}: {p}" for l, p in problems.items()))
+        reply = call_openai_json(client, build_repair_prompt(topics, obj, problems, bank))
+        new_entries = reply.get("questions", []) if isinstance(reply, dict) else []
+        by_letter = {q.get("letter"): q for q in new_entries if isinstance(q, dict)}
+        for i, q in enumerate(obj["questions"]):
+            if q["letter"] in problems and q["letter"] in by_letter:
+                obj["questions"][i] = {**by_letter[q["letter"]], "letter": q["letter"]}
+    raise ValueError(f"Still invalid after {MAX_REPAIRS} repairs: {problems}")
 
 
 def load_answer_bank(path: str, max_entries: int = BANK_MAX_ENTRIES) -> list:
@@ -266,13 +345,6 @@ def get_excluded_answers(bank: list) -> set:
         for ans in entry.get("answers", []):
             excluded.add(normalize_for_letter_check(ans).lower())
     return excluded
-
-
-def validate_no_reused_answers(obj: dict, excluded: set) -> None:
-    for q in obj["questions"]:
-        ans_key = normalize_for_letter_check(q["answer"]).lower()
-        if ans_key in excluded:
-            raise ValueError(f"Reused answer from a previous set: {q['answer']}")
 
 
 def write_set(path: str, obj: dict) -> None:
@@ -313,17 +385,16 @@ def main() -> None:
 
     for attempt in range(1, MAX_PASSES + 1):
         try:
-            if obj is None:
-                obj = generate_once(client, topics, excluded)
+            obj = generate_once(client, topics)
             obj["id"] = set_id
+            check_structure(obj)
+            repair_until_clean(client, obj, topics, excluded, bank)
 
-            validate_set(obj)
-            validate_no_reused_answers(obj, excluded)
-
-            obj2 = ai_validate_or_fix(client, topics, obj, excluded)
-            obj2["id"] = set_id
-            validate_set(obj2)
-            validate_no_reused_answers(obj2, excluded)
+            obj2 = ai_validate_or_fix(client, topics, obj)
+            if obj2 is not obj:
+                obj2["id"] = set_id
+                check_structure(obj2)
+                repair_until_clean(client, obj2, topics, excluded, bank)
 
             obj = obj2
             break
