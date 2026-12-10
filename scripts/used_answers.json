@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-12",
-    "game_no": 285,
-    "answers": [
-      "Andrómeda",
-      "ballet",
-      "columna",
-      "delta",
-      "espectro",
-      "fase",
-      "gótico",
-      "hayedo",
-      "istmo",
-      "jónico",
-      "límite de Roche",
-      "mural",
-      "norte",
-      "montaña",
-      "oposición",
-      "perigeo",
-      "quebrada",
-      "regolito",
-      "sinfonía",
-      "tómbolo",
-      "ultramar",
-      "volcán",
-      "exvoto",
-      "playa",
-      "trazo"
-    ]
-  },
-  {
     "date": "2026-10-13",
     "game_no": 286,
     "answers": [
@@ -1857,6 +1826,37 @@
       "saxo",
       "yaraví",
       "zona habitable"
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "game_no": 345,
+    "answers": [
+      "afelio",
+      "Báltico",
+      "cencerro",
+      "disco protoplanetario",
+      "estepa",
+      "flamenco",
+      "glaciar",
+      "heliocentrismo",
+      "isoterma",
+      "Jalón",
+      "Laponia",
+      "meteorito",
+      "nube de Oort",
+      "cabañuelas",
+      "ondas gravitacionales",
+      "pandereta",
+      "Quebec",
+      "romance",
+      "superluna",
+      "Tajo",
+      "uadi",
+      "verdiales",
+      "rayos X",
+      "Yukón",
+      "zambomba"
     ]
   }
 ]
