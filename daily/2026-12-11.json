@@ -1,0 +1,173 @@
+{
+  "id": "set-2026-12-11",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Ancient citadel on a rocky outcrop overlooking Athens, site of several classical temples.",
+      "answer": "Acropolis"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "German art and design school founded in 1919 by Walter Gropius.",
+      "answer": "Bauhaus"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Last active ruler of the Ptolemaic Kingdom of Egypt.",
+      "answer": "Cleopatra"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Comprehensive 1086 survey of English lands ordered by William the Conqueror.",
+      "answer": "Domesday Book"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Powerful 12th-century queen of France and England, mother of Richard I and John.",
+      "answer": "Eleanor of Aquitaine"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Early 20th-century art movement from Italy celebrating speed, machines, and modernity.",
+      "answer": "Futurism"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "15th-century printer who introduced movable type to Europe.",
+      "answer": "Gutenberg"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Female pharaoh of Egypt who built a mortuary temple at Deir el-Bahri.",
+      "answer": "Hatshepsut"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Ceremonial entrance of Babylon decorated with glazed blue bricks and reliefs of bulls and dragons.",
+      "answer": "Ishtar Gate"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Ancient Japanese era noted for cord-marked pottery.",
+      "answer": "Jomon",
+      "alt": [
+        "Jōmon"
+      ]
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Old Kingdom pharaoh for whom the Great Pyramid at Giza was built.",
+      "answer": "Khufu"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "1571 naval battle where the Holy League defeated the Ottoman fleet.",
+      "answer": "Lepanto"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Major Indus Valley city whose name means “Mound of the Dead.”",
+      "answer": "Mohenjo-daro",
+      "alt": [
+        "Mohenjo Daro"
+      ]
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Egyptian queen famed for her painted limestone bust in Berlin.",
+      "answer": "Nefertiti"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Volcanic glass used by many ancient cultures for blades and mirrors.",
+      "answer": "Obsidian"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Temple on the Athenian Acropolis dedicated to Athena, completed in the 5th century BCE.",
+      "answer": "Parthenon"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Feathered serpent deity of Mesoamerican civilizations such as the Aztecs.",
+      "answer": "Quetzalcoatl"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "New Kingdom pharaoh of the Battle of Kadesh and the temples at Abu Simbel.",
+      "answer": "Ramesses II",
+      "alt": [
+        "Ramses II"
+      ]
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Indigenous religion of Japan centered on kami and shrine rituals.",
+      "answer": "Shinto"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Aztec capital built on an island in Lake Texcoco, site of modern Mexico City.",
+      "answer": "Tenochtitlan"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "National flag of the United Kingdom combining the crosses of St George, St Andrew, and St Patrick.",
+      "answer": "Union Jack",
+      "alt": [
+        "Union Flag"
+      ]
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Volcano whose AD 79 eruption buried Pompeii and Herculaneum.",
+      "answer": "Vesuvius"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "German state between World War I and Hitler’s rise, noted for cultural ferment and instability.",
+      "answer": "Weimar Republic"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Ancient Greek sculptor credited with Aphrodite of Knidos and Hermes with the Infant Dionysus.",
+      "answer": "Praxiteles"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Major West African people with an Ifá divination tradition and famed bronzes of Ile-Ife.",
+      "answer": "Yoruba"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Chinese dynasty that introduced the Mandate of Heaven and saw the era of Confucius.",
+      "answer": "Zhou dynasty"
+    }
+  ]
+}
