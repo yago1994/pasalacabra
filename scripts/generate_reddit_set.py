@@ -176,12 +176,22 @@ def past_answers_for(letter: str, bank: list) -> List[str]:
     return sorted(out, key=str.lower)
 
 
-# Past answers are not listed in the generation or validator prompts: with ~60
-# games in the bank that list was ~90% of each prompt. They are checked in code
-# instead, and only the clashing letters go back to the model (build_repair_prompt).
-def build_generation_prompt(topics: List[str]) -> str:
+# Past answers go in the generation prompt only. Input tokens are cheap (~$0.007
+# for the whole bank); extra calls are not (~$0.08 each, mostly reasoning).
+# Without the list the first draft reused ~18 of 26 answers, which then needed
+# a large repair call. Whatever still clashes is caught in code and only those
+# letters go back to the model (build_repair_prompt). The validator doesn't
+# need the list.
+def build_generation_prompt(topics: List[str], excluded_answers: set = None) -> str:
     letters_str = ", ".join(LETTERS)
     topics_str = ", ".join(topics)
+
+    excluded_section = ""
+    if excluded_answers:
+        excluded_section = (
+            "\nFORBIDDEN ANSWERS (already used in previous games, do NOT reuse):\n"
+            f"[{', '.join(sorted(excluded_answers))}]\n"
+        )
 
     return f"""
 Generate a daily English trivia set for the word game "Pasalacabra".
@@ -210,7 +220,7 @@ TOPICS (use ONLY these 3): {topics_str}
 DIFFICULTY:
 - Mix easy and medium. At most 3 hard (university-level) questions.
 - Avoid the most obvious stock answer for each letter; prefer less predictable words.
-
+{excluded_section}
 Return a JSON object shaped exactly:
 {{
   "id": "set-daily",
@@ -297,8 +307,8 @@ def call_openai_text(client: OpenAI, prompt: str) -> str:
     return (resp.output_text or "").strip()
 
 
-def generate_once(client: OpenAI, topics: List[str]) -> dict:
-    return call_openai_json(client, build_generation_prompt(topics))
+def generate_once(client: OpenAI, topics: List[str], excluded_answers: set = None) -> dict:
+    return call_openai_json(client, build_generation_prompt(topics, excluded_answers))
 
 
 def ai_validate_or_fix(client: OpenAI, topics: List[str], obj: dict) -> dict:
@@ -385,7 +395,7 @@ def main() -> None:
 
     for attempt in range(1, MAX_PASSES + 1):
         try:
-            obj = generate_once(client, topics)
+            obj = generate_once(client, topics, excluded)
             obj["id"] = set_id
             check_structure(obj)
             repair_until_clean(client, obj, topics, excluded, bank)
