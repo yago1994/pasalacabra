@@ -1,0 +1,179 @@
+{
+  "id": "set-2026-12-12",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Small red bean used in East Asian sweets and paste fillings.",
+      "answer": "adzuki",
+      "alt": [
+        "azuki"
+      ]
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Enriched French bread known for its tender crumb.",
+      "answer": "brioche"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Marine mollusk with dynamic camouflage and an internal shell called a cuttlebone.",
+      "answer": "cuttlefish"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Foundational Japanese stock made by simmering kombu and katsuobushi.",
+      "answer": "dashi"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Oblong pastry filled with cream and topped with chocolate glaze.",
+      "answer": "eclair",
+      "alt": [
+        "éclair"
+      ]
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Swiss dish of melted cheese served with bread on long forks.",
+      "answer": "fondue"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Italian dumplings traditionally made from potato, often served with sage butter.",
+      "answer": "gnocchi"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Crustacean that occupies empty shells for protection.",
+      "answer": "hermit crab"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Japanese term for salmon roe used in sushi.",
+      "answer": "ikura"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Crunchy root vegetable often eaten raw in Mexican cuisine.",
+      "answer": "jicama",
+      "alt": [
+        "jícama"
+      ]
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Fermented milk drink rich in probiotics, originating in the Caucasus.",
+      "answer": "kefir",
+      "alt": [
+        "kephir"
+      ]
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Traditional South Asian drink made by blending cultured milk with water and spices or fruit.",
+      "answer": "lassi"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Confection made from ground almonds and sugar, often used to model fruits.",
+      "answer": "marzipan"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Large semiaquatic rodent introduced from South America, invasive in many regions.",
+      "answer": "nutria"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Bivalve mollusk often eaten raw on the half shell.",
+      "answer": "oyster"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Valencian rice dish traditionally cooked in a wide, shallow pan.",
+      "answer": "paella"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Aromatic pome fruit that turns pink when cooked into paste.",
+      "answer": "quince"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Cooked mixture of fat and flour used to thicken sauces and gravies.",
+      "answer": "roux"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Thinly sliced raw seafood served without rice in Japanese cuisine.",
+      "answer": "sashimi"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Indonesian fermented soybean cake with a firm, nutty texture.",
+      "answer": "tempeh"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Jamaican hybrid citrus with a rough, wrinkled rind.",
+      "answer": "ugli fruit",
+      "alt": [
+        "ugli"
+      ]
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Emulsion of oil and vinegar used to dress salads.",
+      "answer": "vinaigrette"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Small bird named for its constantly bobbing tail, common in Eurasia and Africa.",
+      "answer": "wagtail"
+    },
+    {
+      "letter": "X",
+      "mode": "starts",
+      "question": "Sugar alcohol used as a low-calorie sweetener, especially in chewing gum.",
+      "answer": "xylitol"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Fragrant East Asian citrus used to flavor ponzu and desserts.",
+      "answer": "yuzu"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Middle Eastern herb blend featuring thyme, sumac, and sesame.",
+      "answer": "zaatar",
+      "alt": [
+        "za'atar"
+      ]
+    }
+  ]
+}
