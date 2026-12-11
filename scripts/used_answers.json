@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-13",
-    "game_no": 286,
-    "answers": [
-      "adenina",
-      "batería",
-      "collage",
-      "diapasón",
-      "evolución",
-      "fotografía",
-      "gouache",
-      "hieratismo",
-      "iconografía",
-      "joyería",
-      "litografía",
-      "mitocondria",
-      "nocturno",
-      "uña",
-      "omóplato",
-      "perspectiva",
-      "taquipnea",
-      "rondó",
-      "sonajero",
-      "tuba",
-      "unicelular",
-      "verismo",
-      "saxofón",
-      "yeyé",
-      "zángano"
-    ]
-  },
-  {
     "date": "2026-10-14",
     "game_no": 287,
     "answers": [
@@ -1857,6 +1826,37 @@
       "rayos X",
       "Yukón",
       "zambomba"
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "game_no": 346,
+    "answers": [
+      "apnea",
+      "bólido",
+      "cuásar",
+      "decatlón",
+      "enana roja",
+      "fosfato",
+      "giroscopio",
+      "hidrógeno",
+      "isquemia",
+      "jaula de Faraday",
+      "limbo",
+      "meteoroide",
+      "neutrino",
+      "montañismo",
+      "oposición",
+      "pádel",
+      "quinolona",
+      "remo",
+      "suero",
+      "triatlón",
+      "úvula",
+      "vela",
+      "relaxina",
+      "yodo-131",
+      "zenital"
     ]
   }
 ]
