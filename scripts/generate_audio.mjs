@@ -61,16 +61,20 @@ function ssmlText(text) {
   return name ? `${m[1]} <sub alias="${name}">${m[2]}</sub>.` : escapeXml(text);
 }
 
-// A game of speed: no silence around a line, and a short stop between
-// sentences. Same as src/speech/azureTts.ts (which also trims what's left).
-const SILENCE =
-  `<mstts:silence type="Leading-exact" value="0ms"/><mstts:silence type="Tailing-exact" value="0ms"/>` +
-  `<mstts:silence type="Sentenceboundary-exact" value="100ms"/>`;
+// Azure bills every character inside <voice>, markup included (only <speak>
+// and <voice> are free): a 188-char wrapper of silence tags cost ~5x the
+// questions themselves. So: no silence tags at the ends (the game trims the
+// silence off each clip, src/speech/azureTts.ts), and the short stop between
+// sentences only on lines that have more than one ("No. La respuesta…" would
+// pause a full second otherwise). Same as src/speech/azureTts.ts.
+const SENTENCE_GAP = `<mstts:silence type="Sentenceboundary-exact" value="100ms"/>`;
+const MULTI_SENTENCE_RE = /[.!?…:;]\s+\S/;
 
 async function synthesize(text, attempt = 1) {
+  const gap = MULTI_SENTENCE_RE.test(text) ? SENTENCE_GAP : "";
   const ssml =
     `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="es-ES">` +
-    `<voice name="${VOICE}">${SILENCE}<lang xml:lang="es-ES">${ssmlText(text)}</lang></voice></speak>`;
+    `<voice name="${VOICE}">${gap}${ssmlText(text)}</voice></speak>`;
   const res = await fetch(`https://${REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: "POST",
     headers: {
