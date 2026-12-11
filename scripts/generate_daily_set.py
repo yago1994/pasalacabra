@@ -204,14 +204,24 @@ def past_answers_for(letter: str, bank: list) -> List[str]:
     return sorted(out, key=str.lower)
 
 
-# Past answers are not listed in the generation or validator prompts: with ~60
-# games in the bank that list was ~90% of each prompt. They are checked in code
-# instead, and only the clashing letters go back to the model (build_repair_prompt).
-def build_generation_prompt(today_local: date, game_no: int, topics: List[str]) -> str:
+# Past answers go in the generation prompt only. Input tokens are cheap (~$0.007
+# for the whole bank); extra calls are not (~$0.08 each, mostly reasoning).
+# Without the list the first draft reused ~18 of 25 answers, which then needed
+# a large repair call. Whatever still clashes is caught in code and only those
+# letters go back to the model (build_repair_prompt). The validator doesn't
+# need the list.
+def build_generation_prompt(today_local: date, game_no: int, topics: List[str], excluded_answers: set = None) -> str:
     letters_str = ", ".join(LETTERS)
     # The model writes the slug directly, so the file is ready for the app.
     topics_with_slugs = "\n".join(f'- {t} → "{TOPIC_SLUGS[t]}"' for t in topics)
     slugs_str = ", ".join(f'"{TOPIC_SLUGS[t]}"' for t in topics)
+
+    excluded_section = ""
+    if excluded_answers:
+        excluded_section = f"""
+PALABRAS PROHIBIDAS (ya usadas en partidas anteriores, NO las uses como respuesta):
+[{', '.join(sorted(excluded_answers))}]
+"""
 
     return f"""
 Genera un set diario de Pasalacabra en español (es-ES).
@@ -244,7 +254,7 @@ DIFICULTAD:
 - Mezcla fácil y media.
 - Debe haber maximo 3 preguntas difíciles (nivel universitario).
 - Evita las respuestas más trilladas de cada letra; prefiere palabras menos obvias.
-
+{excluded_section}
 METADATOS:
 - id: "set_01"
 - title: "Pasalacabra {today_local.isoformat()} · No. {game_no}"
@@ -345,8 +355,8 @@ def call_openai_text(client: OpenAI, prompt: str) -> str:
     return (resp.output_text or "").strip()
 
 
-def generate_once(client: OpenAI, today_local: date, game_no: int, topics: List[str]) -> dict:
-    prompt = build_generation_prompt(today_local, game_no, topics)
+def generate_once(client: OpenAI, today_local: date, game_no: int, topics: List[str], excluded_answers: set = None) -> dict:
+    prompt = build_generation_prompt(today_local, game_no, topics, excluded_answers)
     return call_openai_json(client, prompt)
 
 
@@ -440,7 +450,7 @@ def generate_for(client: OpenAI, today_local: date) -> None:
 
     for attempt in range(1, MAX_PASSES + 1):
         try:
-            obj = generate_once(client, today_local, game_no, topics)
+            obj = generate_once(client, today_local, game_no, topics, excluded)
             check_structure(obj)
             repair_until_clean(client, obj, topics, excluded, bank)
 
