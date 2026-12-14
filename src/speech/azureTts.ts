@@ -118,19 +118,22 @@ function withPauses(escaped: string) {
     .replace(/\uE002/g, ` <break time="${SHORT_PAUSE_MS}ms"/> `);
 }
 
-// It's a game of speed: no silence around a line, and a short stop between
-// sentences ("No. La respuesta…" pauses a full second otherwise). Same as
+// Azure bills every character inside <voice>, markup included, so the SSML
+// stays lean: trimSilence() below removes the silence at the ends, and the
+// short stop between sentences ("No. La respuesta…" pauses a full second
+// otherwise) goes only on lines with more than one. Same as
 // scripts/generate_audio.mjs.
-const SILENCE =
-  `<mstts:silence type="Leading-exact" value="0ms"/><mstts:silence type="Tailing-exact" value="0ms"/>` +
-  `<mstts:silence type="Sentenceboundary-exact" value="100ms"/>`;
+const SENTENCE_GAP = `<mstts:silence type="Sentenceboundary-exact" value="100ms"/>`;
+const MULTI_SENTENCE_RE = /[.!?…:;]\s+\S/;
 
 function ssml(text: string, rate: number, voice: string, pauseMarks: boolean) {
   const pct = Math.round((rate - 1) * 100);
   const body = pauseMarks ? withPauses(escapeXml(text)) : ssmlText(text.trim());
+  const gap = MULTI_SENTENCE_RE.test(text) ? SENTENCE_GAP : "";
+  const spoken = pct === 0 ? body : `<prosody rate="${pct > 0 ? "+" : ""}${pct}%">${body}</prosody>`;
   return (
     `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="es-ES">` +
-    `<voice name="${voice}">${SILENCE}<lang xml:lang="es-ES"><prosody rate="${pct >= 0 ? "+" : ""}${pct}%">${body}</prosody></lang></voice></speak>`
+    `<voice name="${voice}">${gap}${spoken}</voice></speak>`
   );
 }
 
