@@ -40,7 +40,7 @@ START_DATE = date(2026, 1, 1)
 
 # One file per day, daily/es/YYYY-MM-DD.json, named after the day it is played.
 DEFAULT_SETS_DIR = os.getenv("SETS_DIR", "daily/es")
-MODEL = os.getenv("OPENAI_MODEL", "gpt-5")
+MODEL = os.getenv("OPENAI_MODEL", "gpt-6.2-sol")  # gpt-5 shut down 2026-12-11
 MAX_PASSES = 3  # generate -> AI validate/fix -> re-validate
 MAX_REPAIRS = 3  # rounds of "rewrite just these letters" before starting over
 DEFAULT_BANK_PATH = os.getenv("BANK_PATH", "scripts/used_answers.json")

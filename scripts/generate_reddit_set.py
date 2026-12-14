@@ -38,7 +38,7 @@ TOPICS = [
     "Animals", "Technology", "Literature",
 ]
 
-MODEL = os.getenv("OPENAI_MODEL", "gpt-5")
+MODEL = os.getenv("OPENAI_MODEL", "gpt-6.2-sol")  # gpt-5 shut down 2026-12-11
 MAX_PASSES = 3  # generate -> AI validate/fix -> re-validate
 MAX_REPAIRS = 3  # rounds of "rewrite just these letters" before starting over
 BANK_PATH = os.getenv("REDDIT_BANK_PATH", "scripts/used_answers_en.json")
