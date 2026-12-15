@@ -1,0 +1,172 @@
+{
+  "id": "set-2026-12-16",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "In basketball, what play involves one player lobbing the ball near the rim so a teammate can catch it and score before landing?",
+      "answer": "alley-oop"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Which Belgian canal city is the capital of West Flanders?",
+      "answer": "Bruges",
+      "alt": [
+        "Brugge"
+      ]
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "What Italian term describes the use of light and shadow to give painted figures a sense of three-dimensional volume?",
+      "answer": "chiaroscuro"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Which Dutch city gave its name to a style of blue-and-white pottery and was the birthplace of Johannes Vermeer?",
+      "answer": "Delft"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "In golf, what is the term for finishing a hole two strokes under par?",
+      "answer": "eagle"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "What drawing technique makes an arm reaching toward the viewer look shorter on the page to convey depth?",
+      "answer": "foreshortening"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "What is the name of the white painting ground traditionally made by mixing animal glue with chalk or gypsum?",
+      "answer": "gesso"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "What is it called when one soccer player scores three goals in the same match?",
+      "answer": "hat trick",
+      "alt": [
+        "hat-trick"
+      ]
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Which Austrian city hosted the Winter Olympics in both 1964 and 1976?",
+      "answer": "Innsbruck"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "What spear-like implement do track and field athletes throw for distance after a run-up?",
+      "answer": "javelin"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "What is the world's second-highest mountain, located on the border between Pakistan and China?",
+      "answer": "K2"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Which printmaking method traditionally uses a greasy drawing on a flat limestone slab and relies on oil and water repelling each other?",
+      "answer": "lithography"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "In rugby union, what forms when a teammate binds onto the ball carrier, who is held by an opponent, while all three remain on their feet?",
+      "answer": "maul"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "In visual art, what is the term for the empty area around and between the main shapes in a composition?",
+      "answer": "negative space"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "What basic skateboarding trick lifts both the rider and the board into the air by snapping the tail down without using the hands?",
+      "answer": "ollie"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Which men's gymnastics apparatus has two handles and is used for continuous leg circles and scissor movements?",
+      "answer": "pommel horse"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "What is the largest resort town on the shores of New Zealand's Lake Wakatipu?",
+      "answer": "Queenstown"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "What is an organized series of races between sailboats or rowing boats called?",
+      "answer": "regatta"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "What printmaking technique uses a squeegee to push ink through a stenciled mesh onto paper or fabric?",
+      "answer": "screen printing",
+      "alt": [
+        "silkscreen printing",
+        "silkscreen",
+        "serigraphy"
+      ]
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "What kind of decorative wall hanging has its picture woven into the fabric rather than stitched onto it afterward?",
+      "answer": "tapestry"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Which Swedish city is home to the country's oldest university, founded in 1477?",
+      "answer": "Uppsala"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "In tennis, what is the general term for a shot played before the incoming ball bounces?",
+      "answer": "volley"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "In cricket, what is the structure made of three stumps topped by two bails called?",
+      "answer": "wicket"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "What is the capital of the Canadian province of Nova Scotia?",
+      "answer": "Halifax"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "What is the English name of China's Huang He, which carries sediment from the Loess Plateau into the Bohai Sea?",
+      "answer": "Yellow River"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "What is Germany's highest mountain, whose summit lies on the Austrian border?",
+      "answer": "Zugspitze"
+    }
+  ]
+}
