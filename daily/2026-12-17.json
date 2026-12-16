@@ -1,0 +1,173 @@
+{
+  "id": "set-2026-12-17",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "What kind of poem spells out a word or phrase with the first letter of each line?",
+      "answer": "Acrostic"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Who wrote and illustrated The Tale of Peter Rabbit?",
+      "answer": "Beatrix Potter"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "What common name is shared by three species of large flightless birds native to New Guinea and nearby regions and known for their helmetlike crests?",
+      "answer": "Cassowary"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "What is the surname of the artist who painted the melting clocks in The Persistence of Memory?",
+      "answer": "Dalí",
+      "alt": [
+        "Dali"
+      ]
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "What is the section after a novel's main narrative that tells readers what happened to the characters later?",
+      "answer": "Epilogue"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Which bird, named for its long, forked tail, appears on the flag of Kiribati?",
+      "answer": "Frigatebird"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Who painted American Gothic, which shows a man holding a pitchfork beside a woman?",
+      "answer": "Grant Wood"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Which Mark Twain character travels down the Mississippi River on a raft with a man named Jim?",
+      "answer": "Huckleberry Finn",
+      "alt": [
+        "Huck Finn"
+      ]
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "What is a handwritten book decorated with elaborate initials, painted illustrations, and often gold leaf called?",
+      "answer": "Illuminated manuscript"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Who drew the original published illustrations for Lewis Carroll's Alice's Adventures in Wonderland?",
+      "answer": "John Tenniel"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "What is the surname of the Swiss-born artist who created Twittering Machine and taught at the Bauhaus?",
+      "answer": "Klee"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "What is the North American name for a bird of the group known in Britain as divers?",
+      "answer": "Loon"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "What figure of speech describes one thing as another without using 'like' or 'as', as in 'the classroom was a zoo'?",
+      "answer": "Metaphor"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "What bird, named for its habit of wedging nuts into bark and hammering them open, often climbs down tree trunks headfirst?",
+      "answer": "Nuthatch"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Which character in Hamlet says, 'There's rosemary, that's for remembrance,' while handing out herbs and flowers?",
+      "answer": "Ophelia"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "What nickname does the narrator of Great Expectations say he gave himself as a child because he could not pronounce his full name?",
+      "answer": "Pip"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "What textile craft uses stitching to join a decorative top, a layer of batting, and a backing?",
+      "answer": "Quilting"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Which 18th-century art style, associated with Fragonard's The Swing, is known for pastel colors and playful ornament?",
+      "answer": "Rococo"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "What kind of 14-line poem comes in forms named for Petrarch and Shakespeare?",
+      "answer": "Sonnet"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "What is the title of Auguste Rodin's sculpture of a seated man resting his chin on his hand?",
+      "answer": "The Thinker"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Who wrote The Jungle, the 1906 novel about a Lithuanian immigrant family in Chicago's meatpacking district?",
+      "answer": "Upton Sinclair"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "What 19-line poetic form uses two repeating lines and was used by Dylan Thomas in 'Do not go gentle into that good night'?",
+      "answer": "Villanelle"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Which German hunting dog breed is nicknamed the 'gray ghost' for its silvery coat?",
+      "answer": "Weimaraner"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Which shaggy Arctic hoofed mammal can form a defensive circle around its calves and produces an undercoat called qiviut?",
+      "answer": "Musk ox",
+      "alt": [
+        "Muskox"
+      ]
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Which Dr. Seuss character orders his subjects to stack themselves so he can use them as a taller throne?",
+      "answer": "Yertle the Turtle",
+      "alt": [
+        "Yertle"
+      ]
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "What is the usual name for the hybrid offspring of a male zebra and a female horse?",
+      "answer": "Zorse"
+    }
+  ]
+}

@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-14",
-    "answers": [
-      "Aegean Sea",
-      "Bordeaux",
-      "Capri",
-      "Durian",
-      "Edam",
-      "Faroe Islands",
-      "Giza",
-      "Hanoi",
-      "Ibiza",
-      "Jakarta",
-      "Kyoto",
-      "Lisbon",
-      "Milan",
-      "Namibia",
-      "Oaxaca",
-      "Prague",
-      "Qingdao",
-      "Riga",
-      "Seine",
-      "Tbilisi",
-      "Utrecht",
-      "Venice",
-      "Wales",
-      "Alexandria",
-      "Yerevan",
-      "Zimbabwe"
-    ]
-  },
-  {
     "date": "2026-10-15",
     "answers": [
       "algorithm",
@@ -1857,6 +1826,37 @@
       "Halifax",
       "Yellow River",
       "Zugspitze"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "answers": [
+      "Acrostic",
+      "Beatrix Potter",
+      "Cassowary",
+      "Dalí",
+      "Epilogue",
+      "Frigatebird",
+      "Grant Wood",
+      "Huckleberry Finn",
+      "Illuminated manuscript",
+      "John Tenniel",
+      "Klee",
+      "Loon",
+      "Metaphor",
+      "Nuthatch",
+      "Ophelia",
+      "Pip",
+      "Quilting",
+      "Rococo",
+      "Sonnet",
+      "The Thinker",
+      "Upton Sinclair",
+      "Villanelle",
+      "Weimaraner",
+      "Musk ox",
+      "Yertle the Turtle",
+      "Zorse"
     ]
   }
 ]
