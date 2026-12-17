@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-15",
-    "answers": [
-      "algorithm",
-      "Bluetooth",
-      "capacitor",
-      "diode",
-      "encryption",
-      "firewall",
-      "GPU",
-      "hyperlink",
-      "inductor",
-      "joystick",
-      "karaoke",
-      "limiter",
-      "microphone",
-      "notch filter",
-      "octave",
-      "piano",
-      "quantization",
-      "reverb",
-      "sonata",
-      "techno",
-      "uplink",
-      "voltage",
-      "white dwarf",
-      "mixer",
-      "Yagi antenna",
-      "zydeco"
-    ]
-  },
-  {
     "date": "2026-10-16",
     "answers": [
       "Astana",
@@ -1857,6 +1826,37 @@
       "Musk ox",
       "Yertle the Turtle",
       "Zorse"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "answers": [
+      "Amélie",
+      "Baba Yaga",
+      "Clownfish",
+      "Dumbo",
+      "Ermine",
+      "Fenrir",
+      "Groundhog Day",
+      "Headless Horseman",
+      "Indri",
+      "Jackalope",
+      "Kelpie",
+      "Labyrinth",
+      "Mothman",
+      "Niffler",
+      "Opossum",
+      "Paddington",
+      "Queen of Hearts",
+      "Rhea",
+      "Sandman",
+      "Tengu",
+      "Ursula",
+      "Vampire bat",
+      "WALL-E",
+      "Fantastic Mr. Fox",
+      "Yowie",
+      "Zazu"
     ]
   }
 ]

@@ -1,0 +1,170 @@
+{
+  "id": "set-2026-12-18",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "In which 2001 French film does Audrey Tautou play a Parisian waitress who secretly improves the lives of people around her?",
+      "answer": "Amélie",
+      "alt": [
+        "Amelie"
+      ]
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Which witch of Slavic folklore lives in a hut that stands on chicken legs?",
+      "answer": "Baba Yaga"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "What kind of reef fish are Marlin and his son in Finding Nemo?",
+      "answer": "Clownfish"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Which 1941 Disney film follows a young circus elephant who learns to fly using his oversized ears?",
+      "answer": "Dumbo"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "What name is given to a stoat in its white winter coat?",
+      "answer": "Ermine"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Which giant wolf of Norse legend bites off the god Tyr's hand?",
+      "answer": "Fenrir"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "In which 1993 comedy does Bill Murray play a weather reporter stuck reliving February 2 in Punxsutawney?",
+      "answer": "Groundhog Day"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Which ghostly rider is said to haunt Sleepy Hollow and pursues Ichabod Crane in the 1949 Disney adaptation?",
+      "answer": "Headless Horseman"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Which large black-and-white lemur of Madagascar has a barely visible tail and is known for its loud, songlike calls?",
+      "answer": "Indri"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "What creature of American folklore looks like a jackrabbit with antlers?",
+      "answer": "Jackalope"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "What shape-shifting water spirit of Lowland Scottish folklore appears as a horse and lures unsuspecting riders into rivers?",
+      "answer": "Kelpie"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Which 1986 Jim Henson film stars David Bowie as the Goblin King?",
+      "answer": "Labyrinth"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "What name was given to the red-eyed, winged creature reportedly sighted near Point Pleasant, West Virginia, in the 1960s?",
+      "answer": "Mothman"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "In Fantastic Beasts and Where to Find Them, what kind of creature steals coins and other shiny objects at a New York bank?",
+      "answer": "Niffler"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "What marsupial, represented in the United States by a species named for Virginia, is famous for playing dead?",
+      "answer": "Opossum"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "What is the name of the marmalade-loving bear taken in by the Brown family in a 2014 film?",
+      "answer": "Paddington"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Which playing-card monarch shouts 'Off with their heads!' in Disney's 1951 film Alice in Wonderland?",
+      "answer": "Queen of Hearts"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "What is the common name shared by the greater and lesser species of large, flightless South American birds that resemble ostriches?",
+      "answer": "Rhea"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Which bedtime figure is said to sprinkle grains into children's eyes to bring on sleep and dreams?",
+      "answer": "Sandman"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Which mountain-dwelling beings of Japanese folklore are often depicted with birdlike features or long noses and are said to be skilled martial artists?",
+      "answer": "Tengu"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Which sea witch takes Ariel's voice in exchange for giving her human legs in Disney's 1989 animated film The Little Mermaid?",
+      "answer": "Ursula"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "What name is shared by the three kinds of bats that feed exclusively on blood?",
+      "answer": "Vampire bat",
+      "alt": [
+        "Vampire bats"
+      ]
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "What is the name of the trash-compacting robot who falls in love with EVE in a 2008 Pixar film?",
+      "answer": "WALL-E",
+      "alt": [
+        "WALL·E"
+      ]
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Which 2009 stop-motion film directed by Wes Anderson features the farmers Boggis, Bunce, and Bean?",
+      "answer": "Fantastic Mr. Fox"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "What is the usual modern name for the hairy, humanlike creature of Australian folklore often compared to North America's Bigfoot?",
+      "answer": "Yowie"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "What is the name of the hornbill who serves as Mufasa's majordomo in Disney's 1994 film The Lion King?",
+      "answer": "Zazu"
+    }
+  ]
+}
