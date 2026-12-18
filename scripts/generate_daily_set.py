@@ -46,6 +46,15 @@ MAX_REPAIRS = 3  # rounds of "rewrite just these letters" before starting over
 DEFAULT_BANK_PATH = os.getenv("BANK_PATH", "scripts/used_answers.json")
 BANK_MAX_ENTRIES = 60
 
+# Clue length, counted without the "Empieza por X:" prefix. Clues are read
+# aloud against the clock, so they must be short. Sets made with gpt-5 had a
+# median of 10 words, with 95% at 15 or fewer; gpt-6.2-sol wrote 16-17 when
+# not told otherwise. The prompts aim for 6-12 words; longer clues go back
+# for a rewrite. These caps reject only ~3% of the gpt-5 clues.
+TARGET_CLUE_WORDS = "6 y 12"
+MAX_CLUE_WORDS = 15
+MAX_CLUE_CHARS = 100
+
 
 def game_number_for_today(today_local: date) -> int:
     delta = (today_local - START_DATE).days
@@ -129,6 +138,17 @@ def enforce_answer_not_in_question(question: str, answer: str) -> None:
         raise ValueError("Answer must not be contained in the question.")
 
 
+def enforce_clue_length(question: str) -> None:
+    clue = re.sub(r"^\s*(Empieza\s+por|Contiene\s+la)\s+[A-ZÑ]\s*:\s*", "", question, flags=re.IGNORECASE).strip()
+    words = len(clue.split())
+    if words > MAX_CLUE_WORDS or len(clue) > MAX_CLUE_CHARS:
+        raise ValueError(
+            f"Clue too long: {words} words, {len(clue)} characters "
+            f"(max {MAX_CLUE_WORDS} words, {MAX_CLUE_CHARS} characters). "
+            "Cut it to one key fact."
+        )
+
+
 def answer_key(answer: str) -> str:
     return normalize_for_letter_check(answer).strip().lower()
 
@@ -178,6 +198,7 @@ def entry_problems(obj: dict, topics: List[str], excluded: set) -> dict:
 
             enforce_letter_constraint(letter, question, answer)
             enforce_answer_not_in_question(question, answer)
+            enforce_clue_length(question)
 
             key = answer_key(answer)
             if key in excluded:
@@ -250,6 +271,19 @@ CAMPO "topic":
 - Si una pregunta encaja en dos temas, elige el más específico.
 - Reparte las preguntas entre los 3 temas de forma razonablemente equilibrada.
 
+LONGITUD DE LA PISTA (muy importante: las preguntas se leen en voz alta contra reloj):
+- Pistas breves: entre {TARGET_CLUE_WORDS} palabras, NUNCA más de {MAX_CLUE_WORDS} (sin contar "Empieza por X:").
+- Estilo definición de diccionario, no una pregunta: "Luna de Saturno con géiseres de hielo.", no "¿Qué luna de Saturno...?".
+- UN solo dato clave por pista. No encadenes datos con comas o "y"; nada de fechas, cifras ni subordinadas de relleno.
+- La letra ya acota la respuesta: la pista solo tiene que ser inequívoca JUNTO CON la letra, no por sí sola.
+- Bien:
+  - "Empieza por D: En fútbol, jugador que ocupa la punta del ataque."
+  - "Empieza por F: Isla canaria cuya capital es Puerto del Rosario."
+  - "Empieza por D: Obra pictórica compuesta por dos paneles."
+- Mal (demasiado larga):
+  - "Empieza por A: Técnica de grabado en la que se dibuja con una punta sobre una plancha metálica barnizada y luego se usa un ácido para morder las líneas descubiertas."
+  - Mejor: "Empieza por A: Técnica de grabado que usa ácido sobre una plancha de metal."
+
 DIFICULTAD:
 - Mezcla fácil y media.
 - Debe haber maximo 3 preguntas difíciles (nivel universitario).
@@ -287,6 +321,9 @@ Tu tarea con este JSON:
 5) Verifica mezcla de dificultad con MAXIMO 3 preguntas difíciles (nivel universitario).
 6) Respuestas cortas (ideal 1–3 palabras), con tildes correctas.
 7) Respuestas de palabras en español.
+8) Pistas breves: entre {TARGET_CLUE_WORDS} palabras, NUNCA más de {MAX_CLUE_WORDS} (sin contar el prefijo),
+   con un solo dato clave y estilo definición. Si alguna es más larga, acórtala;
+   nunca alargues una pista para corregir otra cosa.
 
 Si TODO está bien: responde exactamente con "OK" (sin comillas, sin texto extra).
 Si hay CUALQUIER problema: devuelve SOLO el JSON corregido completo (sin Markdown, sin explicación),
@@ -331,6 +368,8 @@ REGLAS para cada entrada nueva:
   o por "Contiene la X:" (la respuesta DEBE contener X).
 - La respuesta NO debe aparecer dentro de la pregunta.
 - UNA única respuesta inequívoca. Respuesta corta (1–3 palabras), en español, con tildes.
+- Pista breve: entre {TARGET_CLUE_WORDS} palabras, NUNCA más de {MAX_CLUE_WORDS} (sin contar el prefijo).
+  Un solo dato clave, estilo definición. Si el problema es la longitud, acorta la pista.
 - "topic": una de {slugs_str}, la del tema real de la pregunta.
 - Dificultad fácil o media.
 

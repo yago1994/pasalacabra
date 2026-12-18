@@ -44,6 +44,15 @@ MAX_REPAIRS = 3  # rounds of "rewrite just these letters" before starting over
 BANK_PATH = os.getenv("REDDIT_BANK_PATH", "scripts/used_answers_en.json")
 BANK_MAX_ENTRIES = 60
 
+# Clue length. Clues are read aloud against the clock, so they must be short.
+# Sets made with gpt-5 had a median of 10 words, with 95% at 14 or fewer;
+# gpt-6.2-sol wrote 16-17 (as full "What ...?" questions) when not told
+# otherwise. The prompts aim for 6-12 words; longer clues go back for a
+# rewrite. These caps reject only ~2% of the gpt-5 clues.
+TARGET_CLUE_WORDS = "6-12"
+MAX_CLUE_WORDS = 15
+MAX_CLUE_CHARS = 100
+
 
 def target_date() -> date:
     """The UTC day this set is FOR. We generate a day ahead so the file is
@@ -109,6 +118,17 @@ def enforce_answer_not_in_question(question: str, answer: str) -> None:
         raise ValueError("Answer must not be contained in the question.")
 
 
+def enforce_clue_length(question: str) -> None:
+    clue = question.strip()
+    words = len(clue.split())
+    if words > MAX_CLUE_WORDS or len(clue) > MAX_CLUE_CHARS:
+        raise ValueError(
+            f"Clue too long: {words} words, {len(clue)} characters "
+            f"(max {MAX_CLUE_WORDS} words, {MAX_CLUE_CHARS} characters). "
+            "Cut it to one key fact."
+        )
+
+
 def answer_key(answer: str) -> str:
     return normalize_for_letter_check(answer).lower()
 
@@ -150,6 +170,7 @@ def entry_problems(obj: dict, excluded: set) -> dict:
 
             enforce_letter_constraint(letter, mode, question, answer)
             enforce_answer_not_in_question(question, answer)
+            enforce_clue_length(question)
 
             key = answer_key(answer)
             if key in excluded:
@@ -217,6 +238,23 @@ REQUIREMENTS:
 
 TOPICS (use ONLY these 3): {topics_str}
 
+CLUE LENGTH (very important: clues are read aloud against the clock):
+- Short clues: {TARGET_CLUE_WORDS} words, NEVER more than {MAX_CLUE_WORDS}.
+- Dictionary-definition style, not a question: "Old English hero who defeats
+  the monster Grendel.", not "What Old English hero...?".
+- ONE key fact per clue. Do not chain facts with commas or "and"; no dates,
+  figures or filler clauses.
+- The letter already narrows the answer: the clue only has to be unambiguous
+  TOGETHER WITH the letter, not on its own.
+- Good:
+  - "Old English hero who defeats the monster Grendel."
+  - "Japanese art of formal flower arranging."
+  - "Long narrative poem celebrating heroic deeds."
+- Bad (too long):
+  - "What common name is shared by three species of large flightless birds
+    native to New Guinea and nearby regions and known for their helmetlike crests?"
+  - Better: "Large flightless bird of New Guinea with a helmet-like crest."
+
 DIFFICULTY:
 - Mix easy and medium. At most 3 hard (university-level) questions.
 - Avoid the most obvious stock answer for each letter; prefer less predictable words.
@@ -243,6 +281,9 @@ Check this JSON:
 4) All questions are ONLY from these topics: {topics_str}.
 5) Difficulty mix with AT MOST 3 hard (university-level) questions.
 6) Short answers (ideally 1-3 words), correct English spelling.
+7) Short clues: {TARGET_CLUE_WORDS} words, NEVER more than {MAX_CLUE_WORDS}, one key fact,
+   definition style (not a "What ...?" question). Shorten any that are longer;
+   never lengthen a clue to fix something else.
 
 If EVERYTHING is fine: reply exactly "OK" (no quotes, no extra text).
 If there is ANY problem: return ONLY the corrected full JSON (no Markdown, no
@@ -286,6 +327,8 @@ RULES for each new entry:
 - "question" is PLAIN clue text, with no "Starts with X:" / "Contains X:" prefix.
 - The answer MUST NOT appear inside the question.
 - ONE unambiguous answer, short (1-3 words), correct English spelling.
+- Short clue: {TARGET_CLUE_WORDS} words, NEVER more than {MAX_CLUE_WORDS}. One key fact,
+  definition style. If the problem is length, shorten the clue.
 - Topic: one of {topics_str}. Easy or medium difficulty.
 - Optional "alt": ["..."] with common acceptable alternate spellings.
 
