@@ -4,153 +4,178 @@
   "questions": [
     {
       "letter": "A",
-      "topic": "historia",
-      "question": "Empieza por A: ¿En qué batalla de 1385 derrotaron las tropas de Juan I de Portugal a las de Juan I de Castilla?",
-      "answer": "Aljubarrota"
+      "topic": "musica",
+      "difficulty": "easy",
+      "question": "Empieza por A: Instrumento portátil de fuelle con teclas o botones.",
+      "answer": "acordeón"
     },
     {
       "letter": "B",
-      "topic": "historia",
-      "question": "Empieza por B: ¿Cómo se llamaba el segundo mes del calendario republicano francés, en cuyo día 18 se produjo el golpe de Estado de Napoleón Bonaparte?",
-      "answer": "Brumario"
+      "topic": "deporte",
+      "difficulty": "easy",
+      "question": "Empieza por B: Deporte de raqueta con un proyectil provisto de plumas.",
+      "answer": "bádminton"
     },
     {
       "letter": "C",
-      "topic": "historia",
-      "question": "Empieza por C: ¿Cómo se conoce a los sublevados castellanos que se enfrentaron a Carlos I y fueron derrotados en Villalar en 1521?",
-      "answer": "Comuneros"
+      "topic": "biologia",
+      "difficulty": "easy",
+      "question": "Empieza por C: Órgano muscular que bombea la sangre por el cuerpo.",
+      "answer": "corazón"
     },
     {
       "letter": "D",
       "topic": "deporte",
-      "question": "Empieza por D: En tenis, ¿cómo se llama la infracción por la que un jugador pierde el punto al fallar el primer y el segundo saque?",
-      "answer": "Doble falta"
+      "difficulty": "medium",
+      "question": "Empieza por D: Aceleración brusca de un ciclista para dejar atrás al grupo.",
+      "answer": "demarraje"
     },
     {
       "letter": "E",
-      "topic": "deporte",
-      "question": "Empieza por E: ¿Cuál es el nombre oficial en español del deporte olímpico que incluye las modalidades de velocidad, bloque y dificultad?",
-      "answer": "Escalada deportiva"
+      "topic": "biologia",
+      "difficulty": "easy",
+      "question": "Empieza por E: Órgano de la flor que produce el polen.",
+      "answer": "estambre"
     },
     {
       "letter": "F",
-      "topic": "culturageneral",
-      "question": "Empieza por F: ¿Cómo se llama un relato breve, como los de Esopo, que transmite una moraleja y suele estar protagonizado por animales que hablan?",
-      "answer": "Fábula"
+      "topic": "musica",
+      "difficulty": "easy",
+      "question": "Empieza por F: Instrumento de viento que suena al soplar contra un bisel.",
+      "answer": "flauta"
     },
     {
       "letter": "G",
       "topic": "deporte",
-      "question": "Empieza por G: ¿Cómo se llama el tiro de baloncesto que se ejecuta de lado a la canasta, con una sola mano y un movimiento del brazo por encima de la cabeza?",
-      "answer": "Gancho"
+      "difficulty": "easy",
+      "question": "Empieza por G: Disciplina olímpica que incluye coreografías con cinta y acompañamiento musical.",
+      "answer": "gimnasia rítmica"
     },
     {
       "letter": "H",
-      "topic": "historia",
-      "question": "Empieza por H: ¿Qué mujer de la XVIII dinastía egipcia reinó como faraón junto a Tutmosis III y mandó construir su templo funerario en Deir el Bahari?",
-      "answer": "Hatshepsut"
+      "topic": "biologia",
+      "difficulty": "medium",
+      "question": "Empieza por H: Glóbulo sanguíneo encargado de transportar oxígeno en los vertebrados.",
+      "answer": "hematíe"
     },
     {
       "letter": "I",
-      "topic": "historia",
-      "question": "Empieza por I: ¿Qué reina fue destronada por la Revolución de 1868 y abdicó dos años después en su hijo Alfonso XII?",
-      "answer": "Isabel II"
+      "topic": "musica",
+      "difficulty": "easy",
+      "question": "Empieza por I: Cualidad del sonido que distingue lo fuerte de lo débil.",
+      "answer": "intensidad"
     },
     {
       "letter": "J",
-      "topic": "deporte",
-      "question": "Empieza por J: ¿Qué expresión española traduce el término deportivo inglés «fair play»?",
-      "answer": "Juego limpio"
+      "topic": "biologia",
+      "difficulty": "medium",
+      "question": "Empieza por J: Molusco cefalópodo cuyo esqueleto interno calcáreo se llama sepión.",
+      "answer": "jibia"
     },
     {
       "letter": "L",
-      "topic": "culturageneral",
-      "question": "Empieza por L: ¿Cómo se llama el texto de una ópera que recoge lo que cantan o dicen los personajes?",
-      "answer": "Libreto"
+      "topic": "biologia",
+      "difficulty": "easy",
+      "question": "Empieza por L: Órgano muscular de la boca que alberga las papilas gustativas.",
+      "answer": "lengua"
     },
     {
       "letter": "M",
-      "topic": "deporte",
-      "question": "Empieza por M: En rugby, ¿cómo se llama la formación en la que los delanteros de ambos equipos se traban frente a frente y disputan el balón que se introduce por el túnel entre las primeras líneas?",
-      "answer": "Melé"
+      "topic": "musica",
+      "difficulty": "easy",
+      "question": "Empieza por M: Aparato que marca el pulso musical a velocidad regulable.",
+      "answer": "metrónomo"
     },
     {
       "letter": "N",
-      "topic": "historia",
-      "question": "Empieza por N: ¿Qué reina egipcia, esposa principal de Akenatón, está representada en el célebre busto policromado que se expone en el Neues Museum de Berlín?",
-      "answer": "Nefertiti"
+      "topic": "deporte",
+      "difficulty": "medium",
+      "question": "Empieza por N: Anglicismo adaptado que designa la derrota por cuenta de diez.",
+      "answer": "nocaut"
     },
     {
       "letter": "Ñ",
-      "topic": "culturageneral",
-      "question": "Contiene la Ñ: ¿Cómo se llama el gesto de cerrar brevemente un solo ojo para expresar complicidad?",
-      "answer": "Guiño"
+      "topic": "musica",
+      "difficulty": "easy",
+      "question": "Contiene la Ñ: Instrumento de percusión con conchas de madera que entrechocan.",
+      "answer": "castañuelas"
     },
     {
       "letter": "O",
-      "topic": "historia",
-      "question": "Empieza por O: ¿Cómo se conoce a los miembros del pueblo mesoamericano que esculpió las cabezas colosales de piedra halladas en lugares como San Lorenzo y La Venta?",
-      "answer": "Olmecas"
+      "topic": "biologia",
+      "difficulty": "medium",
+      "question": "Empieza por O: Cubierta ósea que protege las branquias de muchos peces.",
+      "answer": "opérculo"
     },
     {
       "letter": "P",
       "topic": "deporte",
-      "question": "Empieza por P: En una eliminatoria de fútbol, ¿cómo se llama el periodo de dos partes de quince minutos que puede disputarse para resolver un empate?",
-      "answer": "Prórroga"
+      "difficulty": "easy",
+      "question": "Empieza por P: Infracción de baloncesto por avanzar ilegalmente sin botar el balón.",
+      "answer": "pasos"
     },
     {
       "letter": "Q",
-      "topic": "culturageneral",
-      "question": "Empieza por Q: ¿Qué plato mexicano suele consistir en una tortilla doblada y rellena, y tiene un nombre que deriva del de un producto lácteo?",
-      "answer": "Quesadilla"
+      "topic": "musica",
+      "difficulty": "hard",
+      "question": "Empieza por Q: Grupo irregular de cinco figuras que ocupan cuatro de igual valor.",
+      "answer": "quintillo"
     },
     {
       "letter": "R",
-      "topic": "historia",
-      "question": "Empieza por R: ¿Cómo se llama la etapa histórica española que comenzó con el regreso de los Borbones al trono en la persona de Alfonso XII?",
-      "answer": "Restauración borbónica"
+      "topic": "deporte",
+      "difficulty": "easy",
+      "question": "Empieza por R: Modalidad atlética por equipos en la que se transmite un testigo.",
+      "answer": "relevo"
     },
     {
       "letter": "S",
-      "topic": "deporte",
-      "question": "Empieza por S: ¿Cuál de las tres armas de la esgrima deportiva permite puntuar con el filo, el contrafilo o la punta?",
-      "answer": "Sable"
+      "topic": "musica",
+      "difficulty": "medium",
+      "question": "Empieza por S: Nota iniciada en parte débil que se prolonga sobre parte fuerte.",
+      "answer": "síncopa"
     },
     {
       "letter": "T",
-      "topic": "historia",
-      "question": "Empieza por T: ¿Frente a qué cabo gaditano derrotó la flota británica de Nelson a la escuadra franco-española en 1805?",
-      "answer": "Trafalgar"
+      "topic": "biologia",
+      "difficulty": "easy",
+      "question": "Empieza por T: Conducto respiratorio que comunica la laringe con los bronquios.",
+      "answer": "tráquea"
     },
     {
       "letter": "U",
-      "topic": "culturageneral",
-      "question": "Empieza por U: ¿Cómo se llama la criatura legendaria con aspecto de caballo y un solo cuerno en la frente?",
-      "answer": "Unicornio"
+      "topic": "deporte",
+      "difficulty": "medium",
+      "question": "Empieza por U: Carrera a pie de distancia superior a la del maratón.",
+      "answer": "ultramaratón"
     },
     {
       "letter": "V",
-      "topic": "deporte",
-      "question": "Empieza por V: En bádminton, ¿cómo se llama la pieza con base de corcho y una corona de plumas o material sintético que se golpea con la raqueta?",
-      "answer": "Volante"
+      "topic": "musica",
+      "difficulty": "easy",
+      "question": "Empieza por V: Instrumento de cuerda frotada de registro entre violín y violonchelo.",
+      "answer": "viola"
     },
     {
       "letter": "X",
-      "topic": "culturageneral",
-      "question": "Contiene la X: ¿Qué instrumento habitual en el jazz pertenece a la familia de viento madera pese a tener un cuerpo metálico y se toca con una boquilla de lengüeta simple?",
-      "answer": "Saxofón"
+      "topic": "biologia",
+      "difficulty": "medium",
+      "question": "Contiene la X: Músculo que reduce el ángulo articular al contraerse.",
+      "answer": "flexor"
     },
     {
       "letter": "Y",
-      "topic": "culturageneral",
-      "question": "Empieza por Y: ¿Cómo se llama el juguete de dos discos unidos por un eje que baja y vuelve a subir por el cordel enrollado en ese eje?",
-      "answer": "Yoyó"
+      "topic": "musica",
+      "difficulty": "hard",
+      "question": "Contiene la Y: Nota ornamental que toma su duración de la nota principal.",
+      "answer": "apoyatura"
     },
     {
       "letter": "Z",
-      "topic": "culturageneral",
-      "question": "Empieza por Z: ¿Cómo se llama cada uno de los dos palos provistos de un apoyo para los pies que permiten caminar a cierta altura del suelo?",
-      "answer": "Zanco"
+      "topic": "biologia",
+      "difficulty": "medium",
+      "question": "Empieza por Z: Órgano vegetal filamentoso que se enrolla para sujetar la planta.",
+      "answer": "zarcillo"
     }
   ]
 }
