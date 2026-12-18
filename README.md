@@ -138,11 +138,9 @@ Each run creates whichever of today and tomorrow (UTC) has no set yet, so the
 next game is deployed before midnight and a failed day fills itself in on the
 next run. `TARGET_DATE=YYYY-MM-DD` regenerates one specific day.
 
-Both the Spanish daily generator and the English Reddit generator (and any other
-OpenAI usage) default to **GPT-5**. The OpenAI API key is locked down so only
-GPT-5 is allowed. Later we should try other models to see whether they produce
-sets of similar quality at lower cost (`OPENAI_MODEL` overrides the default once
-the API allowlist is widened).
+Both the Spanish daily generator and the English Reddit generator default to
+**gpt-6.2-sol** (GPT-5 was shut down on 2026-12-11). `OPENAI_MODEL` overrides
+the default, as long as the API key's allowlist permits that model.
 
 Local run:
 ```bash
@@ -159,7 +157,14 @@ Rules enforced by the generator:
   label actually matches the question.
 - Questions are drawn from 3 randomly selected topics:
   Astronomía, Biología, Música, Deporte, Ciencia, Cine, Historia, Geografía, Arte, Folklore, Cultura
-- Mixed difficulty with at least 3 hard (university-level) questions
+- Short clues: the prompt asks for 6–12 words in a definition style, one key
+  fact each. Any clue over 15 words or 100 characters (prefix not counted) goes
+  back to the model for a rewrite. Clues are read aloud against the clock.
+- Difficulty mix per set: 12–14 easy (anyone who went through secondary
+  school knows it), 2–3 hard (university or specialist), the rest medium (a
+  cultured adult knows it). The model labels each question; the job log prints
+  the counts and warns when they miss the target, but nothing re-rates them.
+  Spanish files keep the label in `difficulty`; the Reddit files leave it out.
 - Secondary AI validation pass verifies/fixes output
 
 Workflow:
