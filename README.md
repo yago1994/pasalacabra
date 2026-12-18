@@ -160,7 +160,11 @@ Rules enforced by the generator:
 - Short clues: the prompt asks for 6–12 words in a definition style, one key
   fact each. Any clue over 15 words or 100 characters (prefix not counted) goes
   back to the model for a rewrite. Clues are read aloud against the clock.
-- Mixed difficulty with at most 3 hard (university-level) questions
+- Difficulty mix per set: 12–14 easy (anyone who went through secondary
+  school knows it), 2–3 hard (university or specialist), the rest medium (a
+  cultured adult knows it). The model labels each question; the job log prints
+  the counts and warns when they miss the target, but nothing re-rates them.
+  Spanish files keep the label in `difficulty`; the Reddit files leave it out.
 - Secondary AI validation pass verifies/fixes output
 
 Workflow:

@@ -55,6 +55,16 @@ TARGET_CLUE_WORDS = "6 y 12"
 MAX_CLUE_WORDS = 15
 MAX_CLUE_CHARS = 100
 
+# Difficulty mix per set; medium is the rest. The prompts define each level
+# by who would know the answer: easy = anyone who went through secondary
+# school, medium = a cultured adult, hard = university or specialist. (Blind
+# ratings in Dec 2026 found gpt-6.2-sol writing 6.4 hard per set, up to 11.)
+# The model labels each entry; the labels are logged and kept in the file,
+# not checked by a separate rating call.
+EASY_RANGE = (12, 14)
+HARD_RANGE = (2, 3)
+LEVELS = ("easy", "medium", "hard")
+
 
 def game_number_for_today(today_local: date) -> int:
     delta = (today_local - START_DATE).days
@@ -252,7 +262,7 @@ REQUISITOS:
 - Debe haber exactamente {len(LETTERS)} preguntas, una por letra.
 - Letras exactas y en este orden: [{letters_str}]
 - Formato EXACTO por entrada:
-  {{ "letter": "A", "topic": "cine", "question": "Empieza por A: ...", "answer": "..." }}
+  {{ "letter": "A", "topic": "cine", "difficulty": "easy", "question": "Empieza por A: ...", "answer": "..." }}
 - Usa solo estos prefijos:
   - "Empieza por X:"  (y la respuesta DEBE empezar por X)
   - "Contiene la X:"  (y la respuesta DEBE contener X)
@@ -284,10 +294,18 @@ LONGITUD DE LA PISTA (muy importante: las preguntas se leen en voz alta contra r
   - "Empieza por A: Técnica de grabado en la que se dibuja con una punta sobre una plancha metálica barnizada y luego se usa un ácido para morder las líneas descubiertas."
   - Mejor: "Empieza por A: Técnica de grabado que usa ácido sobre una plancha de metal."
 
-DIFICULTAD:
-- Mezcla fácil y media.
-- Debe haber maximo 3 preguntas difíciles (nivel universitario).
-- Evita las respuestas más trilladas de cada letra; prefiere palabras menos obvias.
+DIFICULTAD (es un juego de saber: nada de adivinanzas infantiles):
+- FÁCIL ("easy"): la sabe cualquiera que haya pasado por el instituto.
+  Ej.: "Empieza por C: Capital de Australia." → Canberra
+- MEDIA ("medium"): la sabe un adulto culto, que lee y sigue la actualidad, aunque no se estudie en el instituto.
+  Ej.: "Empieza por E: Pueblo de la Italia antigua que influyó en Roma." → etruscos
+- DIFÍCIL ("hard"): hace falta formación universitaria o de especialista.
+  Ej.: "Empieza por H: Hueso del cuello con forma de herradura." → hioides
+- Los ejemplos son solo de estilo: no uses esas respuestas.
+- Reparto del set: entre {EASY_RANGE[0]} y {EASY_RANGE[1]} fáciles, entre {HARD_RANGE[0]} y {HARD_RANGE[1]} difíciles y el resto medias.
+- Marca cada entrada con su "difficulty". Si dudas entre dos niveles, cuéntala como
+  la más difícil, y si así te pasas de difíciles, cámbiala por una pregunta más fácil.
+- Evita las respuestas más repetidas de cada letra, pero una pregunta fácil debe seguir siendo fácil.
 {excluded_section}
 METADATOS:
 - id: "set_01"
@@ -318,7 +336,13 @@ Tu tarea con este JSON:
 4b) Verifica que CADA entrada lleve "topic" con una de estas etiquetas: {slugs_str},
    y que la etiqueta corresponda de verdad al tema de esa pregunta. Corrige la
    etiqueta si está mal puesta.
-5) Verifica mezcla de dificultad con MAXIMO 3 preguntas difíciles (nivel universitario).
+5) Verifica la dificultad de cada pregunta y corrige su "difficulty" si está mal:
+   - "easy": la sabe cualquiera que haya pasado por el instituto.
+   - "medium": la sabe un adulto culto, que lee y sigue la actualidad, aunque no se estudie en el instituto.
+   - "hard": hace falta formación universitaria o de especialista.
+   Si una pregunta es una adivinanza infantil (la sabría un niño), cámbiala por otra.
+   Debe haber entre {EASY_RANGE[0]} y {EASY_RANGE[1]} "easy" y entre {HARD_RANGE[0]} y {HARD_RANGE[1]} "hard"; el resto "medium".
+   Si no se cumple, sustituye preguntas por otras del nivel que falte.
 6) Respuestas cortas (ideal 1–3 palabras), con tildes correctas.
 7) Respuestas de palabras en español.
 8) Pistas breves: entre {TARGET_CLUE_WORDS} palabras, NUNCA más de {MAX_CLUE_WORDS} (sin contar el prefijo),
@@ -371,10 +395,12 @@ REGLAS para cada entrada nueva:
 - Pista breve: entre {TARGET_CLUE_WORDS} palabras, NUNCA más de {MAX_CLUE_WORDS} (sin contar el prefijo).
   Un solo dato clave, estilo definición. Si el problema es la longitud, acorta la pista.
 - "topic": una de {slugs_str}, la del tema real de la pregunta.
-- Dificultad fácil o media.
+- Dificultad fácil (la sabe cualquiera que haya pasado por el instituto) o media
+  (la sabe un adulto culto, aunque no se estudie en el instituto), salvo que el
+  problema pida otra cosa. Indícala en "difficulty".
 
 Devuelve SOLO JSON válido (sin Markdown), una entrada por cada letra pedida:
-{{ "questions": [ {{ "letter": "X", "topic": "...", "question": "...", "answer": "..." }} ] }}
+{{ "questions": [ {{ "letter": "X", "topic": "...", "difficulty": "easy", "question": "...", "answer": "..." }} ] }}
 """.strip()
 
 
@@ -426,6 +452,24 @@ def repair_until_clean(client: OpenAI, obj: dict, topics: List[str], excluded: s
             if q["letter"] in problems and q["letter"] in by_letter:
                 obj["questions"][i] = {**by_letter[q["letter"]], "letter": q["letter"]}
     raise ValueError(f"Still invalid after {MAX_REPAIRS} repairs: {problems}")
+
+
+def log_difficulty(obj: dict) -> None:
+    """Print the model's own easy/medium/hard counts, and drop any label that
+    is not one of LEVELS so the file only holds clean values."""
+    counts = {lvl: 0 for lvl in LEVELS}
+    for q in obj["questions"]:
+        level = str(q.get("difficulty", "")).strip().lower()
+        if level in LEVELS:
+            q["difficulty"] = level
+            counts[level] += 1
+        else:
+            q.pop("difficulty", None)
+    unlabelled = len(obj["questions"]) - sum(counts.values())
+    summary = ", ".join(f"{n} {lvl}" for lvl, n in counts.items())
+    print(f"Difficulty (model's own labels): {summary}" + (f", {unlabelled} unlabelled" if unlabelled else ""))
+    if not (EASY_RANGE[0] <= counts["easy"] <= EASY_RANGE[1] and HARD_RANGE[0] <= counts["hard"] <= HARD_RANGE[1]):
+        print(f"WARNING: outside the target of {EASY_RANGE[0]}-{EASY_RANGE[1]} easy and {HARD_RANGE[0]}-{HARD_RANGE[1]} hard.")
 
 
 def set_path_for(day: date) -> str:
@@ -512,6 +556,7 @@ def generate_for(client: OpenAI, today_local: date) -> None:
     # The model is asked for id "set_01" (what the prompts and validator check);
     # the file on disk is named after its day.
     obj["id"] = f"es-{today_local.isoformat()}"
+    log_difficulty(obj)
     path = set_path_for(today_local)
     write_set(path, obj)
     update_answer_bank(DEFAULT_BANK_PATH, today_local, game_no, obj)

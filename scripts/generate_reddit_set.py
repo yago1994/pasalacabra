@@ -53,6 +53,15 @@ TARGET_CLUE_WORDS = "6-12"
 MAX_CLUE_WORDS = 15
 MAX_CLUE_CHARS = 100
 
+# Difficulty mix per set; medium is the rest. The prompts define each level
+# by who would know the answer: easy = anyone who went through high school,
+# medium = a well-read adult, hard = university or specialist. The model
+# labels each entry; the counts are logged, and the label is dropped before
+# writing because the Reddit app's QA schema has no such field.
+EASY_RANGE = (12, 14)
+HARD_RANGE = (2, 3)
+LEVELS = ("easy", "medium", "hard")
+
 
 def target_date() -> date:
     """The UTC day this set is FOR. We generate a day ahead so the file is
@@ -222,7 +231,7 @@ REQUIREMENTS:
 - Exactly {len(LETTERS)} questions, one per letter.
 - Letters exactly, in this order: [{letters_str}]
 - EXACT shape per entry:
-  {{ "letter": "A", "mode": "starts", "question": "...", "answer": "..." }}
+  {{ "letter": "A", "mode": "starts", "difficulty": "easy", "question": "...", "answer": "..." }}
 - "mode" is either:
   - "starts"   -> the answer MUST start with that letter
   - "contains" -> the answer MUST contain that letter (use when a natural
@@ -255,9 +264,21 @@ CLUE LENGTH (very important: clues are read aloud against the clock):
     native to New Guinea and nearby regions and known for their helmetlike crests?"
   - Better: "Large flightless bird of New Guinea with a helmet-like crest."
 
-DIFFICULTY:
-- Mix easy and medium. At most 3 hard (university-level) questions.
-- Avoid the most obvious stock answer for each letter; prefer less predictable words.
+DIFFICULTY (this is a knowledge game: no children's riddles):
+- EASY ("easy"): anyone who went through high school knows it.
+  E.g. "Capital city of Australia." -> Canberra
+- MEDIUM ("medium"): a well-read adult who follows culture and the news knows
+  it, even though it isn't taught in school.
+  E.g. "Beat Generation author of On the Road." -> Kerouac
+- HARD ("hard"): you need a university education or specialist knowledge.
+  E.g. "Horseshoe-shaped bone in the neck." -> hyoid
+- The examples only show the style: do not use those answers.
+- Set mix: {EASY_RANGE[0]}-{EASY_RANGE[1]} easy, {HARD_RANGE[0]}-{HARD_RANGE[1]} hard, the rest medium.
+- Label each entry with its "difficulty". If unsure between two levels, count
+  it as the harder one, and if that puts you over on hard, swap it for an
+  easier question.
+- Avoid the most repeated stock answer for each letter, but an easy question
+  must stay easy.
 {excluded_section}
 Return a JSON object shaped exactly:
 {{
@@ -279,7 +300,13 @@ Check this JSON:
 3) "mode" is correct: "starts" => answer starts with the letter; "contains" =>
    answer contains the letter. The question is PLAIN clue text with NO prefix.
 4) All questions are ONLY from these topics: {topics_str}.
-5) Difficulty mix with AT MOST 3 hard (university-level) questions.
+5) Check each question's difficulty and fix its "difficulty" label if wrong:
+   - "easy": anyone who went through high school knows it.
+   - "medium": a well-read adult knows it, even though it isn't taught in school.
+   - "hard": you need a university education or specialist knowledge.
+   If a question is a children's riddle (a child would know it), replace it.
+   There must be {EASY_RANGE[0]}-{EASY_RANGE[1]} "easy" and {HARD_RANGE[0]}-{HARD_RANGE[1]} "hard"; the rest "medium".
+   If not, replace questions with ones of the missing level.
 6) Short answers (ideally 1-3 words), correct English spelling.
 7) Short clues: {TARGET_CLUE_WORDS} words, NEVER more than {MAX_CLUE_WORDS}, one key fact,
    definition style (not a "What ...?" question). Shorten any that are longer;
@@ -329,7 +356,10 @@ RULES for each new entry:
 - ONE unambiguous answer, short (1-3 words), correct English spelling.
 - Short clue: {TARGET_CLUE_WORDS} words, NEVER more than {MAX_CLUE_WORDS}. One key fact,
   definition style. If the problem is length, shorten the clue.
-- Topic: one of {topics_str}. Easy or medium difficulty.
+- Topic: one of {topics_str}.
+- Easy (anyone who went through high school knows it) or medium (a well-read
+  adult knows it, even though it isn't taught in school), unless the problem
+  asks otherwise.
 - Optional "alt": ["..."] with common acceptable alternate spellings.
 
 Return ONLY valid JSON (no Markdown), one entry per requested letter:
@@ -400,6 +430,21 @@ def get_excluded_answers(bank: list) -> set:
     return excluded
 
 
+def log_and_drop_difficulty(obj: dict) -> None:
+    """Print the model's own easy/medium/hard counts, then remove the label:
+    the Reddit app's QA schema has no such field."""
+    counts = {lvl: 0 for lvl in LEVELS}
+    for q in obj["questions"]:
+        level = str(q.pop("difficulty", "")).strip().lower()
+        if level in LEVELS:
+            counts[level] += 1
+    unlabelled = len(obj["questions"]) - sum(counts.values())
+    summary = ", ".join(f"{n} {lvl}" for lvl, n in counts.items())
+    print(f"Difficulty (model's own labels): {summary}" + (f", {unlabelled} unlabelled" if unlabelled else ""))
+    if not (EASY_RANGE[0] <= counts["easy"] <= EASY_RANGE[1] and HARD_RANGE[0] <= counts["hard"] <= HARD_RANGE[1]):
+        print(f"WARNING: outside the target of {EASY_RANGE[0]}-{EASY_RANGE[1]} easy and {HARD_RANGE[0]}-{HARD_RANGE[1]} hard.")
+
+
 def write_set(path: str, obj: dict) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -459,6 +504,7 @@ def main() -> None:
     if obj is None:
         raise RuntimeError(f"Failed to generate a valid set after {MAX_PASSES} passes: {last_err}")
 
+    log_and_drop_difficulty(obj)
     path = out_path(for_date)
     write_set(path, obj)
     update_answer_bank(BANK_PATH, for_date, obj)
