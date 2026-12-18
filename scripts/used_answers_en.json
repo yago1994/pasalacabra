@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-16",
-    "answers": [
-      "Astana",
-      "Brandenburg Gate",
-      "Caspian Sea",
-      "Didgeridoo",
-      "Eiffel Tower",
-      "Fiji",
-      "Guadalcanal",
-      "Hanseatic League",
-      "Ivory Coast",
-      "Jericho",
-      "Khartoum",
-      "Lusaka",
-      "Motown",
-      "Nuremberg Trials",
-      "Oregon Trail",
-      "Petra",
-      "Iroquois",
-      "Rigoletto",
-      "Sardinia",
-      "Trombone",
-      "Ulaanbaatar",
-      "Vikings",
-      "Westminster Abbey",
-      "Uxmal",
-      "Ypres",
-      "Zurich"
-    ]
-  },
-  {
     "date": "2026-10-17",
     "answers": [
       "Allegro",
@@ -1857,6 +1826,37 @@
       "Fantastic Mr. Fox",
       "Yowie",
       "Zazu"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "answers": [
+      "Altair",
+      "Bassoon",
+      "Callisto",
+      "Durban",
+      "Europa",
+      "Falsetto",
+      "Granada",
+      "Halley's Comet",
+      "Inverness",
+      "Joni Mitchell",
+      "Kuiper Belt",
+      "Legato",
+      "Maastricht",
+      "Neptune",
+      "Octave",
+      "Proxima Centauri",
+      "Quincy Jones",
+      "Riga",
+      "Syncopation",
+      "Titan",
+      "Utrecht",
+      "Vega",
+      "Waltz",
+      "Oaxaca",
+      "Yerevan",
+      "Zimbabwe"
     ]
   }
 ]

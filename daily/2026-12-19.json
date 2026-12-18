@@ -1,0 +1,161 @@
+{
+  "id": "set-2026-12-19",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "What is the brightest star in Aquila, the constellation of the eagle?",
+      "answer": "Altair"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Which orchestral double-reed instrument has a long wooden body, a curved metal tube that holds the reed, and a lowest standard note of B-flat below the cello's lowest C?",
+      "answer": "Bassoon"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Which of Jupiter's four Galilean moons orbits farthest from the planet?",
+      "answer": "Callisto"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Which South African port city is home to the Golden Mile beachfront and uShaka Marine World?",
+      "answer": "Durban"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Which of Jupiter's Galilean moons is the target of NASA's Clipper mission to study a likely ocean beneath its icy crust?",
+      "answer": "Europa"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "What vocal register takes its name from the Italian word for 'false' and is often used by male singers to produce light, airy notes above their modal range?",
+      "answer": "Falsetto"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Which Spanish city at the foot of the Sierra Nevada is home to the Alhambra?",
+      "answer": "Granada"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Which comet passed closest to the Sun in 1986 and is expected to do so again in 2061?",
+      "answer": "Halley's Comet"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Which Scottish city lies on the River Ness at the northeastern end of the Great Glen?",
+      "answer": "Inverness"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Which Canadian singer-songwriter released the album Blue and wrote Big Yellow Taxi?",
+      "answer": "Joni Mitchell"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "What is the name of the broad band of icy bodies beyond Neptune that includes Pluto?",
+      "answer": "Kuiper Belt"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "What Italian musical instruction tells a performer to play notes smoothly and connectedly rather than detached?",
+      "answer": "Legato"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "In which Dutch city was the treaty that established the European Union signed in 1992?",
+      "answer": "Maastricht"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "On which planet did Voyager 2 photograph a storm known as the Great Dark Spot?",
+      "answer": "Neptune"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "What musical interval separates two pitches when one has exactly twice the frequency of the other?",
+      "answer": "Octave"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "What is the closest star to Earth after the Sun?",
+      "answer": "Proxima Centauri"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Who produced Michael Jackson's albums Off the Wall, Thriller, and Bad?",
+      "answer": "Quincy Jones"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Which Baltic capital lies on the Daugava River and is known for its Art Nouveau buildings?",
+      "answer": "Riga"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "What is the musical term for shifting rhythmic emphasis to weak beats or offbeats?",
+      "answer": "Syncopation"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "On which moon of Saturn did the Huygens probe land in 2005?",
+      "answer": "Titan"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Which Dutch city is home to the Dom Tower, the tallest church tower in the Netherlands?",
+      "answer": "Utrecht"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Which bright star in Lyra forms the Summer Triangle with Deneb and Altair?",
+      "answer": "Vega"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "What dance in triple time is exemplified by Johann Strauss II's The Blue Danube?",
+      "answer": "Waltz"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Which Mexican state contains both the archaeological site of Monte Albán and the Pacific resort town of Puerto Escondido?",
+      "answer": "Oaxaca"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Which city is the capital of Armenia?",
+      "answer": "Yerevan"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Which landlocked African country has Harare as its capital?",
+      "answer": "Zimbabwe"
+    }
+  ]
+}
