@@ -25,6 +25,8 @@ export type AzureRecognizerBundle = {
   health: () => MicHealth;
   /** The context the mic is captured in */
   audioContext: AudioContext;
+  /** How long fetching the speech token took (0 when it was cached or faked). */
+  tokenMs: number;
 };
 
 export interface CreateAzureRecognizerOptions {
@@ -58,6 +60,7 @@ export async function createAzureRecognizer(
 ): Promise<AzureRecognizerBundle> {
   if (FAKE_STT) return createFakeRecognizer(options.audioContext);
   let auth: Awaited<ReturnType<typeof getAzureAuth>>;
+  const tokenStartedAt = performance.now();
   try {
     auth = await getAzureAuth(false);
   } catch (err) {
@@ -65,6 +68,7 @@ export async function createAzureRecognizer(
     throw new SpeechServiceError(err instanceof Error ? err.message : String(err));
   }
   const { token, region } = auth;
+  const tokenMs = Math.round(performance.now() - tokenStartedAt);
 
   const speechConfig = sdk.SpeechConfig.fromAuthorizationToken(token, region);
   speechConfig.speechRecognitionLanguage = "es-ES";
@@ -101,5 +105,6 @@ export async function createAzureRecognizer(
     resume: audioBundle.resume,
     health: audioBundle.health,
     audioContext: audioBundle.audioContext,
+    tokenMs,
   };
 }

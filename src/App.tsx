@@ -149,6 +149,15 @@ function computeWinnerIds(snaps: PlayerSnapshot[]): Set<string> {
 const DAILY_STORAGE_KEY = "pasalacabra_daily";
 // Still downloading the day's audio after this long: warn about the connection.
 const AUDIO_SLOW_MS = 8000;
+// The speech connection can be too weak to play live even when the questions
+// are already on the phone: Azure then hears the player late or not at all.
+type SpeechSlowKind = "connect" | "lag" | "no-response";
+// Getting the speech token, or connecting to Azure, took longer than this.
+const SPEECH_CONNECT_SLOW_MS = 4000;
+// Azure's results are this far behind the audio we've sent it.
+const SPEECH_LAG_SLOW_MS = 3000;
+// The player spoke and Azure sent nothing back for this long.
+const SPEECH_NO_RESPONSE_MS = 5000;
 
 type DailyStoredResult = {
   gameNo: number;
@@ -532,6 +541,9 @@ export default function App() {
   const [audioPreload, setAudioPreload] = useState<PregenProgress | null>(null);
   const [audioSlowFor, setAudioSlowFor] = useState<string | null>(null);
   const [audioBypassFor, setAudioBypassFor] = useState<string | null>(null);
+  const [speechSlow, setSpeechSlow] = useState<SpeechSlowKind | null>(null);
+  const lastRecogEventAtRef = useRef<number>(0);
+  const speechSlowReportedRef = useRef<Set<string>>(new Set());
   const audioPreloadReportedRef = useRef<Set<string>>(new Set());
   const micPausedRef = useRef<boolean>(false);
   const sttArmedRef = useRef<boolean>(false);
@@ -614,6 +626,37 @@ export default function App() {
     setPermissionNotice("explain");
     sttLog("android mic primer shown");
     return true;
+  }
+
+  function flagSpeechSlow(kind: SpeechSlowKind, details: Record<string, number>) {
+    setSpeechSlow(kind);
+    sttLog("speech slow", { kind, ...details });
+    if (speechSlowReportedRef.current.has(kind)) return;
+    speechSlowReportedRef.current.add(kind);
+    trackPendoEvent("Speech Slow", {
+      kind,
+      ...details,
+      phase: phaseRef.current,
+      online: navigator.onLine,
+      ...describeBrowser(),
+      userAgent: navigator.userAgent.slice(0, 300),
+    });
+  }
+
+  /**
+   * How far behind the player Azure is: a result says where in the audio it
+   * stands, and we know how much audio we've sent. On a weak uplink the gap
+   * grows (the SDK keeps queueing audio it can't upload), so the answer is
+   * heard seconds late or after the question has moved on.
+   */
+  function noteRecognizerHeard(result: sdk.SpeechRecognitionResult) {
+    lastRecogEventAtRef.current = Date.now();
+    const h = micHealthRef.current?.();
+    if (!h?.pushedMs || !result.duration) return;
+    const lagMs = Math.round(h.pushedMs - (result.offset + result.duration) / 10_000);
+    sttLog("heard", { lagMs });
+    if (lagMs > SPEECH_LAG_SLOW_MS) flagSpeechSlow("lag", { lagMs });
+    else if (lagMs < SPEECH_LAG_SLOW_MS / 2) setSpeechSlow((s) => (s === "lag" || s === "no-response" ? null : s));
   }
 
   async function warmupMicrophoneOnce() {
@@ -1561,6 +1604,7 @@ export default function App() {
     const gen = sttGenRef.current;
 
     let r: sdk.SpeechRecognizer | null = null;
+    let tokenMs = 0;
     try {
       // Reuse existing stream if available (prevents repeated getUserMedia calls)
       const bundle = await createAzureRecognizer({
@@ -1582,6 +1626,8 @@ export default function App() {
       openGateRef.current = bundle.openGate;
       closeGateRef.current = bundle.closeGate;
       resumeAudioContextRef.current = bundle.resume;
+      tokenMs = bundle.tokenMs;
+      lastRecogEventAtRef.current = 0;
     } catch (err) {
       setIsListening(false);
       setSttError(String(err));
@@ -1627,6 +1673,7 @@ export default function App() {
 
     r.recognizing = (_s, e) => {
       if (gen !== sttGenRef.current) return;
+      noteRecognizerHeard(e.result);
       const t = (e.result.text ?? "").trim();
       if (DEBUG_STT && t) sttLog("interim", t);
       // NOTE: don't cancel a pending auto-submit on empty/no-op partial events.
@@ -1716,6 +1763,7 @@ export default function App() {
 
     r.recognized = (_s, e) => {
       if (gen !== sttGenRef.current) return;
+      noteRecognizerHeard(e.result);
       if (e.result.reason !== sdk.ResultReason.RecognizedSpeech) return;
       const finalText = (e.result.text ?? "").trim();
       if (DEBUG_STT && finalText) sttLog("final", finalText);
@@ -1809,6 +1857,7 @@ export default function App() {
       scheduleRestart("sessionStopped");
     };
 
+    const connectStartedAt = performance.now();
     try {
       await new Promise<void>((resolve, reject) => {
         r!.startContinuousRecognitionAsync(
@@ -1836,6 +1885,13 @@ export default function App() {
       sttRestartTimerRef.current = null;
       sttRestartCountRef.current = 0;
       sttLog("started");
+      const connectMs = Math.round(performance.now() - connectStartedAt);
+      sttLog("speech connect", { tokenMs, connectMs });
+      if (tokenMs > SPEECH_CONNECT_SLOW_MS || connectMs > SPEECH_CONNECT_SLOW_MS) {
+        flagSpeechSlow("connect", { tokenMs, connectMs });
+      } else {
+        setSpeechSlow((s) => (s === "connect" ? null : s));
+      }
 
       // Signal to the user that they can respond (once per question).
       if (sttArmedRef.current && phaseRef.current === "playing") {
@@ -1982,6 +2038,25 @@ export default function App() {
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, phase, isListening, micPaused]);
+
+  // The player spoke and Azure said nothing back: their voice is stuck in the
+  // upload (the questions still play: they come from the phone, not the network).
+  useEffect(() => {
+    if (phase !== "playing" || !isListening || micPaused) return;
+    let flaggedVoice = 0;
+    const id = window.setInterval(() => {
+      const h = micHealthRef.current?.();
+      if (!h?.voiceSince || h.voiceSince === flaggedVoice) return;
+      const spokeMs = h.lastVoiceAt - h.voiceSince;
+      if (spokeMs < 600 || lastRecogEventAtRef.current >= h.voiceSince) return;
+      const waitedMs = Date.now() - h.voiceSince;
+      if (waitedMs < SPEECH_NO_RESPONSE_MS) return;
+      flaggedVoice = h.voiceSince;
+      flagSpeechSlow("no-response", { waitedMs, spokeMs });
+    }, 500);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, isListening, micPaused]);
 
   // Leaving the turn any other way (time up, game exit) clears the pause.
   useEffect(() => {
@@ -4302,7 +4377,9 @@ export default function App() {
                     >
                       {audioGate === "loading" || audioGate === "slow"
                         ? `Cargando preguntas… ${audioPct}%`
-                        : "Empezar"}
+                        : !isListening && !shownMicFailure && timeLeft > 0
+                          ? "Conectando…"
+                          : "Empezar"}
                     </button>
                     {shownMicFailure && !isListening ? (
                       <MicStatus
@@ -4328,6 +4405,14 @@ export default function App() {
                         <button className="btnGhost micStatusAction" onClick={startWithoutAllAudio}>
                           Empezar igualmente
                         </button>
+                      </div>
+                    ) : speechSlow && isListening ? (
+                      <div className="micStatus" role="status">
+                        <div className="micStatusTitle">🐢 Tu conexión va lenta</div>
+                        <div className="micStatusBody">
+                          Con esta señal puede que la cabra tarde en oírte o que no te oiga. Prueba con otra WiFi o
+                          con datos móviles.
+                        </div>
                       </div>
                     ) : null}
                   </>
@@ -4419,6 +4504,11 @@ export default function App() {
                       {!sttError ? (
                         <div className="answerReveal" style={{ marginTop: 6 }}>
                           {sttSupported ? (isListening && questionRead ? "Escuchando…" : "Micrófono listo") : "Intenta jugar con otro navegador"}
+                        </div>
+                      ) : null}
+                      {speechSlow && sttSupported ? (
+                        <div className="answerReveal" role="status" style={{ marginTop: 6 }}>
+                          🐢 Tu conexión va lenta: la cabra te oye con retraso. Prueba con otra WiFi o con datos móviles.
                         </div>
                       ) : null}
                       {feedback === "wrong" || revealed ? (

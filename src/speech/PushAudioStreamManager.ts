@@ -52,6 +52,12 @@ export interface MicHealth {
   /** The mic track: "live" / "ended", and whether the OS muted it. */
   trackState: string;
   trackMuted: boolean;
+  /** ms of audio written to Azure so far: the clock Azure's result offsets count in. */
+  pushedMs: number;
+  /** When the current (or last) stretch of the player's voice began going to Azure (epoch ms, 0 if none yet). */
+  voiceSince: number;
+  /** Last frame of the player's voice sent to Azure (epoch ms, 0 if none yet). */
+  lastVoiceAt: number;
 }
 
 // Real microphones always pick up some noise (around -70 dBFS in a quiet room);
@@ -158,6 +164,9 @@ export async function createPushAudioStreamManager(
   const startedAt = Date.now();
   let lastFrameAt = 0;
   let lastSoundAt = 0;
+  let pushedSamples = 0;
+  let voiceSince = 0;
+  let lastVoiceAt = 0;
   let streamOwned = false; // Track if we created this stream or it was passed in
 
   // Create Azure PushAudioInputStream
@@ -284,6 +293,9 @@ export async function createPushAudioStreamManager(
       // Check volume threshold
       const now = Date.now();
       if (frameDb >= volumeThresholdDb) {
+        // A new stretch of voice once the previous one has been quiet past the hangover.
+        if (!voiceSince || now - lastVoiceAt > hangoverMs) voiceSince = now;
+        lastVoiceAt = now;
         lastAboveThresholdAt = now;
         shouldSendRealAudio = true;
       } else {
@@ -293,6 +305,8 @@ export async function createPushAudioStreamManager(
         }
       }
     }
+
+    pushedSamples += resampled.length;
 
     // Convert to PCM and push
     if (shouldSendRealAudio) {
@@ -460,6 +474,9 @@ export async function createPushAudioStreamManager(
         msSinceSound: lastSoundAt ? now - lastSoundAt : Infinity,
         trackState: track?.readyState ?? "none",
         trackMuted: track?.muted ?? false,
+        pushedMs: (pushedSamples / AZURE_SAMPLE_RATE) * 1000,
+        voiceSince,
+        lastVoiceAt,
       };
     },
     resume,
