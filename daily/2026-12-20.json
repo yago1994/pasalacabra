@@ -1,0 +1,161 @@
+{
+  "id": "set-2026-12-20",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Small rocky body orbiting between Mars and Jupiter.",
+      "answer": "asteroid"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Russian pancakes often served with sour cream.",
+      "answer": "blini"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Change of state from a gas to a liquid.",
+      "answer": "condensation"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Hardest naturally occurring mineral on the Mohs scale.",
+      "answer": "diamond"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Use of electric current to drive a nonspontaneous reaction.",
+      "answer": "electrolysis"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Italian culinary name for wheat grains such as emmer.",
+      "answer": "farro"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Genetic makeup of an organism, rather than its observable traits.",
+      "answer": "genotype"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Water layer where salinity changes sharply with depth.",
+      "answer": "halocline"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Form of an element distinguished by its neutron count.",
+      "answer": "isotope"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Louisiana rice dish often made with andouille.",
+      "answer": "jambalaya"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Cabbage relative grown for its swollen edible stem.",
+      "answer": "kohlrabi"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Earth's rigid outer layer comprising crust and uppermost mantle.",
+      "answer": "lithosphere"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Whipped egg whites sweetened with sugar.",
+      "answer": "meringue"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Neurological disorder marked by sudden attacks of daytime sleep.",
+      "answer": "narcolepsy"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Tapering four-sided monument topped by a small pyramid.",
+      "answer": "obelisk"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Transparent optical block that separates colors by refraction.",
+      "answer": "prism"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Meat substitute brand known for products made from mycoprotein.",
+      "answer": "Quorn"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Peppery salad root typically red outside, white inside.",
+      "answer": "radish"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Dramatic speech in which a character thinks aloud while alone.",
+      "answer": "soliloquy"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Brass instrument typically played by moving a long slide.",
+      "answer": "trombone"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Flower cluster with stalks radiating from a common point.",
+      "answer": "umbel"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Planet with the hottest surface in the solar system.",
+      "answer": "Venus"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Process that breaks down rock in place at Earth's surface.",
+      "answer": "weathering"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Involuntary response such as the kick from a doctor's hammer.",
+      "answer": "reflex"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "French fashion designer who introduced the Le Smoking tuxedo.",
+      "answer": "Yves Saint Laurent"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Spanish theatrical genre mixing spoken dialogue with musical numbers.",
+      "answer": "zarzuela"
+    }
+  ]
+}
