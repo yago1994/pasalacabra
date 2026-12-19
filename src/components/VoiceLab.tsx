@@ -67,6 +67,7 @@ export default function VoiceLab() {
         setPlaying((p) => (p === i ? null : p));
       },
       voiceName,
+      true,
       true
     );
   };

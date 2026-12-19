@@ -230,32 +230,62 @@ const loadedManifests = new Map<string, Manifest | null>();
 let currentSet: string | null = null;
 const pregenBytes = new Map<string, Promise<ArrayBuffer>>();
 
+// A connection that hangs (Spanish ISPs blocking Cloudflare on LaLiga days)
+// never fails a fetch by itself: give each request a deadline so it can be retried.
+const FETCH_TIMEOUT_MS = 12_000;
+
+async function fetchWithDeadline(url: string, init?: RequestInit): Promise<Response> {
+  const ctrl = new AbortController();
+  const t = window.setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } catch (err) {
+    if (ctrl.signal.aborted) throw new Error(`timed out after ${FETCH_TIMEOUT_MS / 1000}s`);
+    throw err;
+  } finally {
+    window.clearTimeout(t);
+  }
+}
+
 function fetchPregen(url: string) {
   let p = pregenBytes.get(url);
   if (!p) {
-    p = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`audio ${r.status}`))));
+    p = fetchWithDeadline(url).then((r) =>
+      r.ok ? r.arrayBuffer() : Promise.reject(new Error(`audio ${r.status}`))
+    );
     p.catch(() => pregenBytes.delete(url));
     pregenBytes.set(url, p);
   }
   return p;
 }
 
+// Sets whose manifest couldn't be fetched (timeout, no connection), as opposed
+// to sets that simply have no audio (custom games answer 404).
+const manifestUnreachable = new Set<string>();
+
 async function fetchManifest(setId: string): Promise<Manifest | null> {
   // Staging's own generator runs publish to /audio-staging/, so experiments
   // there never change what prod players hear; prod's audio is the fallback.
   const roots = isStagingMode() ? ["/audio-staging/", "/audio/"] : ["/audio/"];
+  let unreachable = false;
   for (const root of roots) {
     const base = `${root}${setId}/`;
     try {
-      const res = await fetch(`${base}manifest.json`, { cache: "no-cache" });
-      if (!res.ok) throw new Error(`manifest ${res.status}`);
+      const res = await fetchWithDeadline(`${base}manifest.json`, { cache: "no-cache" });
+      if (!res.ok) throw Object.assign(new Error(`manifest ${res.status}`), { status: res.status });
       const m = (await res.json()) as { voice: string; files: Record<string, string> };
       console.log("[tts] pre-generated audio", { base, voice: m.voice, lines: Object.keys(m.files).length });
+      manifestUnreachable.delete(setId);
       return { base, voice: m.voice, files: m.files };
     } catch (err) {
+      // An HTTP answer (404) means "no audio here"; anything else is the network.
+      // GitHub Pages answers a missing path with its HTML 404 page, which fails
+      // res.ok above, so a JSON error here only comes from a broken download.
+      if ((err as { status?: number }).status === undefined) unreachable = true;
       console.log("[tts] no pre-generated audio here", { base, err: String(err) });
     }
   }
+  if (unreachable) manifestUnreachable.add(setId);
   return null;
 }
 
@@ -274,18 +304,102 @@ export function prefetchPregeneratedAudio(setId: string): Promise<Manifest | nul
 }
 
 /** The set now being played: use its audio, and start downloading the clips. */
-export async function loadPregeneratedAudio(setId: string): Promise<number> {
+export function loadPregeneratedAudio(setId: string): Promise<PregenProgress> {
   currentSet = setId;
+  let p = preloads.get(setId);
+  if (!p) {
+    p = preload(setId);
+    preloads.set(setId, p);
+    // A preload that didn't get everything can be run again (Reintentar).
+    void p.then((r) => {
+      if (r.status !== "ready" && r.status !== "none") preloads.delete(setId);
+    });
+  }
+  return p;
+}
+
+/**
+ * Where downloading a set's audio stands. The game waits for it before
+ * Empezar: a clue that arrives late was read as silence (the device-voice
+ * fallback is muted while the mic is open on iOS), so the player heard
+ * "Empieza por A." and nothing else.
+ *  - loading: still downloading
+ *  - ready: every clip is here
+ *  - partial: finished, but some clips failed after retries
+ *  - unreachable: the manifest itself couldn't be fetched (network)
+ *  - none: this set has no pre-generated audio (custom games)
+ */
+export type PregenStatus = "loading" | "ready" | "partial" | "unreachable" | "none";
+export type PregenProgress = {
+  setId: string;
+  status: PregenStatus;
+  done: number;
+  failed: number;
+  total: number;
+  bytes: number;
+  /** ms since the download started */
+  ms: number;
+};
+
+const preloads = new Map<string, Promise<PregenProgress>>();
+const progressBySet = new Map<string, PregenProgress>();
+const progressListeners = new Set<(p: PregenProgress) => void>();
+
+export function getPregenProgress(setId: string): PregenProgress | null {
+  return progressBySet.get(setId) ?? null;
+}
+
+/** Called on every change in any set's download. Returns the unsubscribe. */
+export function onPregenProgress(listener: (p: PregenProgress) => void): () => void {
+  progressListeners.add(listener);
+  return () => progressListeners.delete(listener);
+}
+
+// A few at a time: fast on a good connection, and on a bad one the first
+// questions (the manifest lists lines in game order) still come first.
+const PRELOAD_CONCURRENCY = 3;
+const PRELOAD_ATTEMPTS = 3;
+
+async function preload(setId: string): Promise<PregenProgress> {
+  const startedAt = Date.now();
+  let cur: PregenProgress = { setId, status: "loading", done: 0, failed: 0, total: 0, bytes: 0, ms: 0 };
+  const update = (patch: Partial<PregenProgress>) => {
+    cur = { ...cur, ...patch, ms: Date.now() - startedAt };
+    progressBySet.set(setId, cur);
+    for (const l of progressListeners) l(cur);
+  };
+  update({});
+
   const m = await prefetchPregeneratedAudio(setId);
-  if (!m || currentSet !== setId) return 0;
-  // One at a time in the background, so the first question isn't competing.
-  void (async () => {
-    for (const file of Object.values(m.files)) {
-      if (currentSet !== setId) return;
-      await fetchPregen(m.base + file).catch(() => {});
+  if (!m) {
+    update({ status: manifestUnreachable.has(setId) ? "unreachable" : "none" });
+    return cur;
+  }
+  const urls = [...new Set(Object.values(m.files))].map((f) => m.base + f);
+  update({ total: urls.length });
+
+  let next = 0;
+  const worker = async () => {
+    while (next < urls.length) {
+      const url = urls[next++];
+      let ok = false;
+      for (let attempt = 1; attempt <= PRELOAD_ATTEMPTS && !ok; attempt++) {
+        try {
+          const bytes = await fetchPregen(url);
+          ok = true;
+          update({ done: cur.done + 1, bytes: cur.bytes + bytes.byteLength });
+        } catch (err) {
+          console.log("[tts] clip download failed", { url, attempt, err: String(err) });
+          if (attempt < PRELOAD_ATTEMPTS) await new Promise((r) => window.setTimeout(r, 500 * attempt));
+        }
+      }
+      if (!ok) update({ failed: cur.failed + 1 });
     }
-  })();
-  return Object.keys(m.files).length;
+  };
+  await Promise.all(Array.from({ length: Math.min(PRELOAD_CONCURRENCY, urls.length) }, worker));
+  update({ status: cur.failed ? "partial" : "ready" });
+  console.log("[tts] clips downloaded", cur);
+  return cur;
 }
 
 function pregenUrl(text: string, voice: string) {
@@ -316,7 +430,13 @@ export function playTts(
   rate: number,
   onDone: (why: string) => void,
   voice = getVoice(),
-  pauseMarks = false
+  pauseMarks = false,
+  /**
+   * Synthesize with Azure when there's no clip. Only the staging voice tools
+   * pass true: in a game, every live line is billed per player, so a missing
+   * or failed clip reports "error" and the caller moves on without it.
+   */
+  allowLive = false
 ): () => void {
   let stopped = false;
   let done = false;
@@ -332,11 +452,14 @@ export function playTts(
   let speedUp = !!url;
   const bytes = url
     ? fetchPregen(url).catch((err) => {
+        if (!allowLive) throw err;
         console.log("[tts] pre-generated failed, reading live", String(err));
         speedUp = false;
         return synthesize(text, rate, voice, pauseMarks);
       })
-    : synthesize(text, rate, voice, pauseMarks);
+    : allowLive
+      ? synthesize(text, rate, voice, pauseMarks)
+      : Promise.reject(new Error("no pre-generated clip (live Azure is off in games)"));
   // A token fetch that's stuck (a blocked worker) shouldn't leave the question
   // unread: give up and let the caller read it another way.
   const deadline = new Promise<never>((_, reject) =>
