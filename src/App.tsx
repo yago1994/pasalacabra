@@ -152,8 +152,9 @@ const AUDIO_SLOW_MS = 8000;
 // The speech connection can be too weak to play live even when the questions
 // are already on the phone: Azure then hears the player late or not at all.
 type SpeechSlowKind = "connect" | "lag" | "no-response";
-// Getting the speech token, or connecting to Azure, took longer than this.
-const SPEECH_CONNECT_SLOW_MS = 4000;
+// Getting the speech token plus connecting to Azure took longer than this
+// (measured on an iPhone: ~1.5 s on WiFi, ~3 s on 3G, ~6.3 s on "Very Bad Network").
+const SPEECH_CONNECT_SLOW_MS = 4500;
 // Azure's results are this far behind the audio we've sent it.
 const SPEECH_LAG_SLOW_MS = 3000;
 // The player spoke and Azure sent nothing back for this long.
@@ -1887,7 +1888,7 @@ export default function App() {
       sttLog("started");
       const connectMs = Math.round(performance.now() - connectStartedAt);
       sttLog("speech connect", { tokenMs, connectMs });
-      if (tokenMs > SPEECH_CONNECT_SLOW_MS || connectMs > SPEECH_CONNECT_SLOW_MS) {
+      if (tokenMs + connectMs > SPEECH_CONNECT_SLOW_MS) {
         flagSpeechSlow("connect", { tokenMs, connectMs });
       } else {
         setSpeechSlow((s) => (s === "connect" ? null : s));
@@ -2044,11 +2045,18 @@ export default function App() {
   useEffect(() => {
     if (phase !== "playing" || !isListening || micPaused) return;
     let flaggedVoice = 0;
+    let loggedVoice = 0;
     const id = window.setInterval(() => {
       const h = micHealthRef.current?.();
       if (!h?.voiceSince || h.voiceSince === flaggedVoice) return;
       const spokeMs = h.lastVoiceAt - h.voiceSince;
-      if (spokeMs < 600 || lastRecogEventAtRef.current >= h.voiceSince) return;
+      const heard = lastRecogEventAtRef.current >= h.voiceSince;
+      if (h.voiceSince !== loggedVoice && Date.now() - h.lastVoiceAt > 400) {
+        loggedVoice = h.voiceSince;
+        sttLog("voice sent", { spokeMs, heard });
+      }
+      // A single word ("sí", "pasa") is a few hundred ms over the threshold.
+      if (spokeMs < 250 || heard) return;
       const waitedMs = Date.now() - h.voiceSince;
       if (waitedMs < SPEECH_NO_RESPONSE_MS) return;
       flaggedVoice = h.voiceSince;
