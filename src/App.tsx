@@ -542,7 +542,10 @@ export default function App() {
   const [audioPreload, setAudioPreload] = useState<PregenProgress | null>(null);
   const [audioSlowFor, setAudioSlowFor] = useState<string | null>(null);
   const [audioBypassFor, setAudioBypassFor] = useState<string | null>(null);
-  const [speechSlow, setSpeechSlow] = useState<SpeechSlowKind | null>(null);
+  // Dev builds: ?speechslow=no-response previews the in-turn notice.
+  const [speechSlow, setSpeechSlow] = useState<SpeechSlowKind | null>(() =>
+    import.meta.env.DEV ? (new URLSearchParams(location.search).get("speechslow") as SpeechSlowKind | null) : null
+  );
   const lastRecogEventAtRef = useRef<number>(0);
   const speechSlowReportedRef = useRef<Set<string>>(new Set());
   const audioPreloadReportedRef = useRef<Set<string>>(new Set());
@@ -4293,6 +4296,17 @@ export default function App() {
                   <div />
                 )}
                 <div className="timerBig">{formatTime(timeLeft)}</div>
+                {/* Pinned under the clock: the controls below the ring can sit off-screen. */}
+                {speechSlow &&
+                sttSupported &&
+                !micPaused &&
+                ((phase === "idle" && isListening && !shownMicFailure && audioGate === "ok") || phase === "playing") ? (
+                  <div className="speechSlowBanner" role="status">
+                    🐢 <strong>Tu conexión va lenta:</strong>{" "}
+                    {phase === "playing" ? "la cabra te oye con retraso." : "puede que la cabra tarde en oírte."} Prueba
+                    con otra WiFi o con datos móviles.
+                  </div>
+                ) : null}
               </>
             ) : (
               <div className="setupTopTitle"></div>
@@ -4414,14 +4428,6 @@ export default function App() {
                           Empezar igualmente
                         </button>
                       </div>
-                    ) : speechSlow && isListening ? (
-                      <div className="micStatus" role="status">
-                        <div className="micStatusTitle">🐢 Tu conexión va lenta</div>
-                        <div className="micStatusBody">
-                          Con esta señal puede que la cabra tarde en oírte o que no te oiga. Prueba con otra WiFi o
-                          con datos móviles.
-                        </div>
-                      </div>
                     ) : null}
                   </>
               ) : phase === "playing" && micPaused ? (
@@ -4512,11 +4518,6 @@ export default function App() {
                       {!sttError ? (
                         <div className="answerReveal" style={{ marginTop: 6 }}>
                           {sttSupported ? (isListening && questionRead ? "Escuchando…" : "Micrófono listo") : "Intenta jugar con otro navegador"}
-                        </div>
-                      ) : null}
-                      {speechSlow && sttSupported ? (
-                        <div className="answerReveal" role="status" style={{ marginTop: 6 }}>
-                          🐢 Tu conexión va lenta: la cabra te oye con retraso. Prueba con otra WiFi o con datos móviles.
                         </div>
                       ) : null}
                       {feedback === "wrong" || revealed ? (
