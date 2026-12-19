@@ -48,7 +48,7 @@ export default function VoicePicker() {
     const ctx = ctxRef.current;
     void ctx.resume();
     setPlaying(name);
-    stopRef.current = playTts(ctx, SAMPLE, rate, () => setPlaying((p) => (p === name ? null : p)), name);
+    stopRef.current = playTts(ctx, SAMPLE, rate, () => setPlaying((p) => (p === name ? null : p)), name, false, true);
   };
 
   const choose = (name: string) => {

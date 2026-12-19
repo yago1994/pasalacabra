@@ -75,6 +75,9 @@ export async function createFakeRecognizer(audioContext?: AudioContext): Promise
     msSinceSound: 0,
     trackState: micDead || closed ? "ended" : "live",
     trackMuted: false,
+    pushedMs: 0,
+    voiceSince: 0,
+    lastVoiceAt: 0,
   });
 
   return {
@@ -88,6 +91,7 @@ export async function createFakeRecognizer(audioContext?: AudioContext): Promise
     resume: async () => {},
     health,
     audioContext: audioContext && audioContext.state !== "closed" ? audioContext : fakeContext(),
+    tokenMs: 0,
   };
 }
 

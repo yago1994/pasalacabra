@@ -53,11 +53,14 @@ import { SINGLE_AUDIO } from "./platform/audioMode";
 import { isAnswerCorrect, normalizeForCompare, removeDiacritics } from "./lib/answerMatch";
 import {
   getPauseMs,
+  getPregenProgress,
   getSpeechRate,
   hasPregenerated,
   loadPregeneratedAudio,
+  onPregenProgress,
   playTts,
   prefetchPregeneratedAudio,
+  type PregenProgress,
 } from "./speech/azureTts";
 import type { MicHealth } from "./speech/PushAudioStreamManager";
 import {
@@ -144,6 +147,18 @@ function computeWinnerIds(snaps: PlayerSnapshot[]): Set<string> {
 }
 
 const DAILY_STORAGE_KEY = "pasalacabra_daily";
+// Still downloading the day's audio after this long: warn about the connection.
+const AUDIO_SLOW_MS = 8000;
+// The speech connection can be too weak to play live even when the questions
+// are already on the phone: Azure then hears the player late or not at all.
+type SpeechSlowKind = "connect" | "lag" | "no-response";
+// Getting the speech token plus connecting to Azure took longer than this
+// (measured on an iPhone: ~1.5 s on WiFi, ~3 s on 3G, ~6.3 s on "Very Bad Network").
+const SPEECH_CONNECT_SLOW_MS = 4500;
+// Azure's results are this far behind the audio we've sent it.
+const SPEECH_LAG_SLOW_MS = 3000;
+// The player spoke and Azure sent nothing back for this long.
+const SPEECH_NO_RESPONSE_MS = 5000;
 
 type DailyStoredResult = {
   gameNo: number;
@@ -523,6 +538,17 @@ export default function App() {
   // Speech dropped mid-turn: the clock and the questions wait until the
   // recognizer is back and the player taps "Seguir".
   const [micPaused, setMicPaused] = useState<boolean>(false);
+  // Download of the active set's audio clips (see audioGate).
+  const [audioPreload, setAudioPreload] = useState<PregenProgress | null>(null);
+  const [audioSlowFor, setAudioSlowFor] = useState<string | null>(null);
+  const [audioBypassFor, setAudioBypassFor] = useState<string | null>(null);
+  // Dev builds: ?speechslow=no-response previews the in-turn notice.
+  const [speechSlow, setSpeechSlow] = useState<SpeechSlowKind | null>(() =>
+    import.meta.env.DEV ? (new URLSearchParams(location.search).get("speechslow") as SpeechSlowKind | null) : null
+  );
+  const lastRecogEventAtRef = useRef<number>(0);
+  const speechSlowReportedRef = useRef<Set<string>>(new Set());
+  const audioPreloadReportedRef = useRef<Set<string>>(new Set());
   const micPausedRef = useRef<boolean>(false);
   const sttArmedRef = useRef<boolean>(false);
   const sttArmedAtRef = useRef<number>(0); // Timestamp when mic was armed - used to ignore stale results
@@ -604,6 +630,37 @@ export default function App() {
     setPermissionNotice("explain");
     sttLog("android mic primer shown");
     return true;
+  }
+
+  function flagSpeechSlow(kind: SpeechSlowKind, details: Record<string, number>) {
+    setSpeechSlow(kind);
+    sttLog("speech slow", { kind, ...details });
+    if (speechSlowReportedRef.current.has(kind)) return;
+    speechSlowReportedRef.current.add(kind);
+    trackPendoEvent("Speech Slow", {
+      kind,
+      ...details,
+      phase: phaseRef.current,
+      online: navigator.onLine,
+      ...describeBrowser(),
+      userAgent: navigator.userAgent.slice(0, 300),
+    });
+  }
+
+  /**
+   * How far behind the player Azure is: a result says where in the audio it
+   * stands, and we know how much audio we've sent. On a weak uplink the gap
+   * grows (the SDK keeps queueing audio it can't upload), so the answer is
+   * heard seconds late or after the question has moved on.
+   */
+  function noteRecognizerHeard(result: sdk.SpeechRecognitionResult) {
+    lastRecogEventAtRef.current = Date.now();
+    const h = micHealthRef.current?.();
+    if (!h?.pushedMs || !result.duration) return;
+    const lagMs = Math.round(h.pushedMs - (result.offset + result.duration) / 10_000);
+    sttLog("heard", { lagMs });
+    if (lagMs > SPEECH_LAG_SLOW_MS) flagSpeechSlow("lag", { lagMs });
+    else if (lagMs < SPEECH_LAG_SLOW_MS / 2) setSpeechSlow((s) => (s === "lag" || s === "no-response" ? null : s));
   }
 
   async function warmupMicrophoneOnce() {
@@ -1080,9 +1137,81 @@ export default function App() {
   }, [activePlayerId, activeSetId, currentLetter, currentIndex, currentQA, statusByLetter, session, playerStates]);
 
   // The set's pre-generated audio (scripts/generate_audio.mjs), when there is some.
+  // All of it downloads before Empezar (see audioGate below).
   useEffect(() => {
-    if (SINGLE_AUDIO && activeSetId) void loadPregeneratedAudio(activeSetId);
+    if (!SINGLE_AUDIO || !activeSetId) return;
+    setAudioPreload(getPregenProgress(activeSetId));
+    const off = onPregenProgress((p) => {
+      if (p.setId === activeSetIdRef.current) setAudioPreload(p);
+    });
+    void loadPregeneratedAudio(activeSetId);
+    return off;
   }, [activeSetId]);
+
+  // A download that hangs sends no progress at all: flag it as slow on a timer.
+  const audioLoading =
+    SINGLE_AUDIO && !!activeSetId && (audioPreload?.setId !== activeSetId || audioPreload.status === "loading");
+  useEffect(() => {
+    if (!audioLoading || !activeSetId) return;
+    const t = window.setTimeout(() => setAudioSlowFor(activeSetId), AUDIO_SLOW_MS);
+    return () => window.clearTimeout(t);
+  }, [audioLoading, activeSetId]);
+
+  // One Pendo event per set: how long the download took on this connection.
+  useEffect(() => {
+    const p = audioPreload;
+    if (!p || p.status === "loading" || p.status === "none") return;
+    reportAudioPreload(p, p.status);
+  }, [audioPreload]);
+
+  function reportAudioPreload(p: PregenProgress, outcome: string) {
+    const key = `${p.setId}:${outcome}`;
+    if (audioPreloadReportedRef.current.has(key)) return;
+    audioPreloadReportedRef.current.add(key);
+    trackPendoEvent("Audio Preload", {
+      outcome,
+      setId: p.setId,
+      done: p.done,
+      failed: p.failed,
+      total: p.total,
+      kb: Math.round(p.bytes / 1024),
+      ms: p.ms,
+      kbps: p.ms > 0 ? Math.round((p.bytes * 8) / p.ms) : -1,
+      online: navigator.onLine,
+      ...describeBrowser(),
+      userAgent: navigator.userAgent.slice(0, 300),
+    });
+  }
+
+  /**
+   * Empezar waits for the day's audio. When a clue's clip arrived late the
+   * player heard "Empieza por A." and then silence (the device-voice fallback
+   * is muted on iOS while the mic is open), on slow connections and on LaLiga
+   * days when Cloudflare is blocked. "Empezar igualmente" lets them go anyway.
+   */
+  const audioGate: "ok" | "loading" | "slow" | "failed" = (() => {
+    if (!SINGLE_AUDIO || !activeSetId || audioBypassFor === activeSetId) return "ok";
+    if (audioLoading) return audioSlowFor === activeSetId ? "slow" : "loading";
+    const status = audioPreload?.status;
+    return status === "partial" || status === "unreachable" ? "failed" : "ok";
+  })();
+  const audioPct =
+    audioPreload && audioPreload.setId === activeSetId && audioPreload.total > 0
+      ? Math.floor((audioPreload.done / audioPreload.total) * 100)
+      : 0;
+
+  function startWithoutAllAudio() {
+    if (!activeSetId) return;
+    const p = getPregenProgress(activeSetId);
+    if (p) reportAudioPreload(p, "played-anyway");
+    setAudioBypassFor(activeSetId);
+  }
+
+  function retryAudioPreload() {
+    if (!activeSetId) return;
+    setAudioSlowFor(null);
+    void loadPregeneratedAudio(activeSetId);
+  }
 
   const currentPlayerLabel = useMemo(() => {
     if (!session) return "";
@@ -1479,6 +1608,7 @@ export default function App() {
     const gen = sttGenRef.current;
 
     let r: sdk.SpeechRecognizer | null = null;
+    let tokenMs = 0;
     try {
       // Reuse existing stream if available (prevents repeated getUserMedia calls)
       const bundle = await createAzureRecognizer({
@@ -1500,6 +1630,8 @@ export default function App() {
       openGateRef.current = bundle.openGate;
       closeGateRef.current = bundle.closeGate;
       resumeAudioContextRef.current = bundle.resume;
+      tokenMs = bundle.tokenMs;
+      lastRecogEventAtRef.current = 0;
     } catch (err) {
       setIsListening(false);
       setSttError(String(err));
@@ -1545,6 +1677,7 @@ export default function App() {
 
     r.recognizing = (_s, e) => {
       if (gen !== sttGenRef.current) return;
+      noteRecognizerHeard(e.result);
       const t = (e.result.text ?? "").trim();
       if (DEBUG_STT && t) sttLog("interim", t);
       // NOTE: don't cancel a pending auto-submit on empty/no-op partial events.
@@ -1634,6 +1767,7 @@ export default function App() {
 
     r.recognized = (_s, e) => {
       if (gen !== sttGenRef.current) return;
+      noteRecognizerHeard(e.result);
       if (e.result.reason !== sdk.ResultReason.RecognizedSpeech) return;
       const finalText = (e.result.text ?? "").trim();
       if (DEBUG_STT && finalText) sttLog("final", finalText);
@@ -1727,6 +1861,7 @@ export default function App() {
       scheduleRestart("sessionStopped");
     };
 
+    const connectStartedAt = performance.now();
     try {
       await new Promise<void>((resolve, reject) => {
         r!.startContinuousRecognitionAsync(
@@ -1754,6 +1889,13 @@ export default function App() {
       sttRestartTimerRef.current = null;
       sttRestartCountRef.current = 0;
       sttLog("started");
+      const connectMs = Math.round(performance.now() - connectStartedAt);
+      sttLog("speech connect", { tokenMs, connectMs });
+      if (tokenMs + connectMs > SPEECH_CONNECT_SLOW_MS) {
+        flagSpeechSlow("connect", { tokenMs, connectMs });
+      } else {
+        setSpeechSlow((s) => (s === "connect" ? null : s));
+      }
 
       // Signal to the user that they can respond (once per question).
       if (sttArmedRef.current && phaseRef.current === "playing") {
@@ -1900,6 +2042,32 @@ export default function App() {
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, phase, isListening, micPaused]);
+
+  // The player spoke and Azure said nothing back: their voice is stuck in the
+  // upload (the questions still play: they come from the phone, not the network).
+  useEffect(() => {
+    if (phase !== "playing" || !isListening || micPaused) return;
+    let flaggedVoice = 0;
+    let loggedVoice = 0;
+    const id = window.setInterval(() => {
+      const h = micHealthRef.current?.();
+      if (!h?.voiceSince || h.voiceSince === flaggedVoice) return;
+      const spokeMs = h.lastVoiceAt - h.voiceSince;
+      const heard = lastRecogEventAtRef.current >= h.voiceSince;
+      if (h.voiceSince !== loggedVoice && Date.now() - h.lastVoiceAt > 400) {
+        loggedVoice = h.voiceSince;
+        sttLog("voice sent", { spokeMs, heard });
+      }
+      // A single word ("sí", "pasa") is a few hundred ms over the threshold.
+      if (spokeMs < 250 || heard) return;
+      const waitedMs = Date.now() - h.voiceSince;
+      if (waitedMs < SPEECH_NO_RESPONSE_MS) return;
+      flaggedVoice = h.voiceSince;
+      flagSpeechSlow("no-response", { waitedMs, spokeMs });
+    }, 500);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, isListening, micPaused]);
 
   // Leaving the turn any other way (time up, game exit) clears the pause.
   useEffect(() => {
@@ -4128,6 +4296,17 @@ export default function App() {
                   <div />
                 )}
                 <div className="timerBig">{formatTime(timeLeft)}</div>
+                {/* Pinned under the clock: the controls below the ring can sit off-screen. */}
+                {speechSlow &&
+                sttSupported &&
+                !micPaused &&
+                ((phase === "idle" && isListening && !shownMicFailure && audioGate === "ok") || phase === "playing") ? (
+                  <div className="speechSlowBanner" role="status">
+                    🐢 <strong>Tu conexión va lenta:</strong>{" "}
+                    {phase === "playing" ? "la cabra te oye con retraso." : "puede que la cabra tarde en oírte."} Prueba
+                    con otra WiFi o con datos móviles.
+                  </div>
+                ) : null}
               </>
             ) : (
               <div className="setupTopTitle"></div>
@@ -4213,16 +4392,43 @@ export default function App() {
               <div className="controls">
               {phase === "idle" ? (
                   <>
-                    <button className="btnPrimary" onClick={startTurn} disabled={timeLeft <= 0 || !isListening}>
-                      Empezar
+                    <button
+                      className="btnPrimary"
+                      onClick={startTurn}
+                      disabled={timeLeft <= 0 || !isListening || audioGate !== "ok"}
+                    >
+                      {audioGate === "loading" || audioGate === "slow"
+                        ? `Cargando preguntas… ${audioPct}%`
+                        : !isListening && !shownMicFailure && timeLeft > 0
+                          ? "Conectando…"
+                          : "Empezar"}
                     </button>
-                    {shownMicFailure && !isListening && (
+                    {shownMicFailure && !isListening ? (
                       <MicStatus
                         failure={shownMicFailure}
                         onRetry={retryMic}
                         onShowAndroidHelp={() => setPermissionNotice("blocked")}
                       />
-                    )}
+                    ) : audioGate === "slow" || audioGate === "failed" ? (
+                      <div className="micStatus" role="status">
+                        <div className="micStatusTitle">
+                          {audioGate === "slow" ? "🐢 Tu conexión va lenta" : "⚠️ No pudimos descargar las preguntas"}
+                        </div>
+                        <div className="micStatusBody">
+                          {audioGate === "slow"
+                            ? "Las preguntas están tardando en descargarse. Con esta señal puede que no oigas las pistas o que el juego tarde en oírte. Prueba con otra WiFi o con datos móviles."
+                            : "Tu conexión no es lo bastante buena ahora mismo y algunas pistas no se oirían. Prueba con otra WiFi o con datos móviles."}
+                        </div>
+                        {audioGate === "failed" && (
+                          <button className="btnPrimary micStatusAction" onClick={retryAudioPreload}>
+                            Reintentar
+                          </button>
+                        )}
+                        <button className="btnGhost micStatusAction" onClick={startWithoutAllAudio}>
+                          Empezar igualmente
+                        </button>
+                      </div>
+                    ) : null}
                   </>
               ) : phase === "playing" && micPaused ? (
                   <div className="micStatus micPause" role="status">

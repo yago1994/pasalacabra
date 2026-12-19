@@ -901,6 +901,26 @@ button:disabled {
 }
 
 /* ========== Mic status (why "Empezar" is disabled) ========== */
+.speechSlowBanner {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 92px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: max-content;
+  max-width: min(92vw, 420px);
+  box-sizing: border-box;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgba(11, 15, 26, 0.72);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.96);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
 .micStatus {
   margin-top: 10px;
   width: 100%;

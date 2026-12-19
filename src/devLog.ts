@@ -23,16 +23,31 @@ if (endpoint) {
   const isRemote = endpoint.startsWith("http");
   const session = Math.random().toString(36).slice(2, 6);
   const queue: string[] = [`=== ${session} ${location.href} ${navigator.userAgent}`];
+  // On a bad connection a send can fail: put its lines back and try again
+  // (one send at a time, so lines stay in order), keeping the newest 2000.
+  let sending = false;
   const send = () => {
-    if (!queue.length) return;
-    const body = queue.splice(0).join("\n");
+    if (sending || !queue.length) return;
+    sending = true;
+    // keepalive bodies are capped at 64 KB.
+    const batch = queue.splice(0, 200);
     void fetch(endpoint, {
       method: "POST",
-      body,
+      body: batch.join("\n"),
       keepalive: true,
       // ngrok shows browsers an interstitial page unless asked not to.
       headers: isRemote ? { "Content-Type": "text/plain", "ngrok-skip-browser-warning": "1" } : undefined,
-    }).catch(() => {});
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+      })
+      .catch(() => {
+        queue.unshift(...batch);
+        if (queue.length > 2000) queue.splice(1, queue.length - 2000);
+      })
+      .finally(() => {
+        sending = false;
+      });
   };
   const fmt = (a: unknown) => {
     if (typeof a === "string") return a;
