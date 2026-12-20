@@ -1,0 +1,176 @@
+{
+  "id": "set-2026-12-21",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Story whose characters symbolize abstract ideas throughout.",
+      "answer": "Allegory"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Instrument used to measure the pressure of the atmosphere.",
+      "answer": "Barometer"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Chemical element with the symbol Ca on the periodic table.",
+      "answer": "Calcium"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Final part of a story where plot complications are resolved.",
+      "answer": "Denouement",
+      "alt": [
+        "Dénouement"
+      ]
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Process by which molecules escape a liquid surface as vapor.",
+      "answer": "Evaporation"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Scene that returns to an earlier event in the story.",
+      "answer": "Flashback"
+    },
+    {
+      "letter": "G",
+      "mode": "contains",
+      "question": "Author of The Wind in the Willows.",
+      "answer": "Kenneth Grahame",
+      "alt": [
+        "Grahame"
+      ]
+    },
+    {
+      "letter": "H",
+      "mode": "contains",
+      "question": "Poet who wrote The Weary Blues.",
+      "answer": "Langston Hughes",
+      "alt": [
+        "Hughes"
+      ]
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Metrical foot with an unstressed syllable before a stressed one.",
+      "answer": "Iamb"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Aspiring writer among the sisters in Little Women.",
+      "answer": "Jo March",
+      "alt": [
+        "Josephine March"
+      ]
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Energy an object possesses because it is moving.",
+      "answer": "Kinetic energy"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Five-line comic verse form rhyming AABBA.",
+      "answer": "Limerick"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Film sequence compressing time through juxtaposed shots.",
+      "answer": "Montage"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Evolutionary process favoring inherited traits that improve reproductive success.",
+      "answer": "Natural selection"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Slice of oceanic lithosphere emplaced onto continental crust.",
+      "answer": "Ophiolite"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Opening narrative section before the first chapter.",
+      "answer": "Prologue"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Silicon dioxide mineral commonly used to regulate watches.",
+      "answer": "Quartz"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Novel whose unnamed narrator marries Maxim de Winter.",
+      "answer": "Rebecca"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Director of the original Jurassic Park film.",
+      "answer": "Steven Spielberg",
+      "alt": [
+        "Spielberg"
+      ]
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Film featuring Orson Welles as Harry Lime.",
+      "answer": "The Third Man"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Clint Eastwood western featuring retired gunslinger William Munny.",
+      "answer": "Unforgiven"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Surname of the novelist who created Captain Nemo.",
+      "answer": "Verne"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Surname of the author of The Age of Innocence.",
+      "answer": "Wharton"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Figure of speech pairing contradictory terms for effect.",
+      "answer": "Oxymoron"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Bombardier protagonist of the novel Catch-22.",
+      "answer": "Yossarian"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Splitting of spectral lines in a magnetic field.",
+      "answer": "Zeeman effect"
+    }
+  ]
+}
