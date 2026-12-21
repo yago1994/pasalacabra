@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-22",
-    "game_no": 295,
-    "answers": [
-      "animación",
-      "butaca",
-      "cartel",
-      "dulzaina",
-      "estreno",
-      "fragua",
-      "galán",
-      "hoguera",
-      "intérprete",
-      "jaque",
-      "leyenda",
-      "musa",
-      "narrador",
-      "campaña",
-      "ortografía",
-      "película",
-      "quórum",
-      "río",
-      "saeta",
-      "traje de luces",
-      "urdimbre",
-      "varal",
-      "Xochimilco",
-      "yuntero",
-      "zagal"
-    ]
-  },
-  {
     "date": "2026-10-23",
     "game_no": 296,
     "answers": [
@@ -1857,6 +1826,37 @@
       "hexágono",
       "El rey león",
       "Zimbabue"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "game_no": 356,
+    "answers": [
+      "atril",
+      "brazada",
+      "cartografía",
+      "dúo",
+      "empate",
+      "fuera de juego",
+      "glosario",
+      "hemiolia",
+      "impresionismo",
+      "jeroglífico",
+      "lutería",
+      "mate",
+      "negra",
+      "caño",
+      "octógono",
+      "partitura",
+      "quintilla",
+      "repesca",
+      "semicorchea",
+      "triple",
+      "urbanismo",
+      "virginal",
+      "exlibris",
+      "disyuntiva",
+      "zapatillas de clavos"
     ]
   }
 ]
