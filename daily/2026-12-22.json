@@ -1,0 +1,170 @@
+{
+  "id": "set-2026-12-22",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Dutch capital famous for its concentric canals.",
+      "answer": "Amsterdam"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Yeasted French cake traditionally soaked in rum syrup.",
+      "answer": "Baba au rhum"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Capital city of Denmark on the island of Zealand.",
+      "answer": "Copenhagen"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Headless rider who heralds death in Irish folklore.",
+      "answer": "Dullahan"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Body of water separating southern England from northern France.",
+      "answer": "English Channel"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Crumbly Greek cheese traditionally made with sheep's milk.",
+      "answer": "Feta"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Mexican dip traditionally made from mashed avocado.",
+      "answer": "Guacamole"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Scottish dish of minced offal traditionally cooked in a sheep's stomach.",
+      "answer": "Haggis"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "South Asian country whose capital is New Delhi.",
+      "answer": "India"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Most populous city on the island of Java.",
+      "answer": "Jakarta"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Capital of Nepal in the foothills of the Himalayas.",
+      "answer": "Kathmandu"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Scottish lake reputed to harbor a long-necked monster.",
+      "answer": "Loch Ness"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Portuguese Atlantic island whose main city is Funchal.",
+      "answer": "Madeira"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Leavened South Asian flatbread traditionally baked in a tandoor.",
+      "answer": "Naan"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Finnish river draining Lake Oulujärvi into the Bothnian Bay.",
+      "answer": "Oulujoki"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Italian sauce traditionally made by pounding basil with pine nuts.",
+      "answer": "Pesto"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Mexican dish typically made by folding a tortilla around melted cheese.",
+      "answer": "Quesadilla"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Provençal vegetable stew traditionally made with eggplant.",
+      "answer": "Ratatouille"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Dutch cookie made of thin waffle rounds sandwiching syrup.",
+      "answer": "Stroopwafel"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Greek yogurt dip traditionally flavored with cucumber.",
+      "answer": "Tzatziki"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Capital of Mongolia on the Tuul River.",
+      "answer": "Ulaanbaatar",
+      "alt": [
+        "Ulan Bator"
+      ]
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Pacific island country whose capital is Port Vila.",
+      "answer": "Vanuatu"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Constituent country of the United Kingdom whose capital is Cardiff.",
+      "answer": "Wales"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Regional capital of Nouvelle-Aquitaine in southwestern France.",
+      "answer": "Bordeaux"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Colorado river joining the Green River at Echo Park.",
+      "answer": "Yampa River",
+      "alt": [
+        "Yampa"
+      ]
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Swiss city with the country's largest population.",
+      "answer": "Zurich",
+      "alt": [
+        "Zürich"
+      ]
+    }
+  ]
+}
