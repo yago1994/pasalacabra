@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-23",
-    "game_no": 296,
-    "answers": [
-      "átomo",
-      "bodegón",
-      "carboncillo",
-      "difusión",
-      "entropía",
-      "fémur",
-      "glía",
-      "hifa",
-      "inercia",
-      "jade",
-      "ligamento",
-      "molécula",
-      "nave",
-      "añil",
-      "ornamento",
-      "paleta",
-      "quiasma",
-      "ribosoma",
-      "savia",
-      "tapiz",
-      "urodelo",
-      "voltaje",
-      "óxido",
-      "yoduro",
-      "zoonosis"
-    ]
-  },
-  {
     "date": "2026-10-24",
     "game_no": 297,
     "answers": [
@@ -1857,6 +1826,37 @@
       "exlibris",
       "disyuntiva",
       "zapatillas de clavos"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "game_no": 357,
+    "answers": [
+      "aguinaldo",
+      "Berlín",
+      "capirote",
+      "Durruti",
+      "exarca",
+      "Fernando VII",
+      "girasol",
+      "hoguera",
+      "Inquisición",
+      "Jarramplas",
+      "Lazarillo de Tormes",
+      "Mussolini",
+      "novela",
+      "cucaña",
+      "orleanismo",
+      "Prado",
+      "queimada",
+      "Riego",
+      "sardina",
+      "tercios",
+      "Unicef",
+      "vaquilla",
+      "sextante",
+      "yelmo",
+      "Zapata"
     ]
   }
 ]
