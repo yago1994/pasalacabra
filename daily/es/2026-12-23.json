@@ -1,0 +1,181 @@
+{
+  "id": "es-2026-12-23",
+  "title": "Pasalacabra 2026-12-23 · No. 357",
+  "questions": [
+    {
+      "letter": "A",
+      "topic": "folklore",
+      "difficulty": "easy",
+      "question": "Empieza por A: Dádiva tradicional que se pide o entrega en Navidad.",
+      "answer": "aguinaldo"
+    },
+    {
+      "letter": "B",
+      "topic": "historia",
+      "difficulty": "easy",
+      "question": "Empieza por B: Ciudad alemana dividida por un muro durante la Guerra Fría.",
+      "answer": "Berlín"
+    },
+    {
+      "letter": "C",
+      "topic": "folklore",
+      "difficulty": "easy",
+      "question": "Empieza por C: Gorro cónico típico de los penitentes de Semana Santa.",
+      "answer": "capirote"
+    },
+    {
+      "letter": "D",
+      "topic": "historia",
+      "difficulty": "medium",
+      "question": "Empieza por D: Anarquista que dio nombre a una columna de milicianos republicanos.",
+      "answer": "Durruti"
+    },
+    {
+      "letter": "E",
+      "topic": "historia",
+      "difficulty": "hard",
+      "question": "Empieza por E: Gobernador civil y militar de la Rávena bizantina.",
+      "answer": "exarca"
+    },
+    {
+      "letter": "F",
+      "topic": "historia",
+      "difficulty": "easy",
+      "question": "Empieza por F: Rey español apodado el Deseado durante la ocupación napoleónica.",
+      "answer": "Fernando VII"
+    },
+    {
+      "letter": "G",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por G: Planta cuyas pipas se usan para elaborar aceite comestible.",
+      "answer": "girasol"
+    },
+    {
+      "letter": "H",
+      "topic": "folklore",
+      "difficulty": "easy",
+      "question": "Empieza por H: Fuego al aire libre típico de la noche de San Juan.",
+      "answer": "hoguera"
+    },
+    {
+      "letter": "I",
+      "topic": "historia",
+      "difficulty": "easy",
+      "question": "Empieza por I: Tribunal eclesiástico instituido para perseguir las herejías.",
+      "answer": "Inquisición"
+    },
+    {
+      "letter": "J",
+      "topic": "folklore",
+      "difficulty": "medium",
+      "question": "Empieza por J: Personaje festivo de Piornal que recibe una lluvia de nabos.",
+      "answer": "Jarramplas"
+    },
+    {
+      "letter": "L",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por L: Novela picaresca anónima cuyo protagonista sirve a un ciego.",
+      "answer": "Lazarillo de Tormes"
+    },
+    {
+      "letter": "M",
+      "topic": "historia",
+      "difficulty": "easy",
+      "question": "Empieza por M: Dictador italiano conocido con el sobrenombre de Duce.",
+      "answer": "Mussolini"
+    },
+    {
+      "letter": "N",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por N: Obra literaria narrativa en prosa de extensión considerable.",
+      "answer": "novela"
+    },
+    {
+      "letter": "Ñ",
+      "topic": "folklore",
+      "difficulty": "medium",
+      "question": "Contiene la Ñ: Juego festivo de trepar por un poste para alcanzar un premio.",
+      "answer": "cucaña"
+    },
+    {
+      "letter": "O",
+      "topic": "historia",
+      "difficulty": "hard",
+      "question": "Empieza por O: Corriente monárquica francesa partidaria de la casa de Orleans.",
+      "answer": "orleanismo"
+    },
+    {
+      "letter": "P",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por P: Museo madrileño que alberga «Las meninas» de Velázquez.",
+      "answer": "Prado"
+    },
+    {
+      "letter": "Q",
+      "topic": "folklore",
+      "difficulty": "medium",
+      "question": "Empieza por Q: Bebida gallega de aguardiente cuya preparación ritual incluye un conjuro.",
+      "answer": "queimada"
+    },
+    {
+      "letter": "R",
+      "topic": "historia",
+      "difficulty": "medium",
+      "question": "Empieza por R: Militar cuyo pronunciamiento dio comienzo al Trienio Liberal.",
+      "answer": "Riego"
+    },
+    {
+      "letter": "S",
+      "topic": "folklore",
+      "difficulty": "easy",
+      "question": "Empieza por S: Pez cuyo entierro festivo simboliza el final del Carnaval.",
+      "answer": "sardina"
+    },
+    {
+      "letter": "T",
+      "topic": "historia",
+      "difficulty": "medium",
+      "question": "Empieza por T: Unidades de infantería características del ejército de los Austrias.",
+      "answer": "tercios"
+    },
+    {
+      "letter": "U",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por U: Fondo de las Naciones Unidas dedicado a la infancia.",
+      "answer": "Unicef"
+    },
+    {
+      "letter": "V",
+      "topic": "folklore",
+      "difficulty": "medium",
+      "question": "Empieza por V: Vaca joven que se suelta en festejos taurinos populares.",
+      "answer": "vaquilla"
+    },
+    {
+      "letter": "X",
+      "topic": "culturageneral",
+      "difficulty": "medium",
+      "question": "Contiene la X: Instrumento náutico que mide la altura angular de los astros.",
+      "answer": "sextante"
+    },
+    {
+      "letter": "Y",
+      "topic": "historia",
+      "difficulty": "easy",
+      "question": "Empieza por Y: Pieza de la armadura medieval que protege la cabeza.",
+      "answer": "yelmo"
+    },
+    {
+      "letter": "Z",
+      "topic": "historia",
+      "difficulty": "medium",
+      "question": "Empieza por Z: Revolucionario mexicano que proclamó el Plan de Ayala.",
+      "answer": "Zapata"
+    }
+  ]
+}
