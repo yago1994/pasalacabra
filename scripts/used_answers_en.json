@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-20",
-    "answers": [
-      "Arctic Ocean",
-      "Borneo",
-      "Colombia",
-      "Dromedary",
-      "Ecuador",
-      "Finland",
-      "Gibraltar",
-      "Hedgehog",
-      "Ibex",
-      "Jaguar",
-      "Komodo dragon",
-      "Llama",
-      "Madagascar",
-      "Nepal",
-      "Oman",
-      "Panama Canal",
-      "Quetzal",
-      "Red Sea",
-      "Sloth",
-      "Tiger",
-      "United Arab Emirates",
-      "Victoria Falls",
-      "Wolverine",
-      "Texas",
-      "Yosemite",
-      "Zagreb"
-    ]
-  },
-  {
     "date": "2026-10-21",
     "answers": [
       "Acrylic",
@@ -1857,6 +1826,37 @@
       "Bordeaux",
       "Yampa River",
       "Zurich"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "answers": [
+      "Amaretti",
+      "Bluetooth",
+      "Confit",
+      "DVD",
+      "Espresso",
+      "Forrest Gump",
+      "Google",
+      "Halloumi",
+      "iPhone",
+      "Jurassic Park",
+      "Kernel",
+      "Lasagna",
+      "Melitzanosalata",
+      "Netflix",
+      "Open-source software",
+      "Panna cotta",
+      "Quadtree",
+      "Ravioli",
+      "Speed",
+      "Tron",
+      "Unicode",
+      "V for Vendetta",
+      "Windows",
+      "Fax",
+      "YouTube",
+      "ZFS"
     ]
   }
 ]

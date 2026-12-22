@@ -1,0 +1,164 @@
+{
+  "id": "set-2026-12-23",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Italian cookies traditionally flavored with bitter almonds.",
+      "answer": "Amaretti"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Wireless standard commonly used to pair headphones with phones.",
+      "answer": "Bluetooth"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "French method of slowly cooking meat submerged in fat.",
+      "answer": "Confit"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Optical disc format that replaced VHS for home movies.",
+      "answer": "DVD"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Coffee extracted under high pressure from finely ground beans.",
+      "answer": "Espresso"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Film in which Tom Hanks compares life to boxed chocolates.",
+      "answer": "Forrest Gump"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Search engine created by Larry Page alongside Sergey Brin.",
+      "answer": "Google"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Cypriot cheese that holds its shape when grilled.",
+      "answer": "Halloumi"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Apple smartphone that runs the iOS operating system.",
+      "answer": "iPhone"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Spielberg film about a theme park with cloned dinosaurs.",
+      "answer": "Jurassic Park"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Core component of an operating system that manages hardware resources.",
+      "answer": "Kernel"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Baked Italian dish made with layers of broad pasta sheets.",
+      "answer": "Lasagna",
+      "alt": [
+        "Lasagne"
+      ]
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Greek dip made from fish roe, lemon, and bread.",
+      "answer": "Melitzanosalata"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Streaming service that began by mailing DVDs to subscribers.",
+      "answer": "Netflix"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Software licensed for source code modification and redistribution.",
+      "answer": "Open-source software"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Italian dessert made from sweetened cream set with gelatin.",
+      "answer": "Panna cotta"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Tree structure that recursively divides planar regions into quadrants.",
+      "answer": "Quadtree"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Italian pasta consisting of small sealed pockets of filling.",
+      "answer": "Ravioli"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Action film featuring a bus bomb triggered by slowing down.",
+      "answer": "Speed"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Science fiction film featuring the villainous Master Control Program.",
+      "answer": "Tron"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Standard assigning code points to characters across writing systems.",
+      "answer": "Unicode"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Film featuring a masked revolutionary who befriends Evey Hammond.",
+      "answer": "V for Vendetta"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Microsoft's desktop operating system family known for its Start menu.",
+      "answer": "Windows"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Technology for transmitting scanned pages over a telephone line.",
+      "answer": "Fax"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Video platform acquired by Google in 2006.",
+      "answer": "YouTube"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Copy-on-write file system developed by Sun Microsystems for Solaris.",
+      "answer": "ZFS"
+    }
+  ]
+}
