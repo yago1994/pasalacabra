@@ -1,0 +1,161 @@
+{
+  "id": "set-2026-12-24",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Rate of change of velocity with respect to time.",
+      "answer": "acceleration"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Upward force exerted by a fluid on an immersed object.",
+      "answer": "buoyant force"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Icy object that can develop a tail near the Sun.",
+      "answer": "comet"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Logarithmic unit commonly used to express sound levels.",
+      "answer": "decibel"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Community of organisms together with the physical environment they inhabit.",
+      "answer": "ecosystem"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Fixed point about which a lever pivots.",
+      "answer": "fulcrum"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Hollow rock typically lined with inward-growing mineral crystals.",
+      "answer": "geode"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Brain structure essential for forming new episodic memories.",
+      "answer": "hippocampus"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Electromagnetic radiation just beyond the red end of visible light.",
+      "answer": "infrared"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Largest wild cat native to the Americas.",
+      "answer": "jaguar"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Small shrimp-like crustaceans that form the blue whale's main diet.",
+      "answer": "krill"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Heat absorbed or released during a phase change.",
+      "answer": "latent heat"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Mammal whose young typically continue developing in a pouch.",
+      "answer": "marsupial"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Element that makes up most of Earth's atmosphere.",
+      "answer": "nitrogen"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Any of the tiny sound-transmitting bones in the middle ear.",
+      "answer": "ossicle"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Outer region of a shadow where light is partially blocked.",
+      "answer": "penumbra"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Passage of a particle through a classically forbidden barrier.",
+      "answer": "quantum tunneling"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Original earthquake magnitude scale based on recorded seismic wave amplitude.",
+      "answer": "Richter scale"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Tube that carries liquid over a crest to a lower level.",
+      "answer": "siphon"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Tube that carries air from the larynx toward the lungs.",
+      "answer": "trachea"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Hoofed mammal such as a deer or horse.",
+      "answer": "ungulate"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Acquisition of flowering competence through prolonged exposure to cold.",
+      "answer": "vernalization"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Largest living fish species found in the oceans.",
+      "answer": "whale shark"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Chemical element with atomic number eight.",
+      "answer": "oxygen"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Tuna with elongated yellow second dorsal and anal fins.",
+      "answer": "yellowfin tuna"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Branch of biology devoted to the study of animals.",
+      "answer": "zoology"
+    }
+  ]
+}
