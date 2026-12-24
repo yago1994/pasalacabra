@@ -1,0 +1,176 @@
+{
+  "id": "set-2026-12-25",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Mountain range running along western South America.",
+      "answer": "Andes"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "German capital once divided by a concrete wall.",
+      "answer": "Berlin"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Artwork made by sticking different materials onto a surface.",
+      "answer": "Collage"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Italian poet who wrote The Divine Comedy.",
+      "answer": "Dante",
+      "alt": [
+        "Dante Alighieri"
+      ]
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "South American country whose capital city is Quito.",
+      "answer": "Ecuador"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Highest mountain in the Japanese archipelago.",
+      "answer": "Fuji"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "French village where Monet painted his water lilies.",
+      "answer": "Giverny"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Shading technique using closely spaced parallel lines.",
+      "answer": "Hatching"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Printmaking method that transfers ink from recessed areas.",
+      "answer": "Intaglio"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Novel narrated by the governess at Thornfield Hall.",
+      "answer": "Jane Eyre"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Highest mountain on the continent of Africa.",
+      "answer": "Kilimanjaro"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Capital city of the country directly west of Spain.",
+      "answer": "Lisbon"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Picture made from small pieces of colored tile.",
+      "answer": "Mosaic"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Himalayan country whose capital city is Kathmandu.",
+      "answer": "Nepal"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Surname of the painter of Black Iris III.",
+      "answer": "O'Keeffe"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Capital city of the country also known as Czechia.",
+      "answer": "Prague"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Administrative center of the French department of Finistère.",
+      "answer": "Quimper"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "River that meets the Saône in Lyon.",
+      "answer": "Rhône",
+      "alt": [
+        "Rhone"
+      ]
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Artwork depicting an arrangement of inanimate objects.",
+      "answer": "Still life"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Moroccan port at the Strait of Gibraltar’s western entrance.",
+      "answer": "Tangier",
+      "alt": [
+        "Tangiers"
+      ]
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Argentine provincial capital on the Beagle Channel.",
+      "answer": "Ushuaia"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Italian city where gondolas travel along the Grand Canal.",
+      "answer": "Venice"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "American poet who wrote Leaves of Grass.",
+      "answer": "Walt Whitman",
+      "alt": [
+        "Whitman"
+      ]
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "English city that serves as the county town of Devon.",
+      "answer": "Exeter"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "California national park famous for the granite cliff El Capitan.",
+      "answer": "Yosemite",
+      "alt": [
+        "Yosemite National Park"
+      ]
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Capital city of Croatia on the Sava River.",
+      "answer": "Zagreb"
+    }
+  ]
+}
