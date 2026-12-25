@@ -1,0 +1,164 @@
+{
+  "id": "set-2026-12-26",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Olympic sport contested with recurve bows.",
+      "answer": "archery"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Racket sport in which players hit a shuttlecock.",
+      "answer": "badminton"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Drawing material made from sticks of charred wood.",
+      "answer": "charcoal"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Sweet course typically served at the end of a meal.",
+      "answer": "dessert"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Dutch cheese traditionally sold in red wax-coated balls.",
+      "answer": "Edam"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Olympic sport featuring bouts with foils.",
+      "answer": "fencing"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Clarified butter widely used in Indian cooking.",
+      "answer": "ghee"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Warm emulsified sauce traditionally spooned over eggs Benedict.",
+      "answer": "hollandaise"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Sugar-based coating spread or piped onto cakes.",
+      "answer": "icing"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Olympic martial art founded by Jigoro Kano.",
+      "answer": "judo"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Japanese martial art whose name means empty hand.",
+      "answer": "karate"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Relief print made from a carved sheet of linoleum.",
+      "answer": "linocut"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Large painting executed directly on a wall.",
+      "answer": "mural"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Smooth-skinned variety of peach typically eaten fresh.",
+      "answer": "nectarine"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Small pasta shaped like grains of rice.",
+      "answer": "orzo"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Athletics event using a flexible shaft to clear a bar.",
+      "answer": "pole vault"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Oval portion of a soft mixture shaped between spoons.",
+      "answer": "quenelle"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Contact sport with union and league codes.",
+      "answer": "rugby"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Painting technique that softens outlines through imperceptible tonal transitions.",
+      "answer": "sfumato"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "French upside-down apple tart with caramelized fruit.",
+      "answer": "tarte Tatin"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Baseball official who calls pitches from behind home plate.",
+      "answer": "umpire"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Arena with a banked track for bicycle racing.",
+      "answer": "velodrome"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Peppery aquatic leafy green traditionally used in tea sandwiches.",
+      "answer": "watercress"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Finely chopped mushroom mixture traditionally used in beef Wellington.",
+      "answer": "duxelles"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Signal of a formal caution in soccer.",
+      "answer": "yellow card"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Italian dessert of egg yolks whipped with sweet wine.",
+      "answer": "zabaglione",
+      "alt": [
+        "zabaione"
+      ]
+    }
+  ]
+}

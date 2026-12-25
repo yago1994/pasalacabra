@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-23",
-    "answers": [
-      "anteater",
-      "Batman",
-      "chimpanzee",
-      "dolphin",
-      "elephant",
-      "Flea",
-      "goat",
-      "heron",
-      "Inception",
-      "Janis Joplin",
-      "koi",
-      "Lizzo",
-      "Metallica",
-      "Nemo",
-      "otter",
-      "Prince",
-      "squirrel",
-      "Rihanna",
-      "Shrek",
-      "Top Gun",
-      "Up",
-      "violin",
-      "wolf",
-      "Taxi Driver",
-      "Yanni",
-      "Zootopia"
-    ]
-  },
-  {
     "date": "2026-10-24",
     "answers": [
       "Athens",
@@ -1857,6 +1826,37 @@
       "Exeter",
       "Yosemite",
       "Zagreb"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "answers": [
+      "archery",
+      "badminton",
+      "charcoal",
+      "dessert",
+      "Edam",
+      "fencing",
+      "ghee",
+      "hollandaise",
+      "icing",
+      "judo",
+      "karate",
+      "linocut",
+      "mural",
+      "nectarine",
+      "orzo",
+      "pole vault",
+      "quenelle",
+      "rugby",
+      "sfumato",
+      "tarte Tatin",
+      "umpire",
+      "velodrome",
+      "watercress",
+      "duxelles",
+      "yellow card",
+      "zabaglione"
     ]
   }
 ]
