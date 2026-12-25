@@ -6,6 +6,7 @@
 import * as sdk from "microsoft-cognitiveservices-speech-sdk";
 import { getAzureAuth } from "./speechazure";
 import { isStagingMode } from "../env/getSpeechTokenUrl";
+import { gameOutput } from "../platform/volume";
 
 const DEFAULT_VOICE = "es-ES-XimenaNeural";
 const VOICE_KEY = "pasalacabra_tts_voice";
@@ -474,16 +475,11 @@ export function playTts(
       src.buffer = trimSilence(ctx, audio);
       if (speedUp) src.playbackRate.value = rate;
       // Players found the voice too quiet: play it 50% louder (~+3.5 dB). The
-      // clips peak around -4 dBFS, so a limiter catches any that would clip.
+      // clips peak around -4 dBFS; the limiter in gameOutput catches any that
+      // would clip.
       const gain = ctx.createGain();
       gain.gain.value = VOICE_GAIN;
-      const limiter = ctx.createDynamicsCompressor();
-      limiter.threshold.value = -1;
-      limiter.knee.value = 0;
-      limiter.ratio.value = 20;
-      limiter.attack.value = 0.002;
-      limiter.release.value = 0.1;
-      src.connect(gain).connect(limiter).connect(ctx.destination);
+      src.connect(gain).connect(gameOutput(ctx));
       src.onended = () => finish(stopped ? "stopped" : "onend");
       if (ctx.state !== "running") void ctx.resume().catch(() => {});
       src.start();

@@ -377,6 +377,59 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text);
   text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
 }
 
+.volumeControl {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 60; /* its panel opens over .speechSlowBanner */
+}
+
+.volumeBtn {
+  background: var(--panel);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.volumePanel {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  width: min(280px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(11, 15, 26, 0.92);
+  color: var(--text);
+}
+
+.volumeRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volumeRow input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  touch-action: none;
+}
+
+.volumeHint {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
 .btnCamFlip {
   position: absolute;
   right: 12px;

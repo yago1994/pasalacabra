@@ -4,6 +4,7 @@
 // has no file is silent, so scenes can already name the sounds they want (munch, ding…).
 
 import pasalacabraUrl from "../assets/sfx-pasalacabra.wav";
+import { gameOutput } from "../platform/volume";
 
 /** Cue name → audio file. */
 export const SOUND_FILES: Record<string, string> = {
@@ -56,7 +57,7 @@ export function playSound(ctx: AudioContext, name: string, opts: Opts = {}, mast
     src.playbackRate.value = opts.pitch ?? 1;
     const g = ctx.createGain();
     g.gain.value = (opts.gain ?? 1) * master;
-    src.connect(g).connect(ctx.destination);
+    src.connect(g).connect(gameOutput(ctx));
     src.start();
   });
 }
