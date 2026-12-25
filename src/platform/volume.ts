@@ -3,19 +3,38 @@
  *
  * Why: while a page has the mic open, iOS plays its audio at "call" volume
  * instead of media volume (https://bugs.webkit.org/show_bug.cgi?id=236219).
- * How loud that is depends on the phone and the iOS version, and a page can't
- * change it: at full volume an iPhone X is faint where a 15 Pro is loud.
- * So the player gets a control that can also go above the normal level.
+ * How loud that is depends on the phone, a page can't change it, and the
+ * phone's volume buttons never take it down to silence. So the player gets a
+ * control that goes above and below the normal level.
  */
-const KEY = "pasalacabra_volume";
+import { RAW_MIC } from "./micMode";
 
-/** Slider position, 0..1. The middle is the normal level. */
+// Not "pasalacabra_volume": positions saved there meant other levels.
+const KEY = "pasalacabra_volume_v2";
+
+/** Slider position, 0..1. The middle is the normal level for this device. */
 export const DEFAULT_VOLUME = 0.5;
 
-// Slider ends, in dB around the normal level (0 on the slider is silence).
+/**
+ * Recent iPhones are loud at call volume: on a 15 Pro with the phone's volume
+ * at minimum, the player still had to take the game down 21 to 27 dB. Starting
+ * there makes the phone's minimum about right, and its buttons go up from it.
+ *
+ * Pages can't see the model, so this goes by screen size: everything bigger
+ * than 390 pt except the older Plus/Max/XR sizes. An iPhone with a smaller or
+ * older screen keeps the full level, since call volume can be faint there (X).
+ */
+function isLoudInCalls(): boolean {
+  if (RAW_MIC || !/iPhone/.test(navigator.userAgent)) return false;
+  const w = Math.min(screen.width, screen.height);
+  return w > 390 && w !== 414 && w !== 428;
+}
+
+// Levels in dB; 0 is the level the sounds are mixed at. 0 on the slider is silence.
+const NORMAL_DB = isLoudInCalls() ? -21 : 0;
+const QUIETEST_DB = NORMAL_DB - 30;
 // Past +12 dB the limiter eats the difference: the voice, measured on real
 // clips, comes out ~5.5 dB louder there without clipping.
-const QUIETEST_DB = -30;
 const LOUDEST_DB = 12;
 
 const dbToGain = (db: number) => 10 ** (db / 20);
@@ -36,16 +55,18 @@ export function getVolume(): number {
   return volume;
 }
 
-/** How far above the normal level the slider is, 0..1. */
-function boost() {
-  return Math.max(0, (volume - DEFAULT_VOLUME) / (1 - DEFAULT_VOLUME));
+function volumeDb(): number {
+  if (volume <= 0) return -Infinity;
+  if (volume >= DEFAULT_VOLUME) {
+    return NORMAL_DB + ((volume - DEFAULT_VOLUME) / (1 - DEFAULT_VOLUME)) * (LOUDEST_DB - NORMAL_DB);
+  }
+  return QUIETEST_DB + (volume / DEFAULT_VOLUME) * (NORMAL_DB - QUIETEST_DB);
 }
 
-function volumeGain(): number {
-  if (volume <= 0) return 0;
-  if (volume >= DEFAULT_VOLUME) return dbToGain(boost() * LOUDEST_DB);
-  return dbToGain((1 - volume / DEFAULT_VOLUME) * QUIETEST_DB);
-}
+const volumeGain = () => dbToGain(volumeDb());
+
+/** How much of the boost above 0 dB is in use, 0..1. */
+const boost = () => Math.max(0, volumeDb() / LOUDEST_DB);
 
 /** For speechSynthesis (custom games), which can be turned down but not boosted. */
 export function deviceVoiceVolume(): number {
