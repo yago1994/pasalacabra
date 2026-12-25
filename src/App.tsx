@@ -51,6 +51,7 @@ import FakeSttPanel from "./components/FakeSttPanel";
 import { FAKE_STT } from "./speech/fakeRecognizer";
 import { getStagingSeconds } from "./env/stagingTime";
 import { SINGLE_AUDIO } from "./platform/audioMode";
+import { MIC_CONSTRAINTS, RAW_MIC } from "./platform/micMode";
 import { deviceVoiceVolume, gameOutput } from "./platform/volume";
 import { isAnswerCorrect, normalizeForCompare, removeDiacritics } from "./lib/answerMatch";
 import {
@@ -669,7 +670,7 @@ export default function App() {
     if (micWarmRef.current) return;
     micWarmRef.current = true;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: RAW_MIC ? MIC_CONSTRAINTS : true, video: false });
       for (const t of stream.getTracks()) t.stop();
       sttLog("mic warmup ok");
     } catch (err) {
@@ -1071,6 +1072,8 @@ export default function App() {
   }
 
   function playMicReadyChime() {
+    // It sounds while the player is talking, and a raw mic would hear both.
+    if (RAW_MIC) return;
     const ctx = getAudioCtx();
     if (!ctx) return;
 
@@ -1941,6 +1944,9 @@ export default function App() {
     // Just disarm the mic (ignore results) without stopping it.
     // This avoids audio ducking from re-initializing the mic.
     sttArmedRef.current = false;
+    // A raw mic hears the feedback the game is about to play. Listening again
+    // always goes through openGate.
+    if (RAW_MIC) closeGateRef.current?.();
     sttPostFlushRef.current = false;
     sttBellPendingRef.current = false;
     if (sttAutoSubmitTimerRef.current) window.clearTimeout(sttAutoSubmitTimerRef.current);
