@@ -46,10 +46,13 @@ import ProfilePage from "./components/ProfilePage";
 import ArchivePage from "./components/ArchivePage";
 import SignInSheet from "./components/SignInSheet";
 import MicStatus from "./components/MicStatus";
+import VolumeControl from "./components/VolumeControl";
 import FakeSttPanel from "./components/FakeSttPanel";
 import { FAKE_STT } from "./speech/fakeRecognizer";
 import { getStagingSeconds } from "./env/stagingTime";
 import { SINGLE_AUDIO } from "./platform/audioMode";
+import { MIC_CONSTRAINTS, RAW_MIC } from "./platform/micMode";
+import { deviceVoiceVolume, gameOutput } from "./platform/volume";
 import { isAnswerCorrect, normalizeForCompare, removeDiacritics } from "./lib/answerMatch";
 import {
   getPauseMs,
@@ -667,7 +670,7 @@ export default function App() {
     if (micWarmRef.current) return;
     micWarmRef.current = true;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: RAW_MIC ? MIC_CONSTRAINTS : true, video: false });
       for (const t of stream.getTracks()) t.stop();
       sttLog("mic warmup ok");
     } catch (err) {
@@ -1042,7 +1045,7 @@ export default function App() {
           gain.gain.value = volume;
 
           src.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(gameOutput(ctx));
           src.onended = () => resolve();
           src.start();
         } catch (err) {
@@ -1069,6 +1072,8 @@ export default function App() {
   }
 
   function playMicReadyChime() {
+    // It sounds while the player is talking, and a raw mic would hear both.
+    if (RAW_MIC) return;
     const ctx = getAudioCtx();
     if (!ctx) return;
 
@@ -1086,9 +1091,22 @@ export default function App() {
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(gameOutput(ctx));
     osc.start(t0);
     osc.stop(t0 + 0.13);
+  }
+
+  // Let the player hear the level they just picked. Not mid-turn: it would talk
+  // over the question (or into the mic), and the next sound shows it anyway.
+  function previewVolume() {
+    if (phaseRef.current === "playing") return;
+    const ctx = getAudioCtx();
+    if (SINGLE_AUDIO && ctx && hasPregenerated("Sí")) {
+      ttsStopRef.current?.();
+      ttsStopRef.current = playTts(ctx, "Sí", getSpeechRate(), () => {});
+    } else {
+      void playSfx("correct");
+    }
   }
 
   const activePlayer = session?.players[session.currentPlayerIndex];
@@ -1926,6 +1944,9 @@ export default function App() {
     // Just disarm the mic (ignore results) without stopping it.
     // This avoids audio ducking from re-initializing the mic.
     sttArmedRef.current = false;
+    // A raw mic hears the feedback the game is about to play. Listening again
+    // always goes through openGate.
+    if (RAW_MIC) closeGateRef.current?.();
     sttPostFlushRef.current = false;
     sttBellPendingRef.current = false;
     if (sttAutoSubmitTimerRef.current) window.clearTimeout(sttAutoSubmitTimerRef.current);
@@ -2175,7 +2196,7 @@ export default function App() {
     const rate = opts?.rate ?? 1.0;
     utterance.rate = rate;
     utterance.pitch = 1;
-    utterance.volume = 1;
+    utterance.volume = deviceVoiceVolume();
 
     let done = false;
     let minDurationTimer: number | null = null;
@@ -2389,7 +2410,7 @@ export default function App() {
         utterance.lang = (v?.lang || "es-ES") as string;
         utterance.rate = rate;
         utterance.pitch = 1;
-        utterance.volume = 1;
+        utterance.volume = deviceVoiceVolume();
 
         let done = false;
         let pollId: number | null = null;
@@ -4296,6 +4317,7 @@ export default function App() {
                   <div />
                 )}
                 <div className="timerBig">{formatTime(timeLeft)}</div>
+                <VolumeControl onPreview={previewVolume} />
                 {/* Pinned under the clock: the controls below the ring can sit off-screen. */}
                 {speechSlow &&
                 sttSupported &&

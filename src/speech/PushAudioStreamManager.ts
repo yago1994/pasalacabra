@@ -10,6 +10,8 @@
  */
 
 import * as sdk from "microsoft-cognitiveservices-speech-sdk";
+import { MIC_CONSTRAINTS, RAW_MIC } from "../platform/micMode";
+import { createMicBoost } from "./micBoost";
 
 // Azure Speech SDK expects 16kHz mono 16-bit PCM
 const AZURE_SAMPLE_RATE = 16000;
@@ -19,6 +21,10 @@ const AZURE_BITS_PER_SAMPLE = 16;
 // Volume gating defaults
 const DEFAULT_VOLUME_THRESHOLD_DB = -45;
 const DEFAULT_HANGOVER_MS = 300;
+
+// Without echo cancellation the mic still hears the end of the question (output
+// delay, plus the room) when the gate opens: skip that much.
+const RAW_MIC_ECHO_TAIL_MS = 150;
 
 export interface PushAudioStreamManagerOptions {
   /** Volume threshold in dBFS. Audio below this is treated as silence. Default: -45 */
@@ -158,6 +164,8 @@ export async function createPushAudioStreamManager(
 
   // State
   let gateOpen = false;
+  let gateOpenedAt = 0;
+  const boost = RAW_MIC ? createMicBoost() : null;
   let currentDb = -100;
   let lastAboveThresholdAt = 0;
   let closed = false;
@@ -189,11 +197,7 @@ export async function createPushAudioStreamManager(
     if (!hasActiveTrack) {
       log("Existing stream has no active tracks, requesting new stream");
       stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-        },
+        audio: MIC_CONSTRAINTS,
         video: false,
       });
       streamOwned = true;
@@ -205,11 +209,7 @@ export async function createPushAudioStreamManager(
     }
   } else {
     stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true,
-      },
+      audio: MIC_CONSTRAINTS,
       video: false,
     });
     streamOwned = true;
@@ -277,6 +277,16 @@ export async function createPushAudioStreamManager(
     if (closed) return;
 
     const frameAt = Date.now();
+    const hearing = gateOpen && (!boost || frameAt - gateOpenedAt >= RAW_MIC_ECHO_TAIL_MS);
+    let loudEnough = frameDb >= volumeThresholdDb;
+    let isVoice = loudEnough;
+    if (boost) {
+      const heard = boost.listen(samples, sampleRate);
+      frameDb = heard.db;
+      loudEnough = heard.send;
+      isVoice = heard.voice;
+      if (hearing) samples = boost.apply(samples, sampleRate);
+    }
     lastFrameAt = frameAt;
     if (frameDb > DIGITAL_SILENCE_DB) lastSoundAt = frameAt;
 
@@ -289,13 +299,15 @@ export async function createPushAudioStreamManager(
     // Apply gating logic
     let shouldSendRealAudio = false;
 
-    if (gateOpen) {
+    if (hearing) {
       // Check volume threshold
       const now = Date.now();
-      if (frameDb >= volumeThresholdDb) {
+      if (isVoice) {
         // A new stretch of voice once the previous one has been quiet past the hangover.
         if (!voiceSince || now - lastVoiceAt > hangoverMs) voiceSince = now;
         lastVoiceAt = now;
+      }
+      if (loudEnough) {
         lastAboveThresholdAt = now;
         shouldSendRealAudio = true;
       } else {
@@ -451,6 +463,8 @@ export async function createPushAudioStreamManager(
       if (!gateOpen) {
         log("Opening gate");
         gateOpen = true;
+        gateOpenedAt = Date.now();
+        boost?.reset();
         lastAboveThresholdAt = Date.now(); // Prevent immediate silence due to hangover
       }
     },
