@@ -1,0 +1,161 @@
+{
+  "id": "set-2026-12-27",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Smallest unit of an element retaining its chemical identity.",
+      "answer": "atom"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Liverpool band behind the song Here Comes the Sun.",
+      "answer": "Beatles"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Element that forms the backbone of organic molecules.",
+      "answer": "carbon"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Mass per unit volume of a substance.",
+      "answer": "density"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Spielberg film about an alien befriended by a boy named Elliott.",
+      "answer": "E.T. the Extra-Terrestrial"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Standard concert woodwind pitched an octave below the piccolo.",
+      "answer": "flute"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Bond film featuring a plot to irradiate America's gold reserves.",
+      "answer": "Goldfinger"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Noble gas with the lowest atomic number.",
+      "answer": "helium"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Christopher Nolan film featuring a planet with towering waves.",
+      "answer": "Interstellar"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Actress who played Dorothy in The Wizard of Oz.",
+      "answer": "Judy Garland"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Unit of power equal to one thousand watts.",
+      "answer": "kilowatt"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Recurring musical theme associated with a particular character.",
+      "answer": "leitmotif"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Planet with the shortest orbital period around the Sun.",
+      "answer": "Mercury"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Actress who played the lead ballerina in Black Swan.",
+      "answer": "Natalie Portman"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Angle between a planet's spin axis and orbital normal.",
+      "answer": "obliquity"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Keyboard instrument whose strings are struck by felt-covered hammers.",
+      "answer": "piano"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Film based on The Who's rock opera about mods.",
+      "answer": "Quadrophenia"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Beatles drummer who sang With a Little Help from My Friends.",
+      "answer": "Ringo Starr"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Cytoplasm within a skeletal muscle fiber.",
+      "answer": "sarcoplasm"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Orchestral kettledrums that can be tuned to specific pitches.",
+      "answer": "timpani"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Radiation just beyond the violet end of visible light.",
+      "answer": "ultraviolet"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Orchestral string instrument tuned a fifth below the violin.",
+      "answer": "viola"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "German composer of the opera Tristan und Isolde.",
+      "answer": "Wagner"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Describes a reaction that releases heat into its surroundings.",
+      "answer": "exothermic"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Animated Beatles film featuring the music-hating Blue Meanies.",
+      "answer": "Yellow Submarine"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Comedy starring Ben Stiller as a dimwitted male model.",
+      "answer": "Zoolander"
+    }
+  ]
+}
