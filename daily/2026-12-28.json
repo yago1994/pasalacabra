@@ -1,0 +1,194 @@
+{
+  "id": "set-2026-12-28",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Countertop appliance that crisps food using rapidly circulating hot air.",
+      "answer": "air fryer"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Long crusty French loaf with a narrow shape.",
+      "answer": "baguette"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Northern constellation with a distinctive W-shaped star pattern.",
+      "answer": "Cassiopeia"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Moving an on-screen item by holding then releasing it elsewhere.",
+      "answer": "drag and drop",
+      "alt": [
+        "drag-and-drop"
+      ]
+    },
+    {
+      "letter": "E",
+      "mode": "contains",
+      "question": "Event in which the Moon passes between Earth and the Sun.",
+      "answer": "solar eclipse"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Technology that sends data as light pulses through glass strands.",
+      "answer": "fiber optics",
+      "alt": [
+        "fibre optics"
+      ]
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Dutch cheese named for the birthplace of stroopwafels.",
+      "answer": "Gouda"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Space telescope launched aboard the space shuttle Discovery.",
+      "answer": "Hubble",
+      "alt": [
+        "Hubble Space Telescope"
+      ]
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Chrome browsing mode that does not save local browsing history.",
+      "answer": "incognito mode",
+      "alt": [
+        "incognito"
+      ]
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Browser scripting language created by Brendan Eich at Netscape.",
+      "answer": "JavaScript",
+      "alt": [
+        "JS"
+      ]
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Tomato-based condiment commonly served with French fries.",
+      "answer": "ketchup",
+      "alt": [
+        "catsup"
+      ]
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Distance light travels in a vacuum in one year.",
+      "answer": "light-year",
+      "alt": [
+        "light year"
+      ]
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Planet home to the enormous volcano Olympus Mons.",
+      "answer": "Mars"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Cloud of gas or dust in interstellar space.",
+      "answer": "nebula"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Milanese dish of cross-cut veal shanks braised until tender.",
+      "answer": "ossobuco",
+      "alt": [
+        "osso buco"
+      ]
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Stellar oscillation mode restored by pressure gradients.",
+      "answer": "p-mode",
+      "alt": [
+        "pressure mode"
+      ]
+    },
+    {
+      "letter": "Q",
+      "mode": "contains",
+      "question": "Cryogenic coolant commonly used to flash-freeze desserts.",
+      "answer": "liquid nitrogen"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Device that directs data packets between computer networks.",
+      "answer": "router"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Radiation emitted by ultrarelativistic electrons spiraling in magnetic fields.",
+      "answer": "synchrotron radiation"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Touch-sensitive laptop surface used to control the pointer.",
+      "answer": "trackpad",
+      "alt": [
+        "touchpad"
+      ]
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Planet whose rotational axis lies nearly in its orbital plane.",
+      "answer": "Uranus"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Thin pasta whose Italian name means little worms.",
+      "answer": "vermicelli"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Fermented English condiment used to season a Bloody Mary.",
+      "answer": "Worcestershire sauce",
+      "alt": [
+        "Worcester sauce"
+      ]
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Smallest addressable picture element on a digital display.",
+      "answer": "pixel"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Japanese stir-fried dish of ramen-style noodles in tangy sauce.",
+      "answer": "yakisoba"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Sky belt surrounding the ecliptic and containing planetary paths.",
+      "answer": "zodiac"
+    }
+  ]
+}
