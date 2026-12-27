@@ -127,6 +127,15 @@ def enforce_answer_not_in_question(question: str, answer: str) -> None:
         raise ValueError("Answer must not be contained in the question.")
 
 
+def enforce_single_word_answer(answer: str) -> None:
+    # Hyphenated words ("hip-hop") count as one.
+    if len(answer.split()) > 1:
+        raise ValueError(
+            f"Answer must be a single word. Got: '{answer}'. "
+            "Do not just cut it down: pick a different one-word answer and write its clue."
+        )
+
+
 def enforce_clue_length(question: str) -> None:
     clue = question.strip()
     words = len(clue.split())
@@ -180,6 +189,7 @@ def entry_problems(obj: dict, excluded: set) -> dict:
             enforce_letter_constraint(letter, mode, question, answer)
             enforce_answer_not_in_question(question, answer)
             enforce_clue_length(question)
+            enforce_single_word_answer(answer)
 
             key = answer_key(answer)
             if key in excluded:
@@ -240,7 +250,10 @@ REQUIREMENTS:
   "Starts with X:" or "Contains X:" — the app adds that itself.
 - The answer MUST NOT appear inside the question.
 - Each question must have ONE unambiguous answer.
-- Short answers (ideally 1-3 words).
+- Every answer is ONE SINGLE WORD: no spaces, no leading article.
+  - Not "latent heat", "yellow card" or "The Third Man". Do not cut them down
+    either ("heat"): pick another answer that is one word in its own right.
+  - For a person, only the surname or name they are known by ("Hemingway").
 - Do NOT repeat an answer across letters.
 - Optional: include "alt": ["..."] with common acceptable alternate spellings
   or short forms (e.g. "hippo" for "hippopotamus").
@@ -307,7 +320,8 @@ Check this JSON:
    If a question is a children's riddle (a child would know it), replace it.
    There must be {EASY_RANGE[0]}-{EASY_RANGE[1]} "easy" and {HARD_RANGE[0]}-{HARD_RANGE[1]} "hard"; the rest "medium".
    If not, replace questions with ones of the missing level.
-6) Short answers (ideally 1-3 words), correct English spelling.
+6) Every answer is ONE SINGLE WORD (no spaces), correct English spelling. If one has
+   more, do not cut it down: replace the question with one whose answer is one word.
 7) Short clues: {TARGET_CLUE_WORDS} words, NEVER more than {MAX_CLUE_WORDS}, one key fact,
    definition style (not a "What ...?" question). Shorten any that are longer;
    never lengthen a clue to fix something else.
@@ -353,7 +367,7 @@ RULES for each new entry:
   (answer MUST contain the letter).
 - "question" is PLAIN clue text, with no "Starts with X:" / "Contains X:" prefix.
 - The answer MUST NOT appear inside the question.
-- ONE unambiguous answer, short (1-3 words), correct English spelling.
+- ONE unambiguous answer, ONE SINGLE WORD (no spaces), correct English spelling.
 - Short clue: {TARGET_CLUE_WORDS} words, NEVER more than {MAX_CLUE_WORDS}. One key fact,
   definition style. If the problem is length, shorten the clue.
 - Topic: one of {topics_str}.

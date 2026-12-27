@@ -150,6 +150,8 @@ OPENAI_KEY=... python3 scripts/generate_daily_set.py
 Rules enforced by the generator:
 - Exactly one valid answer (no ambiguity)
 - Answer is not contained in the question
+- Answer is a single word (hyphens allowed). Anything with a space goes back to
+  the model for a different answer
 - Letter constraint enforced ("Empieza por" / "Contiene la")
 - Every question carries a `topic` slug (`cine`, `historia`, `culturageneral`…),
   matching the `Topic` union in `src/questions/types.ts`. The generator forces it
@@ -170,7 +172,7 @@ Rules enforced by the generator:
 Workflow:
 - Run **Generate Daily Set** manually in GitHub Actions.
 - Runs every day at 01:00 UTC, or manually (optionally with a `target_date`) in GitHub Actions.
-- It creates a review branch named `tomorrow-YYYY-MM-DD` with the new file(s) in `daily/es/`.
+- It creates a review branch named `tomorrow-YYYY-MM-DD-<run id>` with the new file(s) in `daily/es/`.
 - Merging that branch into `main` triggers the deploy workflow and rebuilds the Vite app.
 Required secret: `OPENAI_KEY`.
 

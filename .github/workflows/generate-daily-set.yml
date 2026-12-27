@@ -61,7 +61,8 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          BRANCH="tomorrow-$(date -u +%Y-%m-%d)"
+          # The run id keeps a second run on the same day off the first one's branch.
+          BRANCH="tomorrow-$(date -u +%Y-%m-%d)-${{ github.run_id }}"
           git checkout -b "$BRANCH"
           git add daily/es scripts/used_answers.json
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
@@ -72,7 +73,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          BRANCH="tomorrow-$(date -u +%Y-%m-%d)"
+          BRANCH="tomorrow-$(date -u +%Y-%m-%d)-${{ github.run_id }}"
           existing_pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
           if [[ -n "$existing_pr" ]]; then
             echo "PR already exists: #$existing_pr"
