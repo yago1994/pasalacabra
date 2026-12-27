@@ -4,178 +4,178 @@
   "questions": [
     {
       "letter": "A",
-      "topic": "biologia",
-      "difficulty": "easy",
-      "question": "Empieza por A: Parte del estambre donde se produce el polen.",
-      "answer": "antera"
+      "topic": "astronomia",
+      "difficulty": "medium",
+      "question": "Empieza por A: Punto orbital más alejado del centro de la Tierra.",
+      "answer": "apogeo"
     },
     {
       "letter": "B",
-      "topic": "historia",
-      "difficulty": "easy",
-      "question": "Empieza por B: Dinastía que sucedió a la casa de Austria en España.",
-      "answer": "Borbones"
+      "topic": "folklore",
+      "difficulty": "medium",
+      "question": "Empieza por B: Reptil fabuloso capaz de matar con la mirada.",
+      "answer": "basilisco"
     },
     {
       "letter": "C",
-      "topic": "astronomia",
+      "topic": "folklore",
       "difficulty": "easy",
-      "question": "Empieza por C: Punto de la esfera celeste directamente sobre el observador.",
-      "answer": "cenit"
+      "question": "Empieza por C: Gigante de un solo ojo en la mitología griega.",
+      "answer": "cíclope"
     },
     {
       "letter": "D",
-      "topic": "biologia",
-      "difficulty": "easy",
-      "question": "Empieza por D: Músculo que separa la cavidad torácica de la abdominal.",
-      "answer": "diafragma"
+      "topic": "astronomia",
+      "difficulty": "medium",
+      "question": "Empieza por D: Estrella más brillante de la constelación del Cisne.",
+      "answer": "Deneb"
     },
     {
       "letter": "E",
-      "topic": "biologia",
-      "difficulty": "easy",
-      "question": "Empieza por E: Tejido duro que recubre la corona del diente.",
-      "answer": "esmalte"
+      "topic": "astronomia",
+      "difficulty": "hard",
+      "question": "Empieza por E: Chorro estrecho de plasma que emerge de la cromosfera solar.",
+      "answer": "espícula"
     },
     {
       "letter": "F",
-      "topic": "astronomia",
+      "topic": "folklore",
       "difficulty": "medium",
-      "question": "Empieza por F: Capa del Sol que vemos como su superficie.",
-      "answer": "fotosfera"
+      "question": "Empieza por F: Divinidad campestre romana representada con patas de cabra.",
+      "answer": "fauno"
     },
     {
       "letter": "G",
-      "topic": "historia",
+      "topic": "culturageneral",
       "difficulty": "easy",
-      "question": "Empieza por G: Apellido del primer ser humano en viajar al espacio.",
-      "answer": "Gagarin"
+      "question": "Empieza por G: Estilo arquitectónico medieval caracterizado por el arco apuntado.",
+      "answer": "gótico"
     },
     {
       "letter": "H",
-      "topic": "historia",
+      "topic": "culturageneral",
       "difficulty": "medium",
-      "question": "Empieza por H: Batalla decisiva de Guillermo el Conquistador contra Haroldo.",
-      "answer": "Hastings"
+      "question": "Empieza por H: Emigración de Mahoma desde La Meca hacia Medina.",
+      "answer": "hégira"
     },
     {
       "letter": "I",
-      "topic": "historia",
-      "difficulty": "medium",
-      "question": "Empieza por I: Siervos de la antigua Esparta sometidos al Estado.",
-      "answer": "ilotas"
+      "topic": "folklore",
+      "difficulty": "easy",
+      "question": "Empieza por I: Joven mítico que voló demasiado cerca del Sol.",
+      "answer": "Ícaro"
     },
     {
       "letter": "J",
-      "topic": "historia",
+      "topic": "folklore",
       "difficulty": "medium",
-      "question": "Empieza por J: Revolucionarios franceses del club de Robespierre.",
-      "answer": "jacobinos"
+      "question": "Empieza por J: Héroe griego que capitaneó la expedición de los argonautas.",
+      "answer": "Jasón"
     },
     {
       "letter": "L",
-      "topic": "biologia",
+      "topic": "astronomia",
       "difficulty": "easy",
-      "question": "Empieza por L: Felino endémico de la península ibérica.",
-      "answer": "lince ibérico"
+      "question": "Empieza por L: Constelación zodiacal representada por un gran felino.",
+      "answer": "Leo"
     },
     {
       "letter": "M",
       "topic": "astronomia",
       "difficulty": "easy",
-      "question": "Empieza por M: Planeta con dos satélites: Fobos y Deimos.",
-      "answer": "Marte"
+      "question": "Empieza por M: Fenómeno luminoso producido al entrar un fragmento cósmico en la atmósfera.",
+      "answer": "meteoro"
     },
     {
       "letter": "N",
-      "topic": "historia",
+      "topic": "culturageneral",
       "difficulty": "easy",
-      "question": "Empieza por N: Emperador francés derrotado definitivamente en la batalla de Waterloo.",
-      "answer": "Napoleón"
+      "question": "Empieza por N: Apellido del inventor sueco de la dinamita.",
+      "answer": "Nobel"
     },
     {
       "letter": "Ñ",
-      "topic": "biologia",
+      "topic": "culturageneral",
       "difficulty": "easy",
-      "question": "Contiene la Ñ: Restos de animales muertos consumidos por los buitres.",
-      "answer": "carroña"
+      "question": "Contiene la Ñ: Color azul oscuro también conocido como índigo.",
+      "answer": "añil"
     },
     {
       "letter": "O",
-      "topic": "astronomia",
-      "difficulty": "medium",
-      "question": "Empieza por O: Lluvia otoñal de meteoros procedentes del cometa Halley.",
-      "answer": "oriónidas"
+      "topic": "folklore",
+      "difficulty": "easy",
+      "question": "Empieza por O: Músico mítico que descendió al inframundo para recuperar a Eurídice.",
+      "answer": "Orfeo"
     },
     {
       "letter": "P",
-      "topic": "biologia",
+      "topic": "astronomia",
       "difficulty": "easy",
-      "question": "Empieza por P: Órgano que produce y libera insulina.",
-      "answer": "páncreas"
+      "question": "Empieza por P: Zona de sombra parcial proyectada durante un eclipse.",
+      "answer": "penumbra"
     },
     {
       "letter": "Q",
-      "topic": "biologia",
-      "difficulty": "hard",
-      "question": "Empieza por Q: Linfa intestinal de aspecto lechoso tras la absorción de grasas.",
-      "answer": "quilo"
+      "topic": "culturageneral",
+      "difficulty": "medium",
+      "question": "Empieza por Q: Combustible derivado del petróleo usado en lámparas de mecha.",
+      "answer": "queroseno"
     },
     {
       "letter": "R",
-      "topic": "historia",
-      "difficulty": "medium",
-      "question": "Empieza por R: Río que cruzó César al desafiar al Senado romano.",
-      "answer": "Rubicón"
+      "topic": "astronomia",
+      "difficulty": "hard",
+      "question": "Empieza por R: Apellido del astrónomo que da nombre al límite de disgregación mareal.",
+      "answer": "Roche"
     },
     {
       "letter": "S",
-      "topic": "astronomia",
-      "difficulty": "hard",
-      "question": "Empieza por S: Disciplina dedicada a cartografiar la superficie lunar.",
-      "answer": "selenografía"
+      "topic": "folklore",
+      "difficulty": "easy",
+      "question": "Empieza por S: Personaje mítico condenado a empujar eternamente una roca cuesta arriba.",
+      "answer": "Sísifo"
     },
     {
       "letter": "T",
       "topic": "astronomia",
-      "difficulty": "medium",
-      "question": "Empieza por T: Estallido atmosférico siberiano de 1908 que devastó la taiga.",
-      "answer": "Tunguska"
+      "difficulty": "easy",
+      "question": "Empieza por T: Planeta del sistema solar en el que vivimos.",
+      "answer": "Tierra"
     },
     {
       "letter": "U",
-      "topic": "historia",
-      "difficulty": "easy",
-      "question": "Empieza por U: Estado federal socialista con capital en Moscú.",
-      "answer": "Unión Soviética"
+      "topic": "culturageneral",
+      "difficulty": "medium",
+      "question": "Empieza por U: Conjunto de hilos longitudinales sobre los que se teje.",
+      "answer": "urdimbre"
     },
     {
       "letter": "V",
-      "topic": "astronomia",
-      "difficulty": "easy",
-      "question": "Empieza por V: Corriente de partículas cargadas emitidas por el Sol.",
-      "answer": "viento solar"
+      "topic": "folklore",
+      "difficulty": "medium",
+      "question": "Empieza por V: Guerrera mítica que conduce al Valhala a los caídos.",
+      "answer": "valquiria"
     },
     {
       "letter": "X",
-      "topic": "astronomia",
+      "topic": "culturageneral",
       "difficulty": "medium",
-      "question": "Contiene la X: Cráter de impacto asociado a la extinción de los dinosaurios no avianos.",
-      "answer": "Chicxulub"
+      "question": "Contiene la X: Verso clásico de seis pies empleado en la épica.",
+      "answer": "hexámetro"
     },
     {
       "letter": "Y",
-      "topic": "historia",
-      "difficulty": "medium",
-      "question": "Contiene la Y: Ciudad francesa de las abdicaciones borbónicas ante Napoleón.",
-      "answer": "Bayona"
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por Y: Unidad monetaria de curso legal en Japón.",
+      "answer": "yen"
     },
     {
       "letter": "Z",
-      "topic": "biologia",
-      "difficulty": "easy",
-      "question": "Empieza por Z: Macho de la abeja de la miel.",
-      "answer": "zángano"
+      "topic": "culturageneral",
+      "difficulty": "medium",
+      "question": "Empieza por Z: Espacio cubierto que da acceso al interior de una casa.",
+      "answer": "zaguán"
     }
   ]
 }
