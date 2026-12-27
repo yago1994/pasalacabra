@@ -148,6 +148,15 @@ def enforce_answer_not_in_question(question: str, answer: str) -> None:
         raise ValueError("Answer must not be contained in the question.")
 
 
+def enforce_single_word_answer(answer: str) -> None:
+    # Hyphenated words ("hip-hop") count as one.
+    if len(answer.split()) > 1:
+        raise ValueError(
+            f"Answer must be a single word. Got: '{answer}'. "
+            "Do not just cut it down: pick a different one-word answer and write its clue."
+        )
+
+
 def enforce_clue_length(question: str) -> None:
     clue = re.sub(r"^\s*(Empieza\s+por|Contiene\s+la)\s+[A-ZÑ]\s*:\s*", "", question, flags=re.IGNORECASE).strip()
     words = len(clue.split())
@@ -209,6 +218,7 @@ def entry_problems(obj: dict, topics: List[str], excluded: set) -> dict:
             enforce_letter_constraint(letter, question, answer)
             enforce_answer_not_in_question(question, answer)
             enforce_clue_length(question)
+            enforce_single_word_answer(answer)
 
             key = answer_key(answer)
             if key in excluded:
@@ -268,7 +278,10 @@ REQUISITOS:
   - "Contiene la X:"  (y la respuesta DEBE contener X)
 - La respuesta NO debe aparecer dentro de la pregunta.
 - Cada pregunta debe tener UNA única respuesta inequívoca (sin ambigüedades).
-- Respuestas cortas (ideal 1–3 palabras), con tildes correctas si aplican.
+- Cada respuesta es UNA SOLA PALABRA, sin espacios ni artículo, con tildes correctas si aplican.
+  - No vale "agujero negro", "clave de sol" ni "El rey león". Tampoco recortarlas
+    ("agujero"): elige otra respuesta que sea de una palabra por sí misma.
+  - De una persona, solo el apellido o nombre por el que se la conoce ("Velázquez").
 - Respuestas de palabras en español.
 - No repitas respuestas entre letras.
 
@@ -343,7 +356,8 @@ Tu tarea con este JSON:
    Si una pregunta es una adivinanza infantil (la sabría un niño), cámbiala por otra.
    Debe haber entre {EASY_RANGE[0]} y {EASY_RANGE[1]} "easy" y entre {HARD_RANGE[0]} y {HARD_RANGE[1]} "hard"; el resto "medium".
    Si no se cumple, sustituye preguntas por otras del nivel que falte.
-6) Respuestas cortas (ideal 1–3 palabras), con tildes correctas.
+6) Cada respuesta es UNA SOLA PALABRA, sin espacios, con tildes correctas. Si alguna tiene
+   más de una, no la recortes: sustituye la pregunta por otra con respuesta de una palabra.
 7) Respuestas de palabras en español.
 8) Pistas breves: entre {TARGET_CLUE_WORDS} palabras, NUNCA más de {MAX_CLUE_WORDS} (sin contar el prefijo),
    con un solo dato clave y estilo definición. Si alguna es más larga, acórtala;
@@ -391,7 +405,7 @@ REGLAS para cada entrada nueva:
 - "question" empieza por "Empieza por X:" (la respuesta DEBE empezar por X)
   o por "Contiene la X:" (la respuesta DEBE contener X).
 - La respuesta NO debe aparecer dentro de la pregunta.
-- UNA única respuesta inequívoca. Respuesta corta (1–3 palabras), en español, con tildes.
+- UNA única respuesta inequívoca. Respuesta de UNA SOLA PALABRA, sin espacios, en español, con tildes.
 - Pista breve: entre {TARGET_CLUE_WORDS} palabras, NUNCA más de {MAX_CLUE_WORDS} (sin contar el prefijo).
   Un solo dato clave, estilo definición. Si el problema es la longitud, acorta la pista.
 - "topic": una de {slugs_str}, la del tema real de la pregunta.
