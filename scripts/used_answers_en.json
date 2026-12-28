@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-26",
-    "answers": [
-      "Alpaca",
-      "Bagpipes",
-      "Capybara",
-      "Debussy",
-      "Elgar",
-      "Funk",
-      "Gupta Empire",
-      "Handel",
-      "Iggy Pop",
-      "Joan of Arc",
-      "Kudu",
-      "Liszt",
-      "Ming Dynasty",
-      "New Wave",
-      "Oboe",
-      "Pachelbel",
-      "Quadrille",
-      "Ravel",
-      "Sitar",
-      "Tudor",
-      "Ulysses S. Grant",
-      "Vibrato",
-      "Warthog",
-      "Tyrannosaurus rex",
-      "Yo-Yo Ma",
-      "Zulu Kingdom"
-    ]
-  },
-  {
     "date": "2026-10-27",
     "answers": [
       "Avatar",
@@ -1857,6 +1826,37 @@
       "pixel",
       "yakisoba",
       "zodiac"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "answers": [
+      "animation",
+      "Babbage",
+      "Casablanca",
+      "documentary",
+      "Edison",
+      "firewall",
+      "Gandhi",
+      "Hindenburg",
+      "Inception",
+      "Johnson",
+      "Khrushchev",
+      "Lumière",
+      "Mandela",
+      "Nixon",
+      "Oppenheimer",
+      "Potsdam",
+      "Qajar",
+      "Restoration",
+      "Steadicam",
+      "Turing",
+      "Unix",
+      "Viking",
+      "Welles",
+      "multiplex",
+      "Yeltsin",
+      "Zuse"
     ]
   }
 ]

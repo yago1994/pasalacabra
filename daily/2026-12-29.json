@@ -1,0 +1,164 @@
+{
+  "id": "set-2026-12-29",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Filmmaking technique that brings drawings to life frame by frame.",
+      "answer": "animation"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "English mathematician who designed the Analytical Engine.",
+      "answer": "Babbage"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Classic film in which Rick Blaine helps Ilsa escape.",
+      "answer": "Casablanca"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Nonfiction film that presents real people or events.",
+      "answer": "documentary"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "American inventor who demonstrated the first working phonograph.",
+      "answer": "Edison"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Network barrier that filters traffic according to security rules.",
+      "answer": "firewall"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Indian independence leader who led the Salt March.",
+      "answer": "Gandhi"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "German airship that caught fire while landing at Lakehurst.",
+      "answer": "Hindenburg"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Christopher Nolan film about planting ideas within dreams.",
+      "answer": "Inception"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "President who signed the 1964 Civil Rights Act.",
+      "answer": "Johnson"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Soviet leader during the 1962 Cuban Missile Crisis.",
+      "answer": "Khrushchev"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Surname shared by the brothers who developed the Cinématographe.",
+      "answer": "Lumière",
+      "alt": [
+        "Lumiere"
+      ]
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "South African president imprisoned on Robben Island for opposing apartheid.",
+      "answer": "Mandela"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "American president who resigned over the Watergate scandal.",
+      "answer": "Nixon"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Physicist who led the Manhattan Project's Los Alamos laboratory.",
+      "answer": "Oppenheimer"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "German city where Truman, Stalin, and Attlee met in 1945.",
+      "answer": "Potsdam"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Iranian dynasty that preceded the Pahlavi dynasty.",
+      "answer": "Qajar"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Return of the English monarchy under Charles II.",
+      "answer": "Restoration"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Wearable camera stabilizer used for tracking shots in The Shining.",
+      "answer": "Steadicam"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "British mathematician who proposed testing machine intelligence through conversation.",
+      "answer": "Turing"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Bell Labs operating system that inspired the design of Linux.",
+      "answer": "Unix"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Norse seafarer who raided coastal settlements in medieval Europe.",
+      "answer": "Viking"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Filmmaker who played the title role in Citizen Kane.",
+      "answer": "Welles"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Cinema complex with several screens under one roof.",
+      "answer": "multiplex"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Russian president whose resignation made Vladimir Putin acting president.",
+      "answer": "Yeltsin"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "German engineer who completed the Z3 computer in 1941.",
+      "answer": "Zuse"
+    }
+  ]
+}
