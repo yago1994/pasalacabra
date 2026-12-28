@@ -1,0 +1,181 @@
+{
+  "id": "es-2026-12-29",
+  "title": "Pasalacabra 2026-12-29 · No. 363",
+  "questions": [
+    {
+      "letter": "A",
+      "topic": "arte",
+      "difficulty": "easy",
+      "question": "Empieza por A: Técnica pictórica de veladuras transparentes con pigmentos diluidos en agua.",
+      "answer": "acuarela"
+    },
+    {
+      "letter": "B",
+      "topic": "arte",
+      "difficulty": "easy",
+      "question": "Empieza por B: Escultura que representa la cabeza y la parte superior del torso.",
+      "answer": "busto"
+    },
+    {
+      "letter": "C",
+      "topic": "arte",
+      "difficulty": "easy",
+      "question": "Empieza por C: Movimiento pictórico que descompone las figuras en formas geométricas.",
+      "answer": "cubismo"
+    },
+    {
+      "letter": "D",
+      "topic": "cine",
+      "difficulty": "easy",
+      "question": "Empieza por D: Conversación entre dos o más personajes de una película.",
+      "answer": "diálogo"
+    },
+    {
+      "letter": "E",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por E: Variedad de berilo de color verde intenso.",
+      "answer": "esmeralda"
+    },
+    {
+      "letter": "F",
+      "topic": "arte",
+      "difficulty": "medium",
+      "question": "Empieza por F: Banda horizontal del entablamento situada inmediatamente sobre el arquitrabe.",
+      "answer": "friso"
+    },
+    {
+      "letter": "G",
+      "topic": "cine",
+      "difficulty": "easy",
+      "question": "Empieza por G: Texto que recoge los diálogos y las acciones de una película.",
+      "answer": "guion"
+    },
+    {
+      "letter": "H",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por H: Planta trepadora de hojas lobuladas habitual en muros sombríos.",
+      "answer": "hiedra"
+    },
+    {
+      "letter": "I",
+      "topic": "arte",
+      "difficulty": "hard",
+      "question": "Empieza por I: Mampara de imágenes sagradas ante el altar ortodoxo.",
+      "answer": "iconostasio"
+    },
+    {
+      "letter": "J",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por J: Mamífero africano con el cuello más largo del mundo.",
+      "answer": "jirafa"
+    },
+    {
+      "letter": "L",
+      "topic": "arte",
+      "difficulty": "medium",
+      "question": "Empieza por L: Técnica de estampación realizada originalmente sobre piedra caliza.",
+      "answer": "litografía"
+    },
+    {
+      "letter": "M",
+      "topic": "cine",
+      "difficulty": "medium",
+      "question": "Empieza por M: Película de duración intermedia entre un cortometraje y un largometraje.",
+      "answer": "mediometraje"
+    },
+    {
+      "letter": "N",
+      "topic": "culturageneral",
+      "difficulty": "medium",
+      "question": "Empieza por N: Cultura precolombina que da nombre a célebres geoglifos peruanos.",
+      "answer": "nazca"
+    },
+    {
+      "letter": "Ñ",
+      "topic": "cine",
+      "difficulty": "medium",
+      "question": "Contiene la Ñ: Apellido del director de la película Un perro andaluz.",
+      "answer": "Buñuel"
+    },
+    {
+      "letter": "O",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por O: Mamífero australiano ovíparo con pico parecido al del pato.",
+      "answer": "ornitorrinco"
+    },
+    {
+      "letter": "P",
+      "topic": "arte",
+      "difficulty": "medium",
+      "question": "Empieza por P: Obra pictórica distribuida en varios paneles que forman un conjunto.",
+      "answer": "políptico"
+    },
+    {
+      "letter": "Q",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por Q: Ave rapaz que deja caer huesos para romperlos.",
+      "answer": "quebrantahuesos"
+    },
+    {
+      "letter": "R",
+      "topic": "cine",
+      "difficulty": "easy",
+      "question": "Empieza por R: Efecto cinematográfico que muestra una acción a velocidad reducida.",
+      "answer": "ralentí"
+    },
+    {
+      "letter": "S",
+      "topic": "arte",
+      "difficulty": "easy",
+      "question": "Empieza por S: Movimiento artístico que busca expresar el funcionamiento del inconsciente.",
+      "answer": "surrealismo"
+    },
+    {
+      "letter": "T",
+      "topic": "cine",
+      "difficulty": "easy",
+      "question": "Empieza por T: Apellido del expolicía protagonista de una saga de Santiago Segura.",
+      "answer": "Torrente"
+    },
+    {
+      "letter": "U",
+      "topic": "culturageneral",
+      "difficulty": "medium",
+      "question": "Empieza por U: Ave forestal cuyo macho se exhibe en cantaderos.",
+      "answer": "urogallo"
+    },
+    {
+      "letter": "V",
+      "topic": "arte",
+      "difficulty": "hard",
+      "question": "Empieza por V: Género pictórico de vistas urbanas cultivado por Canaletto.",
+      "answer": "vedutismo"
+    },
+    {
+      "letter": "X",
+      "topic": "culturageneral",
+      "difficulty": "medium",
+      "question": "Empieza por X: Dicho de un animal que se alimenta de madera.",
+      "answer": "xilófago"
+    },
+    {
+      "letter": "Y",
+      "topic": "culturageneral",
+      "difficulty": "easy",
+      "question": "Empieza por Y: Alimento lácteo obtenido por fermentación con cultivos bacterianos específicos.",
+      "answer": "yogur"
+    },
+    {
+      "letter": "Z",
+      "topic": "culturageneral",
+      "difficulty": "medium",
+      "question": "Empieza por Z: Arbusto cuyos frutos molidos se usan como condimento ácido.",
+      "answer": "zumaque"
+    }
+  ]
+}
