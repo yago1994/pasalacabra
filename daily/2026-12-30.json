@@ -1,0 +1,161 @@
+{
+  "id": "set-2026-12-30",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Spider trickster in stories from the Akan oral tradition.",
+      "answer": "Anansi"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Stringed instrument with a drumlike body associated with bluegrass.",
+      "answer": "Banjo"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Part of a song typically repeated after each verse.",
+      "answer": "Chorus"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Musical piece written for exactly two performers.",
+      "answer": "Duet"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Poem mourning the death of a person.",
+      "answer": "Elegy"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Name for a violin played in traditional folk music.",
+      "answer": "Fiddle"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Carved stone spout that directs rainwater away from roofs.",
+      "answer": "Gargoyle"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Instrument with a triangular frame holding strings that are plucked.",
+      "answer": "Harp"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Mythical Greek youth who flew too close to the sun.",
+      "answer": "Icarus"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Surname of the composer of Maple Leaf Rag.",
+      "answer": "Joplin"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Singing along to backing tracks while reading lyrics on screen.",
+      "answer": "Karaoke"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Soothing song sung to help a child fall asleep.",
+      "answer": "Lullaby"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Bull-headed monster imprisoned in the labyrinth of Crete.",
+      "answer": "Minotaur"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Musical composition intended to evoke the mood of night.",
+      "answer": "Nocturne"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Orchestral introduction played before the action of an opera.",
+      "answer": "Overture"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Family of instruments typically played by striking or shaking.",
+      "answer": "Percussion"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Composition combining familiar tunes contrapuntally, often for comic effect.",
+      "answer": "Quodlibet"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Jamaican music genre popularized worldwide by Bob Marley.",
+      "answer": "Reggae"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Indian stringed instrument played by Ravi Shankar.",
+      "answer": "Sitar"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Handheld percussion instrument with metal jingles around its frame.",
+      "answer": "Tambourine"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Unaccented beat immediately preceding the first beat of a bar.",
+      "answer": "Upbeat"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Art of making a puppet appear to speak.",
+      "answer": "Ventriloquism"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Person who transforms into a wolf, often during full moons.",
+      "answer": "Werewolf"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Personal selection of songs traditionally recorded on a cassette.",
+      "answer": "Mixtape"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Deceased court jester whose skull Hamlet holds.",
+      "answer": "Yorick"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Turkish double-reed instrument traditionally paired with the davul.",
+      "answer": "Zurna"
+    }
+  ]
+}
