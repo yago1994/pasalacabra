@@ -1,0 +1,164 @@
+{
+  "id": "set-2026-12-31",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Microscopic lung sacs that exchange gases with blood.",
+      "answer": "alveoli"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Classical dance form associated with pointe shoes.",
+      "answer": "ballet"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Bird traditionally trained to catch fish for Japanese fishermen.",
+      "answer": "cormorant"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Rodent that falls asleep at the Mad Hatter's tea party.",
+      "answer": "dormouse"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Printmaking technique that uses acid to bite into metal.",
+      "answer": "etching"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Formation of a zygote by gamete fusion.",
+      "answer": "fertilization"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Organs that fish use to breathe underwater.",
+      "answer": "gills"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Small bird that can hover and fly backward.",
+      "answer": "hummingbird"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Front tooth used for biting into food.",
+      "answer": "incisor"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Author of the short story 'The Lottery'.",
+      "answer": "Jackson"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Austrian artist who painted the gilded portrait of Adele Bloch-Bauer.",
+      "answer": "Klimt"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Polymer that stiffens the cell walls of woody plants.",
+      "answer": "lignin"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Extended speech delivered by a single character in a play.",
+      "answer": "monologue"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Mythical youth who fell in love with his reflection.",
+      "answer": "Narcissus"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Theatrical work in which the drama is primarily sung.",
+      "answer": "opera"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Painting technique that builds images from tiny dots of color.",
+      "answer": "pointillism"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Colorful Central American bird depicted on Guatemala's national flag.",
+      "answer": "quetzal"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Light-sensitive layer lining the back of the eye.",
+      "answer": "retina"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Portrait showing a person's profile as a solid shape.",
+      "answer": "silhouette"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Regulatory protein complex that binds calcium during striated muscle contraction.",
+      "answer": "troponin"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Vessel traditionally used to hold ashes after cremation.",
+      "answer": "urn"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Regular fluctuation in pitch used to enrich a sustained note.",
+      "answer": "vibrato"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Painting medium traditionally applied in transparent washes on paper.",
+      "answer": "watercolor",
+      "alt": [
+        "watercolour"
+      ]
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Rigid external skeleton that supports an insect's body.",
+      "answer": "exoskeleton"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Winter festival whose name survives in a traditional Christmas log.",
+      "answer": "Yule"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Striped aquarium fish widely used in developmental biology research.",
+      "answer": "zebrafish"
+    }
+  ]
+}
