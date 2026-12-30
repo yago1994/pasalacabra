@@ -24,6 +24,7 @@ type FakeRecognizer = {
   startContinuousRecognitionAsync: (ok?: () => void, fail?: (e: string) => void) => void;
   stopContinuousRecognitionAsync: (ok?: () => void, fail?: (e: string) => void) => void;
   close: () => void;
+  isGateOpen: () => boolean;
 };
 
 let current: FakeRecognizer | null = null;
@@ -65,6 +66,7 @@ export async function createFakeRecognizer(audioContext?: AudioContext): Promise
       closed = true;
       if (current === r) current = null;
     },
+    isGateOpen: () => gateOpen,
   };
 
   const health = (): MicHealth => ({
@@ -98,6 +100,8 @@ export async function createFakeRecognizer(audioContext?: AudioContext): Promise
 /** The recognizer "hears" `text` (a final result, like Azure's `recognized`). */
 export function fakeSay(text: string) {
   if (!current) return log("say ignored: not connected");
+  // Azure gets silence while the gate is closed, so it can't hear this either.
+  if (!current.isGateOpen()) return log("say ignored: gate closed");
   log("say", text);
   current.recognizing?.(null, { result: { text } });
   current.recognized?.(null, { result: { text, reason: sdk.ResultReason.RecognizedSpeech } });
