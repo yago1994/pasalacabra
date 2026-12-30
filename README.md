@@ -210,6 +210,10 @@ Games played while signed out are kept on the device and pushed into the
 account the first time someone signs in (`pushLocalResults`), which is what the
 sign-in sheet promises.
 
+Staging and local builds never write to `game_results`: their games stay on the
+device under separate `_staging` keys, because staging shares the live site's
+origin and database.
+
 Not stored yet: per-topic results. Daily sets started carrying a `topic` on each
 question (see the generator above), so from the first set generated after that
 change the game can tally aciertos by topic — it needs a `topics` column on

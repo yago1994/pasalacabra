@@ -41,6 +41,7 @@ import { getMediaPermissionState, isAndroid } from "./platform/androidPermission
 import { useAccount } from "./account/context";
 import { setPendingCustomGame, takePendingCustomGame } from "./account/pendingCustomGame";
 import { computeStats } from "./stats/aggregate";
+import { DAILY_STORAGE_KEY } from "./stats/localResults";
 import StatsSheet from "./components/StatsSheet";
 import ProfilePage from "./components/ProfilePage";
 import ArchivePage from "./components/ArchivePage";
@@ -149,7 +150,6 @@ function computeWinnerIds(snaps: PlayerSnapshot[]): Set<string> {
   return new Set(topPlayers.filter((s) => s.wrongCount === minWrong).map((s) => s.playerId));
 }
 
-const DAILY_STORAGE_KEY = "pasalacabra_daily";
 // Still downloading the day's audio after this long: warn about the connection.
 const AUDIO_SLOW_MS = 8000;
 // The speech connection can be too weak to play live even when the questions
@@ -2775,9 +2775,15 @@ export default function App() {
     return () => clearTimeout(cleanup);
   }, [gameOver]);
 
+  // The daily game has one player, so the end of their turn is the end of the
+  // game. A completed wheel waits on "Siguiente" before gameOver: save from here,
+  // or closing the page on that screen loses the game. Not while "Oye! La
+  // respuesta era correcta" can still change the score: a saved row is final.
+  const dailyFinished = isDailyGame && (gameOver || (phase === "ended" && !lastWrongLetter));
+
   // Capture snapshots for all players when game ends (if not already captured)
   useEffect(() => {
-    if (!gameOver) return;
+    if (!gameOver && !dailyFinished) return;
     
     const currentSession = sessionRef.current;
     const states = playerStatesRef.current;
@@ -2818,11 +2824,11 @@ export default function App() {
         );
       }, delay);
     }
-  }, [gameOver, capturePlayerSnapshot, playerSnapshots]);
+  }, [gameOver, dailyFinished, capturePlayerSnapshot, playerSnapshots]);
 
   // Persist daily game result to localStorage once the snapshot is ready
   useEffect(() => {
-    if (!gameOver || !isDailyGame || playerSnapshots.length === 0) return;
+    if (!dailyFinished || playerSnapshots.length === 0) return;
     const snapshot = playerSnapshots[0];
     const gameNo = getDailyGameNo(new Date());
     const reader = new FileReader();
@@ -2842,13 +2848,13 @@ export default function App() {
       }
     };
     reader.readAsDataURL(snapshot.blob);
-  }, [gameOver, isDailyGame, playerSnapshots]);
+  }, [dailyFinished, playerSnapshots]);
 
   // Write the finished game to the history (the account when signed in, this
   // device otherwise). Independent of the snapshot above: the stats should not
   // depend on the camera having produced a photo.
   useEffect(() => {
-    if (!gameOver || !isDailyGame) return;
+    if (!dailyFinished) return;
     const gameNo = getDailyGameNo(new Date());
     if (recordedGamesRef.current.has(gameNo)) return;
     recordedGamesRef.current.add(gameNo);
@@ -2869,7 +2875,7 @@ export default function App() {
       secondsUsed: Math.max(0, Math.round(timeBank - timeLeft)),
       letters: statusByLetter,
     });
-  }, [gameOver, isDailyGame, session, statusByLetter, letters, timeLeft, recordResult]);
+  }, [dailyFinished, session, statusByLetter, letters, timeLeft, recordResult]);
 
   // Slideshow effect when game ends with snapshots
   useEffect(() => {
