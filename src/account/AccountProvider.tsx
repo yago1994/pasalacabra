@@ -75,7 +75,8 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
       setJustSignedOut(false);
       // Also the retry for games whose upload failed while signed in: they were
       // parked on the device and go up on the next sign-in or app open.
-      const migrated = await pushLocalResults(user.id);
+      // Not on staging: test games stay on the device (see recordResult).
+      const migrated = isStagingMode() ? 0 : await pushLocalResults(user.id);
       if (cancelled) return;
       if (migrated > 0) {
         setJustMigrated(migrated);
@@ -106,7 +107,9 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
   const recordResult = useCallback(
     async (draft: NewGameResult) => {
       const result: GameResult = { ...draft, attempt: nextAttempt(results, draft.gameNo) };
-      if (user) {
+      // Staging uses the live database: a test game must not become the
+      // account's first attempt of the day, so it only stays on the device.
+      if (user && !isStagingMode()) {
         const saved = await saveResult(user.id, result);
         if (saved) {
           setCloudResults((prev) => [saved, ...prev]);

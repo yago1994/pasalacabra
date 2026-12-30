@@ -4,11 +4,17 @@
 // an account exists, and what gets pushed up the first time someone signs in.
 // Snapshots (the photo) stay in the older `pasalacabra_daily` key; this store
 // is small on purpose so it never fights the localStorage quota.
+import { isStagingMode } from "../env/getSpeechTokenUrl";
 import type { GameResult } from "./types";
 
-const RESULTS_KEY = "pasalacabra_results";
-/** The pre-accounts key: a single object holding only today's game. */
-const LEGACY_DAILY_KEY = "pasalacabra_daily";
+// Staging is served from the same origin as the live site, so it would read and
+// write the same localStorage: a test game became the day's real first attempt.
+// (AccountProvider keeps staging games out of the account too.)
+const KEY_SUFFIX = isStagingMode() ? "_staging" : "";
+
+const RESULTS_KEY = `pasalacabra_results${KEY_SUFFIX}`;
+/** Today's finished game with its photo. Before accounts, the only record. */
+export const DAILY_STORAGE_KEY = `pasalacabra_daily${KEY_SUFFIX}`;
 const MAX_LOCAL_RESULTS = 60;
 
 function readRaw(): GameResult[] {
@@ -37,7 +43,7 @@ function writeRaw(results: GameResult[]) {
  */
 function migrateLegacyDaily(results: GameResult[]): GameResult[] {
   try {
-    const raw = localStorage.getItem(LEGACY_DAILY_KEY);
+    const raw = localStorage.getItem(DAILY_STORAGE_KEY);
     if (!raw) return results;
     const saved = JSON.parse(raw) as {
       gameNo?: number;
