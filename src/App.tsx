@@ -1683,6 +1683,13 @@ export default function App() {
 
     setSttSupported(true);
     recognitionRef.current = r;
+    // A new recognizer starts with its gate closed, and only the end of a question
+    // opens it. Reconnected while already waiting for the answer: open it now, or
+    // the game stays deaf until the next question.
+    if (sttArmedRef.current && phaseRef.current === "playing") {
+      openGateRef.current?.();
+      sttLog("reconnected while listening: gate open");
+    }
 
     // Phrase hints: take effect at the start of the NEXT recognition, so set them before start.
     try {
