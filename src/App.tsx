@@ -162,6 +162,13 @@ const SPEECH_CONNECT_SLOW_MS = 4500;
 const SPEECH_LAG_SLOW_MS = 3000;
 // The player spoke and Azure sent nothing back for this long.
 const SPEECH_NO_RESPONSE_MS = 5000;
+// A game left waiting (on "Empezar", or paused by a dropped connection) kept the
+// mic open and Azure listening for as long as the page stayed open. After this
+// long without a touch, stop. Dev/staging: ?idlestop=<seconds>.
+const IDLE_STOP_MS = (() => {
+  const secs = import.meta.env.DEV || isStagingMode() ? Number(new URLSearchParams(location.search).get("idlestop")) : 0;
+  return secs > 0 ? secs * 1000 : 3 * 60 * 1000;
+})();
 
 type DailyStoredResult = {
   gameNo: number;
@@ -541,6 +548,8 @@ export default function App() {
   // Speech dropped mid-turn: the clock and the questions wait until the
   // recognizer is back and the player taps "Seguir".
   const [micPaused, setMicPaused] = useState<boolean>(false);
+  // Nobody touched a waiting game for IDLE_STOP_MS: the mic is off until they tap.
+  const [micAsleep, setMicAsleep] = useState<boolean>(false);
   // Download of the active set's audio clips (see audioGate).
   const [audioPreload, setAudioPreload] = useState<PregenProgress | null>(null);
   const [audioSlowFor, setAudioSlowFor] = useState<string | null>(null);
@@ -1678,6 +1687,8 @@ export default function App() {
       } catch {
         // ignore
       }
+      // Nobody wants to listen any more: let go of the mic we just opened too.
+      if (!sttDesiredRef.current) stopListening("user");
       return;
     }
 
@@ -1982,7 +1993,7 @@ export default function App() {
   // granted, the speech service is unreachable.
   useEffect(() => {
     if (screen !== "game" || phase !== "idle" || gameOver) return;
-    if (isListening || micFailure || permissionNotice) return;
+    if (isListening || micFailure || permissionNotice || micAsleep) return;
     const t = window.setTimeout(() => {
       void getMediaPermissionState("microphone").then((permission) => {
         failMic(
@@ -1993,7 +2004,47 @@ export default function App() {
       });
     }, 10_000);
     return () => window.clearTimeout(t);
-  }, [screen, phase, gameOver, isListening, micFailure, permissionNotice, failMic]);
+  }, [screen, phase, gameOver, isListening, micFailure, permissionNotice, micAsleep, failMic]);
+
+  // Left waiting: let go of the mic and Azure (see IDLE_STOP_MS). While a turn is
+  // being played the clock ends it, so only the waiting states need this.
+  const gameWaiting = screen === "game" && !gameOver && sttSupported && (phase === "idle" || micPaused);
+  useEffect(() => {
+    if (!gameWaiting) {
+      setMicAsleep(false);
+      return;
+    }
+    if (micAsleep) return;
+    let t = 0;
+    const sleep = () => {
+      sttLog("left waiting: mic off", { afterMs: IDLE_STOP_MS });
+      // A pending retry would turn it back on.
+      if (sttRestartTimerRef.current) window.clearTimeout(sttRestartTimerRef.current);
+      sttRestartTimerRef.current = null;
+      stopListening("user");
+      setMicAsleep(true);
+    };
+    const restart = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(sleep, IDLE_STOP_MS);
+    };
+    restart();
+    window.addEventListener("pointerdown", restart);
+    window.addEventListener("keydown", restart);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("pointerdown", restart);
+      window.removeEventListener("keydown", restart);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameWaiting, micAsleep]);
+
+  // From a tap, so iOS lets the mic and its audio context start again.
+  function wakeMic() {
+    unlockAudioOnce();
+    setMicAsleep(false);
+    retryMic();
+  }
 
   // Speech dropped mid-turn (network, phone call, screen lock): stop the clock
   // and the questions instead of letting the player's time run out while
@@ -4419,7 +4470,17 @@ export default function App() {
             </div>
 
               <div className="controls">
-              {phase === "idle" ? (
+              {micAsleep && gameWaiting ? (
+                  <div className="micStatus micPause" role="status">
+                    <div className="micStatusTitle">😴 La cabra se ha dormido</div>
+                    <div className="micStatusBody">
+                      Llevas un rato sin jugar y hemos apagado el micrófono. Tu partida sigue aquí.
+                    </div>
+                    <button className="btnPrimary micStatusAction" onClick={wakeMic}>
+                      Despertar a la cabra
+                    </button>
+                  </div>
+              ) : phase === "idle" ? (
                   <>
                     <button
                       className="btnPrimary"
