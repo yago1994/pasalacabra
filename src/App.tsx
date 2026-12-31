@@ -861,6 +861,8 @@ export default function App() {
   // Set by a pass: the next question waits for the pasalacabra sound to end, so
   // the two don't overlap (playing over the voice made it sound much quieter).
   const afterPasalacabraRef = useRef<Promise<void> | null>(null);
+  /** Goes up to read the same question again: Pasalacabra with only one letter left. */
+  const [rereads, setRereads] = useState(0);
   const audioUnlockedRef = useRef<boolean>(false);
 
   function getAudioCtx() {
@@ -2609,13 +2611,16 @@ export default function App() {
       speakCurrentQuestionThenListen();
       return;
     }
+    let stale = false;
     void afterPasalacabra.then(() => {
-      // Still on this letter and still playing (no pass, timeout or handoff meanwhile)?
-      if (phaseRef.current !== "playing" || lastSpokenKeyRef.current !== key) return;
-      speakCurrentQuestionThenListen();
+      // Another pass, a timeout or a handoff meanwhile?
+      if (!stale) speakCurrentQuestionThenListen();
     });
+    return () => {
+      stale = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, currentLetter, activePlayerId, activeSetId]);
+  }, [phase, currentLetter, activePlayerId, activeSetId, rereads]);
 
   // Track when lastWrongLetter was set (to know when "next question" has started)
   const lastWrongLetterSetAtRef = useRef<number>(0);
@@ -3706,17 +3711,24 @@ export default function App() {
       ? Promise.race([pasalacabraDone, new Promise<void>((r) => window.setTimeout(r, 2000))])
       : null;
 
-    setStatusByLetter((prev) => {
-      const next = { ...prev };
-      const st = next[letter];
-      if (st === "current" || st === "pending") next[letter] = "passed";
-      // passed stays passed
-      return next;
-    });
-
     // Move to next unresolved so the next turn starts there.
     const nextIdx = nextUnresolvedIndex(letters, { ...status, [letter]: "passed" }, idx);
     if (nextIdx !== -1) setCurrentIndex(nextIdx);
+
+    if (shouldContinuePlaying && nextIdx === idx) {
+      // The only one left: it stays current, and since the letter doesn't
+      // change, the auto-read effect has to be told to read it again.
+      lastSpokenKeyRef.current = null;
+      setRereads((n) => n + 1);
+    } else {
+      setStatusByLetter((prev) => {
+        const next = { ...prev };
+        const st = next[letter];
+        if (st === "current" || st === "pending") next[letter] = "passed";
+        // passed stays passed
+        return next;
+      });
+    }
     
     // Single player or last player standing: just skip to next question
     if (shouldContinuePlaying) {
