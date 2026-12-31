@@ -1,0 +1,167 @@
+{
+  "id": "set-2027-01-01",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Vegetable with a tender heart beneath layers of edible bracts.",
+      "answer": "artichoke"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Soft baseball hit made without swinging the bat.",
+      "answer": "bunt"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Firm cheese named for a village in Somerset.",
+      "answer": "cheddar"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "French Impressionist famous for his paintings of ballet dancers.",
+      "answer": "Degas"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Fencing weapon for which the entire body is a target.",
+      "answer": "epee",
+      "alt": [
+        "épée"
+      ]
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Italian egg dish cooked flat rather than folded.",
+      "answer": "frittata"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Sport where a bogey means one over par.",
+      "answer": "golf"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Track obstacles negotiated in the 110-metre race.",
+      "answer": "hurdles"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "French Neoclassical painter of La Grande Odalisque.",
+      "answer": "Ingres"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Fruit preserve made by boiling crushed fruit with sugar.",
+      "answer": "jam"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "Slalom racing craft propelled with a double-bladed paddle.",
+      "answer": "kayak"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Team sport played with sticks tipped with netted pockets.",
+      "answer": "lacrosse"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Road race covering exactly 42.195 kilometres.",
+      "answer": "marathon"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Spice traditionally grated over a glass of eggnog.",
+      "answer": "nutmeg"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Japanese rice ball often wrapped in seaweed.",
+      "answer": "onigiri"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Spanish artist who painted the antiwar masterpiece Guernica.",
+      "answer": "Picasso"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Fast competitive ballroom dance derived from the foxtrot.",
+      "answer": "quickstep"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Italian rice dish made creamy by gradually adding stock.",
+      "answer": "risotto"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Pork ribs cut from the belly rather than the loin.",
+      "answer": "spareribs"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Racket sport in which zero is called love.",
+      "answer": "tennis"
+    },
+    {
+      "letter": "U",
+      "mode": "contains",
+      "question": "Japanese dish defined by its use of vinegared rice.",
+      "answer": "sushi"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "French mother sauce made from white stock thickened with roux.",
+      "answer": "velouté",
+      "alt": [
+        "veloute"
+      ]
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "Grand Slam tennis tournament held at the All England Club.",
+      "answer": "Wimbledon"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Edible seed also known by the name linseed.",
+      "answer": "flaxseed"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Japanese breadmaking method using boiling water poured over flour.",
+      "answer": "yudane"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Kitchen tool that removes thin strips of citrus peel.",
+      "answer": "zester"
+    }
+  ]
+}
