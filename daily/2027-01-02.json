@@ -1,0 +1,161 @@
+{
+  "id": "set-2027-01-02",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Greek capital overlooked by the ruins of the Parthenon.",
+      "answer": "Athens"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "Spanish city home to the Sagrada Família basilica.",
+      "answer": "Barcelona"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Country whose Adriatic coastline includes the city of Dubrovnik.",
+      "answer": "Croatia"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "River that flows through Vienna before reaching the Black Sea.",
+      "answer": "Danube"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Wired local networking technology standardized as IEEE 802.3.",
+      "answer": "Ethernet"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Book format made by folding each sheet once.",
+      "answer": "Folio"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "British territory on a peninsula bordering southern Spain.",
+      "answer": "Gibraltar"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Shakespearean prince who says “To be or not to be.”",
+      "answer": "Hamlet"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Private network for sharing information within an organization.",
+      "answer": "Intranet"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Programming language used to build the original version of Minecraft.",
+      "answer": "Java"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "State where Dorothy lives before traveling to Oz.",
+      "answer": "Kansas"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "City where the River Thames flows beneath Tower Bridge.",
+      "answer": "London"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Unit of digital storage equal to one million bytes.",
+      "answer": "Megabyte"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Person who tells the story in a novel.",
+      "answer": "Narrator"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Sultanate occupying the southeastern corner of the Arabian Peninsula.",
+      "answer": "Oman"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "Book bound in a flexible cover made of cardstock.",
+      "answer": "Paperback"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "Canadian province whose largest city is Montreal.",
+      "answer": "Quebec"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Country spanning eastern Europe and northern Asia, largest by area.",
+      "answer": "Russia"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Verse form rotating six line-ending words across six stanzas.",
+      "answer": "Sestina"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Norwegian city where medieval pilgrims visited Nidaros Cathedral.",
+      "answer": "Trondheim"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "To transfer a file from your device to a server.",
+      "answer": "Upload"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Italian city where Romeo first meets Juliet.",
+      "answer": "Verona"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "English novelist who wrote To the Lighthouse.",
+      "answer": "Woolf"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Rules governing how statements are formed in a programming language.",
+      "answer": "Syntax"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Chinese province whose capital is the city of Kunming.",
+      "answer": "Yunnan"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Capital of the Swiss canton of Valais.",
+      "answer": "Zion"
+    }
+  ]
+}
