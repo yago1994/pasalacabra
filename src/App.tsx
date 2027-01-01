@@ -52,7 +52,8 @@ import FakeSttPanel from "./components/FakeSttPanel";
 import { FAKE_STT } from "./speech/fakeRecognizer";
 import { getStagingSeconds } from "./env/stagingTime";
 import { SINGLE_AUDIO } from "./platform/audioMode";
-import { MIC_CONSTRAINTS, RAW_MIC } from "./platform/micMode";
+import { MIC_CONSTRAINTS, RAW_MIC, ROOM_GATE } from "./platform/micMode";
+import { createRoomGate } from "./speech/roomGate";
 import { deviceVoiceVolume, gameOutput } from "./platform/volume";
 import { isAnswerCorrect, normalizeForCompare, removeDiacritics } from "./lib/answerMatch";
 import {
@@ -598,6 +599,8 @@ export default function App() {
   // Push-stream gating: control what audio reaches Azure during TTS
   const openGateRef = useRef<null | (() => void)>(null);
   const closeGateRef = useRef<null | (() => void)>(null);
+  // Tells the players from the room (a TV); reset for each game, kept across reconnects.
+  const [roomGate] = useState(() => (ROOM_GATE ? createRoomGate() : null));
   const resumeAudioContextRef = useRef<null | (() => Promise<void>)>(null);
   function sttLog(...args: unknown[]) {
     if (!DEBUG_STT) return;
@@ -1156,6 +1159,7 @@ export default function App() {
   // Keep latest values for async STT callbacks (avoid stale closures).
   useEffect(() => {
     activePlayerIdRef.current = activePlayerId;
+    roomGate?.setPlayer(activePlayerId ?? "");
     activeSetIdRef.current = activeSetId;
     currentLetterRef.current = currentLetter;
     currentIndexRef.current = currentIndex;
@@ -1163,7 +1167,7 @@ export default function App() {
     statusByLetterRef.current = statusByLetter;
     sessionRef.current = session;
     playerStatesRef.current = playerStates;
-  }, [activePlayerId, activeSetId, currentLetter, currentIndex, currentQA, statusByLetter, session, playerStates]);
+  }, [activePlayerId, activeSetId, currentLetter, currentIndex, currentQA, statusByLetter, session, playerStates, roomGate]);
 
   // The set's pre-generated audio (scripts/generate_audio.mjs), when there is some.
   // All of it downloads before Empezar (see audioGate below).
@@ -1643,6 +1647,7 @@ export default function App() {
       const bundle = await createAzureRecognizer({
         existingStream: azureMicStreamRef.current ?? undefined,
         audioContext: SINGLE_AUDIO ? micCtxRef.current ?? undefined : undefined,
+        roomGate: roomGate ?? undefined,
       });
       r = bundle.recognizer;
 
@@ -1776,6 +1781,7 @@ export default function App() {
         userEditedAnswerRef.current = false;
         setAnswerText("");
         sttLog("-> triggering PASALACABRA (interim)");
+        roomGate?.confirmVoice();
         handlePasalacabra();
         return;
       }
@@ -1853,6 +1859,7 @@ export default function App() {
         userEditedAnswerRef.current = false;
         setAnswerText("");
         sttLog("-> triggering PASALACABRA");
+        roomGate?.confirmVoice();
         handlePasalacabra();
         return;
       }
@@ -1966,13 +1973,22 @@ export default function App() {
     sttArmedRef.current = false;
     // A raw mic hears the feedback the game is about to play. Listening again
     // always goes through openGate.
-    if (RAW_MIC) closeGateRef.current?.();
+    if (RAW_MIC || ROOM_GATE) closeGateRef.current?.();
+    // On the first "Empezar" screen there's only the room to hear: keep measuring it.
+    if (phaseRef.current === "playing") restRoomGate();
     sttPostFlushRef.current = false;
     sttBellPendingRef.current = false;
     if (sttAutoSubmitTimerRef.current) window.clearTimeout(sttAutoSubmitTimerRef.current);
     sttAutoSubmitTimerRef.current = null;
     if (sttInterimAutoSubmitTimerRef.current) window.clearTimeout(sttInterimAutoSubmitTimerRef.current);
     sttInterimAutoSubmitTimerRef.current = null;
+  }
+
+  /** The game is about to make sound, which the room gate mustn't take for the room. */
+  function restRoomGate() {
+    if (!roomGate) return;
+    sttLog("room gate", roomGate.describe());
+    roomGate.rest();
   }
 
   // "Reintentar" next to Empezar: start the mic again without reloading.
@@ -3471,6 +3487,7 @@ export default function App() {
       // Use generic hints; they'll be updated when the first question starts.
       const genericHints = ["pasalacabra", "pasapalabra", "pasa", "cabra"];
       sttArmedRef.current = false; // Don't process results yet
+      roomGate?.reset();
       ensureListeningForQuestion(genericHints);
     };
 
@@ -3565,6 +3582,7 @@ export default function App() {
       // Use generic hints; they'll be updated when the first question starts.
       const genericHints = ["pasalacabra", "pasapalabra", "pasa", "cabra"];
       sttArmedRef.current = false; // Don't process results yet
+      roomGate?.reset();
       ensureListeningForQuestion(genericHints);
     };
 
@@ -3695,6 +3713,7 @@ export default function App() {
     if (shouldContinuePlaying) {
       disarmListening();
     } else {
+      restRoomGate();
       stopListening("user");
     }
     stopSpeaking();
@@ -4011,6 +4030,8 @@ export default function App() {
     
     // markCorrect/markWrong will handle disarming the mic
     if (isAnswerCorrect(spoken, expectedAnswer)) {
+      // Heard, not typed: a TV doesn't know the answer, so that was the player.
+      if (spokenOverride !== undefined) roomGate?.confirmVoice();
       markCorrect();
     } else {
       markWrong();

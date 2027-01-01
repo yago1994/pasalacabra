@@ -12,6 +12,7 @@
 import * as sdk from "microsoft-cognitiveservices-speech-sdk";
 import { MIC_CONSTRAINTS, RAW_MIC } from "../platform/micMode";
 import { createMicBoost } from "./micBoost";
+import type { RoomGate } from "./roomGate";
 
 // Azure Speech SDK expects 16kHz mono 16-bit PCM
 const AZURE_SAMPLE_RATE = 16000;
@@ -25,6 +26,10 @@ const DEFAULT_HANGOVER_MS = 300;
 // Without echo cancellation the mic still hears the end of the question (output
 // delay, plus the room) when the gate opens: skip that much.
 const RAW_MIC_ECHO_TAIL_MS = 150;
+
+// The room gate opens a moment into a word, and words often start softly: it
+// then sends this much of what came just before.
+const PRE_ROLL_MS = 300;
 
 export interface PushAudioStreamManagerOptions {
   /** Volume threshold in dBFS. Audio below this is treated as silence. Default: -45 */
@@ -42,6 +47,11 @@ export interface PushAudioStreamManagerOptions {
    * must not cut off the question playing through it.
    */
   audioContext?: AudioContext;
+  /**
+   * Decides what is the player and what is the room, instead of volumeThresholdDb
+   * and hangoverMs. Owned by the caller: it outlives this manager.
+   */
+  roomGate?: RoomGate;
 }
 
 /** What the capture pipeline is actually doing, for spotting a mic that "listens" but hears nothing. */
@@ -156,6 +166,7 @@ export async function createPushAudioStreamManager(
     debug = false,
     existingStream,
     audioContext: sharedContext,
+    roomGate,
   } = options;
 
   const log = (...args: unknown[]) => {
@@ -166,6 +177,7 @@ export async function createPushAudioStreamManager(
   let gateOpen = false;
   let gateOpenedAt = 0;
   const boost = RAW_MIC ? createMicBoost() : null;
+  let preRoll: Float32Array[] = []; // held back by the room gate, at Azure's rate
   let currentDb = -100;
   let lastAboveThresholdAt = 0;
   let closed = false;
@@ -286,6 +298,11 @@ export async function createPushAudioStreamManager(
       loudEnough = heard.send;
       isVoice = heard.voice;
       if (hearing) samples = boost.apply(samples, sampleRate);
+    } else if (roomGate) {
+      const heard = roomGate.process(samples, sampleRate);
+      frameDb = heard.db;
+      loudEnough = heard.send;
+      isVoice = heard.voice;
     }
     lastFrameAt = frameAt;
     if (frameDb > DIGITAL_SILENCE_DB) lastSoundAt = frameAt;
@@ -312,9 +329,24 @@ export async function createPushAudioStreamManager(
         shouldSendRealAudio = true;
       } else {
         // Hangover: keep sending audio for a bit after volume drops
-        if (now - lastAboveThresholdAt < hangoverMs) {
+        // (the room gate has its own, already counted in loudEnough)
+        if (!roomGate && now - lastAboveThresholdAt < hangoverMs) {
           shouldSendRealAudio = true;
         }
+      }
+    }
+
+    if (roomGate && hearing) {
+      if (shouldSendRealAudio) {
+        for (const block of preRoll) {
+          pushedSamples += block.length;
+          pushStream.write(floatTo16BitPCM(block));
+        }
+        preRoll = [];
+      } else {
+        preRoll.push(resampled);
+        let held = preRoll.reduce((sum, block) => sum + block.length, 0);
+        while (held > (PRE_ROLL_MS / 1000) * AZURE_SAMPLE_RATE && preRoll.length > 1) held -= preRoll.shift()!.length;
       }
     }
 
@@ -465,6 +497,8 @@ export async function createPushAudioStreamManager(
         gateOpen = true;
         gateOpenedAt = Date.now();
         boost?.reset();
+        preRoll = [];
+        roomGate?.listen();
         lastAboveThresholdAt = Date.now(); // Prevent immediate silence due to hangover
       }
     },

@@ -4,6 +4,7 @@ import { getAzureAuth } from "./speechazure";
 import { SpeechServiceError } from "../platform/micDiagnostics";
 import { FAKE_STT, createFakeRecognizer } from "./fakeRecognizer";
 import { createPushAudioStreamManager, type MicHealth, type PushAudioStreamBundle } from "./PushAudioStreamManager";
+import type { RoomGate } from "./roomGate";
 
 export type AzureRecognizerBundle = {
   recognizer: sdk.SpeechRecognizer;
@@ -40,6 +41,8 @@ export interface CreateAzureRecognizerOptions {
   existingStream?: MediaStream;
   /** Capture in this AudioContext and leave it open on close (single-audio mode) */
   audioContext?: AudioContext;
+  /** Tells the player from the room; replaces the fixed volume threshold */
+  roomGate?: RoomGate;
 }
 
 /**
@@ -80,6 +83,7 @@ export async function createAzureRecognizer(
     debug: options.debug,
     existingStream: options.existingStream,
     audioContext: options.audioContext,
+    roomGate: options.roomGate,
   });
 
   // Create the recognizer with the push stream audio config
