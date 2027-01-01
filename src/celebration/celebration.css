@@ -1,0 +1,111 @@
+.celebration {
+  --ring: min(74vw, 34vh, 380px);
+  position: fixed;
+  z-index: 3500; /* over the falling goats and the results */
+  inset: 0;
+  overflow: hidden;
+  background: var(--letter-default);
+  color: #fff;
+  text-align: center;
+  animation: celebrationIn 0.45s ease-out;
+}
+.celebrationNight,
+.celebrationScene,
+.celebrationPaper,
+.celebrationFlash { position: absolute; inset: 0; width: 100%; height: 100%; }
+.celebrationNight { background: #070a14; transition: opacity 0.45s; }
+.celebrationPaper { pointer-events: none; }
+.celebrationFlash { background: #fff; opacity: 0; pointer-events: none; transition: opacity 0.6s; }
+.celebrationFlash.on { opacity: 1; transition-duration: 0.05s; }
+
+.celebrationRing {
+  position: absolute;
+  top: 16.7vh;
+  left: 50%;
+  width: var(--ring);
+  height: var(--ring);
+  margin-left: calc(var(--ring) / -2);
+}
+.celebrationRing > svg { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.celebrationKing { position: absolute; inset: 0; display: grid; place-items: center; }
+.celebrationVeil { fill: #070a14; transition: opacity 0.45s; }
+.celebrationGoat { transition: opacity 0.45s; }
+.celebrationLetter .bulb { fill: #141b2e; stroke: rgb(255 255 255 / 12%); stroke-width: 2; }
+.celebrationLetter text { font-size: 16px; font-weight: 800; fill: rgb(255 255 255 / 28%); }
+.celebrationLetter.on { transform-box: fill-box; transform-origin: center; animation: celebrationLight 0.45s ease-out; }
+.celebrationLetter.on .bulb { fill: #ffd94a; stroke: #fff4c2; }
+.celebrationLetter.on text { font-size: 17px; font-weight: 900; fill: #4a2c00; }
+
+.celebrationCamera {
+  position: absolute;
+  z-index: 2;
+  inset: 30%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 60px rgb(255 217 74 / 55%);
+  animation: celebrationPop 0.5s ease-out;
+}
+.celebrationCamera svg { width: 50%; fill: none; stroke: #0b0f1a; stroke-width: 4; stroke-linejoin: round; }
+.celebrationFrame { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+.celebration h1 {
+  margin: 0;
+  font: 900 34px/1.12 ui-serif, Georgia, Times, serif;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 14px rgb(16 52 140 / 75%);
+}
+.celebrationWords { position: absolute; top: calc(16.7vh + var(--ring) + 6vh); left: 24px; right: 24px; }
+.celebrationWords h1 { animation: celebrationUp 0.35s ease-out; }
+.celebrationWords h1.pop { animation: celebrationPop 0.5s ease-out; }
+.celebrationDigit { margin-top: 4vh; font-size: min(150px, 18vh); font-weight: 800; line-height: 1; color: #ffd94a; }
+
+.celebrationFinal {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: max(24px, 11vh, env(safe-area-inset-top, 0px) + 72px) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+.celebrationPhoto {
+  flex: none;
+  box-sizing: border-box;
+  width: min(80vw, 37vh, 420px);
+  aspect-ratio: 1;
+  border: 10px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 14px 36px rgb(11 15 26 / 35%);
+  transform: rotate(-2.5deg);
+  animation: celebrationReveal 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.celebrationResult { margin: min(40px, 4.5vh) 0 24px; animation: celebrationUp 0.45s ease-out 0.45s backwards; }
+.celebrationResult p { margin: 14px 0 0; font-size: 19px; line-height: 1.4; text-shadow: 0 2px 14px rgb(16 52 140 / 75%); }
+.celebrationShare {
+  flex: none;
+  width: 100%;
+  max-width: 400px;
+  margin-top: auto;
+  padding: 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b0f1a;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 23px;
+  animation: celebrationUp 0.45s ease-out 0.45s backwards;
+}
+.celebrationShare:focus-visible { outline: 3px solid #ffd94a; outline-offset: 3px; }
+.celebration .celebrationClose { top: calc(20px + env(safe-area-inset-top, 0px)); }
+
+@keyframes celebrationIn { from { opacity: 0; } }
+@keyframes celebrationLight { from { transform: scale(0.6); } 45% { transform: scale(1.45); } }
+@keyframes celebrationPop { from { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } }
+@keyframes celebrationUp { from { transform: translateY(16px); opacity: 0; } }
+@keyframes celebrationReveal { from { transform: translateY(-40px) rotate(7deg) scale(1.25); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .celebration, .celebration * { animation: none !important; transition: none !important; }
+}

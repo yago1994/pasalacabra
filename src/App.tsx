@@ -36,6 +36,7 @@ import { createCanvasRecorder, downloadRecording, shareOrDownloadRecording } fro
 import { initializePendo, setPendoLocation, trackPendoEvent } from "./lib/pendo";
 import { isStagingMode } from "./env/getSpeechTokenUrl";
 import { formatDateLongES, getDailyGameNo } from "./lib/dailyIssue";
+import { wholeRingMessage } from "./lib/shareMessage";
 import PermissionNotice, { type PermissionNoticeMode } from "./components/PermissionNotice";
 import { getMediaPermissionState, isAndroid } from "./platform/androidPermissions";
 import { useAccount } from "./account/context";
@@ -49,6 +50,8 @@ import SignInSheet from "./components/SignInSheet";
 import MicStatus from "./components/MicStatus";
 import VolumeControl from "./components/VolumeControl";
 import FakeSttPanel from "./components/FakeSttPanel";
+import Celebration from "./celebration/Celebration";
+import { downloadCelebrationSounds } from "./celebration/sounds";
 import { FAKE_STT } from "./speech/fakeRecognizer";
 import { getStagingSeconds } from "./env/stagingTime";
 import { SINGLE_AUDIO } from "./platform/audioMode";
@@ -103,6 +106,9 @@ function releaseFrame(frame: HTMLCanvasElement) {
   frame.width = 0;
   frame.height = 0;
 }
+
+/** For the goat under the celebration, which has its own. */
+const noAudio = () => null;
 
 function releaseWrongFaces(all: Map<string, WrongFaces>) {
   for (const faces of all.values()) faces.frames.forEach((f) => releaseFrame(f.frame));
@@ -440,6 +446,8 @@ export default function App() {
 
   // Player snapshots for end-of-game slideshow
   const [playerSnapshots, setPlayerSnapshots] = useState<PlayerSnapshot[]>([]);
+  /** The show for a player who got every letter right, while it's on screen. */
+  const [celebration, setCelebration] = useState<{ playerId: string; playerName: string; index: number } | null>(null);
   const wrongFacesRef = useRef<Map<string, WrongFaces>>(new Map());
   const [slideshowIndex, setSlideshowIndex] = useState<number>(0);
   const [slideshowActive, setSlideshowActive] = useState<boolean>(false);
@@ -1414,6 +1422,8 @@ export default function App() {
       };
 
       setPlayerSnapshots((prev) => {
+        // The celebration's photo got here first: keep that one.
+        if (prev.some((s) => s.playerId === playerId)) return prev;
         console.log(`Adding snapshot for ${playerName}, total will be:`, prev.length + 1);
         return [...prev, snapshot];
       });
@@ -2771,6 +2781,12 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeLeft, phase, capturePlayerSnapshot]);
 
+  // A whole ring is within reach: have the celebration's sounds ready.
+  const nearWholeRing = letters.filter((l) => statusByLetter[l] === "correct").length >= letters.length - 3;
+  useEffect(() => {
+    if (nearWholeRing) downloadCelebrationSounds();
+  }, [nearWholeRing]);
+
   // Confetti goats when game ends
   useEffect(() => {
     if (!gameOver) {
@@ -3053,25 +3069,36 @@ export default function App() {
     );
   }
 
-  // Single player snapshot sharing - directly share the image without video recording
-  async function shareSingleSnapshot() {
-    if (playerSnapshots.length === 0) return;
-    
-    const snapshot = playerSnapshots[0];
+  /** What goes with a shared photo; getting every letter right has its own message. */
+  function shareTextFor(snapshot: PlayerSnapshot) {
+    if (snapshot.correctCount === letters.length) {
+      const today = new Date();
+      const timeBank = session ? getTimeFromDifficulty(session.difficulty) : 0;
+      return wholeRingMessage({
+        letterCount: letters.length,
+        secondsUsed: Math.max(0, Math.round(timeBank - timeLeft)),
+        daily: isDailyGame ? { gameNo: getDailyGameNo(today), date: today } : undefined,
+      });
+    }
     let missingCount = 0;
     for (const letter of letters) {
       const status = snapshot.statusByLetter[letter];
       if (status !== "correct" && status !== "wrong") missingCount++;
     }
-    const shareText = `Mira mi puntuación!\n🟢 ${snapshot.correctCount} · 🔴 ${snapshot.wrongCount} · 🔵 ${missingCount}\nJuega y comparte la tuya en https://pasalacabra.com`;
-    const filename = `pasalacabra-${crypto.randomUUID()}.webp`;
-    const file = new File([snapshot.blob], filename, { type: "image/webp" });
+    return `Mira mi puntuación!\n🟢 ${snapshot.correctCount} · 🔴 ${snapshot.wrongCount} · 🔵 ${missingCount}\nJuega y comparte la tuya en https://pasalacabra.com`;
+  }
+
+  // Share one player's photo directly, without video recording
+  async function shareSnapshot(snapshot: PlayerSnapshot | undefined) {
+    if (!snapshot) return;
+    const filename = snapshotFilename(snapshot);
+    const file = new File([snapshot.blob], filename, { type: snapshot.blob.type });
 
     if (navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({
           title: "Pasalacabra",
-          text: shareText,
+          text: shareTextFor(snapshot),
           files: [file],
         });
         return;
@@ -3082,17 +3109,18 @@ export default function App() {
     }
 
     // Fallback: download the image
-    downloadSingleSnapshot();
+    downloadSnapshot(snapshot);
   }
 
-  function downloadSingleSnapshot() {
-    if (playerSnapshots.length === 0) return;
-    
-    const snapshot = playerSnapshots[0];
-    const url = snapshot.blobUrl;
+  function snapshotFilename(snapshot: PlayerSnapshot) {
+    const ext = snapshot.blob.type === "image/jpeg" ? "jpg" : snapshot.blob.type === "image/png" ? "png" : "webp";
+    return `pasalacabra-${crypto.randomUUID()}.${ext}`;
+  }
+
+  function downloadSnapshot(snapshot: PlayerSnapshot) {
     const a = document.createElement("a");
-    a.href = url;
-    a.download = `pasalacabra-${crypto.randomUUID()}.webp`;
+    a.href = snapshot.blobUrl;
+    a.download = snapshotFilename(snapshot);
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -3656,6 +3684,44 @@ export default function App() {
     setTurnMessage(message);
   }
 
+  /** Every letter has been answered: with all of them right, the celebration goes first. */
+  function finishRing(status: Record<Letter, LetterStatus>, lastIndex: number) {
+    const players = sessionRef.current?.players ?? [];
+    const at = players.findIndex((p) => p.id === activePlayerIdRef.current);
+    if (at !== -1 && letters.every((l) => status[l] === "correct")) {
+      setCelebration({
+        playerId: players[at].id,
+        playerName: players[at].name || `Jugador ${at + 1}`,
+        index: lastIndex,
+      });
+    }
+    endTurn("🎉 ¡Increíble! Has acabado toda la rueda, la cabra está muy impresionada 🐐.");
+  }
+
+  /** The winner's photo takes the place of the one from the game: it's the one to share and to save. */
+  function keepWinnerPhoto(blob: Blob) {
+    if (!celebration) return;
+    const { playerId, playerName } = celebration;
+    const photo: PlayerSnapshot = {
+      playerId,
+      playerName,
+      blob,
+      blobUrl: URL.createObjectURL(blob),
+      statusByLetter: { ...statusByLetterRef.current },
+      correctCount: letters.length,
+      wrongCount: 0,
+    };
+    setPlayerSnapshots((prev) =>
+      prev.some((s) => s.playerId === playerId) ? prev.map((s) => (s.playerId === playerId ? photo : s)) : [...prev, photo]
+    );
+  }
+
+  /** Goes on as "Siguiente" does: the next player, or the results. */
+  function closeCelebration() {
+    setCelebration(null);
+    startNextPlayerTurn();
+  }
+
   function startNextPlayerTurn() {
     // Handoff: advance to next player and automatically start their turn.
     setTurnMessage("");
@@ -3802,12 +3868,12 @@ export default function App() {
           if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
           feedbackTimerRef.current = window.setTimeout(() => {
             if (!anyUnresolved(statusAfter, letters)) {
-              endTurn("🎉 ¡Increíble! Has acabado toda la rueda, las cabras están muy impresionadas 🐐.");
+              finishRing(statusAfter, idx);
               return;
             }
             const nextIdx = nextUnresolvedIndex(letters, statusAfter, idx);
             if (nextIdx === -1) {
-              endTurn("🎉 ¡Increíble! Has acabado toda la rueda, las cabras están muy impresionadas 🐐.");
+              finishRing(statusAfter, idx);
               return;
             }
             setCurrentIndex(nextIdx);
@@ -4002,7 +4068,7 @@ export default function App() {
       // Check if there are more questions to answer
       if (!anyUnresolved(statusAfter, letters)) {
         // No more questions - end the turn
-        endTurn("🎉 ¡Increíble! Has acabado toda la rueda, las cabras están muy impresionadas 🐐.");
+        finishRing(statusAfter, wrongLetterIdx);
         return;
       }
       
@@ -4010,7 +4076,7 @@ export default function App() {
       const nextIdx = nextUnresolvedIndex(letters, statusAfter, wrongLetterIdx);
       if (nextIdx === -1) {
         // No next question found - end the turn
-        endTurn("🎉 ¡Increíble! Has acabado toda la rueda, las cabras están muy impresionadas 🐐.");
+        finishRing(statusAfter, wrongLetterIdx);
         return;
       }
       
@@ -4072,6 +4138,19 @@ export default function App() {
           aria-hidden="true"
         />
       ))}
+
+      {celebration ? (
+        <Celebration
+          letters={letters}
+          index={celebration.index}
+          cameraRef={videoRef}
+          getAudioCtx={peekAudioCtx}
+          footer={{ dateText: formatDateLongES(new Date()), numberText: `No. ${getDailyGameNo(new Date())}` }}
+          onPhoto={keepWinnerPhoto}
+          onShare={() => void shareSnapshot(playerSnapshots.find((s) => s.playerId === celebration.playerId))}
+          onClose={closeCelebration}
+        />
+      ) : null}
 
       {/* Snapshot slideshow overlay when game ends */}
       {slideshowActive && playerSnapshots.length > 0 && (() => {
@@ -4153,7 +4232,7 @@ export default function App() {
               {/* Single player: share/download snapshot image directly (no video recording) */}
               {session && session.players.length === 1 ? (
                 <>
-                  <button className="slideshowShareBtn" onClick={shareSingleSnapshot}>
+                  <button className="slideshowShareBtn" onClick={() => void shareSnapshot(playerSnapshots[0])}>
                     📤 Compartir
                   </button>
                   <button
@@ -4504,7 +4583,7 @@ export default function App() {
                 phase={phase}
                 gameOver={gameOver}
                 timeLeft={timeLeft}
-                getAudioCtx={peekAudioCtx}
+                getAudioCtx={celebration ? noAudio : peekAudioCtx}
               />
             </div>
 

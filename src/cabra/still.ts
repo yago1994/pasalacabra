@@ -75,32 +75,30 @@ export function stillDataUrl(pose = "happy") {
   return u;
 }
 
-let snapshotImg: HTMLImageElement | null = null;
-let snapshotCanvas: HTMLCanvasElement | null = null;
-let snapshotOk = false;
+const rasters = new Map<string, HTMLCanvasElement | null>();
 /**
  * The goat for canvas snapshots, rasterised ahead of time so drawing stays synchronous.
  * Returns null until it is ready, or if this browser would taint the snapshot canvas with it
  * (callers fall back to the emoji).
  */
-export function snapshotGoat(): CanvasImageSource | null {
+export function snapshotGoat(pose = "happy"): CanvasImageSource | null {
   if (typeof document === "undefined") return null;
-  if (!snapshotImg) {
-    snapshotImg = new Image();
-    snapshotImg.onload = () => {
+  if (!rasters.has(pose)) {
+    rasters.set(pose, null);
+    const img = new Image();
+    img.onload = () => {
       try {
         const c = document.createElement("canvas");
         c.width = 256;
         c.height = 264;
-        c.getContext("2d")!.drawImage(snapshotImg!, 0, 0, 256, 264);
+        c.getContext("2d")!.drawImage(img, 0, 0, 256, 264);
         c.toDataURL(); // throws if the SVG tainted the canvas
-        snapshotCanvas = c;
-        snapshotOk = true;
+        rasters.set(pose, c);
       } catch {
-        snapshotOk = false;
+        // stays null
       }
     };
-    snapshotImg.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(stillSvgString("happy"));
+    img.src = stillDataUrl(pose);
   }
-  return snapshotOk ? snapshotCanvas : null;
+  return rasters.get(pose) ?? null;
 }

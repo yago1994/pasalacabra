@@ -1,3 +1,4 @@
+import { letterAngle } from "./cabra/engine";
 import { snapshotGoat } from "./cabra/still";
 // src/game/snapshotComposer.ts
 
@@ -204,6 +205,84 @@ export async function captureSnapshotWithRing(
 
   const blob = await canvasToBlob(canvas, mime, quality);
   return blob;
+}
+
+/** The ring is drawn 20% smaller in pictures than in the game, to leave room around it. */
+export const PHOTO_RING_SCALE = 0.8;
+
+export type WinnerPhotoOptions = {
+  letters: readonly string[];
+  /** The letter the crowned goat stands on. */
+  goatIndex: number;
+  /** A square camera frame (grabVideoFrame); null puts the goat in the middle instead. */
+  face: HTMLCanvasElement | null;
+  /** What was falling when the picture was taken; drawn over everything. */
+  confetti: HTMLCanvasElement | null;
+  footer?: SnapshotOptions["footer"];
+};
+
+/** The picture of a completed ring: every letter lit in gold, and the confetti of the moment. */
+export async function composeWinnerPhoto({ letters, goatIndex, face, confetti, footer }: WinnerPhotoOptions): Promise<Blob> {
+  const size = 800, mid = size / 2, u = (size / 400) * PHOTO_RING_SCALE; // u: one unit of the game's ring
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("2D canvas not available");
+
+  ctx.fillStyle = "#4f8dff";
+  ctx.fillRect(0, 0, size, size);
+  const king = snapshotGoat("king");
+  if (face) drawCircularVideo(ctx, face, mid, mid, 178 * u);
+  else {
+    ctx.fillStyle = "rgba(11,15,26,0.28)";
+    ctx.beginPath();
+    ctx.arc(mid, mid, 178 * u, 0, Math.PI * 2);
+    ctx.fill();
+    const h = 200 * u;
+    if (king) ctx.drawImage(king, mid - (h * 64) / 66 / 2, mid - h / 2, (h * 64) / 66, h);
+  }
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const at = (i: number, r: number) => {
+    const a = letterAngle(i, letters.length);
+    return [mid + r * u * Math.cos(a), mid + r * u * Math.sin(a)] as const;
+  };
+  letters.forEach((letter, i) => {
+    const [x, y] = at(i, 178);
+    const halo = ctx.createRadialGradient(x, y, 12 * u, x, y, 36 * u);
+    halo.addColorStop(0, "rgba(255,217,74,0.75)");
+    halo.addColorStop(1, "rgba(255,217,74,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(x, y, 36 * u, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffd94a";
+    ctx.strokeStyle = "#fff4c2";
+    ctx.lineWidth = 2 * u;
+    ctx.beginPath();
+    ctx.arc(x, y, 19 * u, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#4a2c00";
+    ctx.font = `900 ${17 * u}px system-ui, -apple-system, Segoe UI, Roboto`;
+    ctx.fillText(letter, x, y);
+  });
+  if (face && king) {
+    // standing on its letter, hooves on the edge (STILL_VIEWBOX is 64 × 66, hooves 4 from the bottom)
+    const [x, y] = at(goatIndex, 178 + 19);
+    const h = 64 * u, w = (h * 64) / 66;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(letterAngle(goatIndex, letters.length) + Math.PI / 2);
+    ctx.drawImage(king, -w * (30 / 64), -h * (62 / 66), w, h);
+    ctx.restore();
+  }
+  if (confetti) ctx.drawImage(confetti, 0, 0, size, size);
+  ctx.shadowColor = "rgba(16,52,140,0.75)";
+  ctx.shadowBlur = 12;
+  drawSnapshotFooter(ctx, size, size, footer);
+  return canvasToBlob(canvas, "image/jpeg", 0.92);
 }
 
 function drawSnapshotFooter(
