@@ -1,36 +1,5 @@
 [
   {
-    "date": "2026-10-31",
-    "answers": [
-      "anther",
-      "bindi",
-      "chupacabra",
-      "diwali",
-      "eisteddfod",
-      "fable",
-      "gaelic",
-      "hanbok",
-      "igloo",
-      "juniper",
-      "kimono",
-      "lotus",
-      "mandala",
-      "nectar",
-      "origami",
-      "pollen",
-      "qipao",
-      "raga",
-      "sari",
-      "totem",
-      "ureter",
-      "venom",
-      "wampum",
-      "xanthophyll",
-      "yoga",
-      "zen"
-    ]
-  },
-  {
     "date": "2026-11-01",
     "answers": [
       "Agincourt",
@@ -1857,6 +1826,37 @@
       "Syntax",
       "Yunnan",
       "Zion"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "answers": [
+      "alliteration",
+      "Beethoven",
+      "crescendo",
+      "dialogue",
+      "encore",
+      "Ferrante",
+      "gospel",
+      "Heathcliff",
+      "imagery",
+      "Juliet",
+      "Keats",
+      "libretto",
+      "Mozart",
+      "novel",
+      "orchestra",
+      "Plath",
+      "quadrille",
+      "rhyme",
+      "Scheherazade",
+      "tenor",
+      "underscore",
+      "verse",
+      "Wodehouse",
+      "alexandrine",
+      "yokai",
+      "zeugma"
     ]
   }
 ]

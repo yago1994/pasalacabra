@@ -1,0 +1,161 @@
+{
+  "id": "set-2027-01-03",
+  "questions": [
+    {
+      "letter": "A",
+      "mode": "starts",
+      "question": "Repetition of initial consonant sounds in nearby words.",
+      "answer": "alliteration"
+    },
+    {
+      "letter": "B",
+      "mode": "starts",
+      "question": "German composer whose Ninth Symphony includes Ode to Joy.",
+      "answer": "Beethoven"
+    },
+    {
+      "letter": "C",
+      "mode": "starts",
+      "question": "Gradual increase in loudness during a musical passage.",
+      "answer": "crescendo"
+    },
+    {
+      "letter": "D",
+      "mode": "starts",
+      "question": "Spoken exchange between characters in a written work.",
+      "answer": "dialogue"
+    },
+    {
+      "letter": "E",
+      "mode": "starts",
+      "question": "Extra performance given in response to audience applause.",
+      "answer": "encore"
+    },
+    {
+      "letter": "F",
+      "mode": "starts",
+      "question": "Italian novelist who wrote My Brilliant Friend.",
+      "answer": "Ferrante"
+    },
+    {
+      "letter": "G",
+      "mode": "starts",
+      "question": "Genre of Christian music rooted in Black American worship.",
+      "answer": "gospel"
+    },
+    {
+      "letter": "H",
+      "mode": "starts",
+      "question": "Brooding foundling raised alongside Catherine Earnshaw.",
+      "answer": "Heathcliff"
+    },
+    {
+      "letter": "I",
+      "mode": "starts",
+      "question": "Descriptive language that appeals directly to the senses.",
+      "answer": "imagery"
+    },
+    {
+      "letter": "J",
+      "mode": "starts",
+      "question": "Romeo’s lover in Shakespeare’s tragedy about two feuding families.",
+      "answer": "Juliet"
+    },
+    {
+      "letter": "K",
+      "mode": "starts",
+      "question": "English Romantic poet who wrote the narrative poem Lamia.",
+      "answer": "Keats"
+    },
+    {
+      "letter": "L",
+      "mode": "starts",
+      "question": "Written text that a composer sets for an opera.",
+      "answer": "libretto"
+    },
+    {
+      "letter": "M",
+      "mode": "starts",
+      "question": "Austrian composer of The Magic Flute.",
+      "answer": "Mozart"
+    },
+    {
+      "letter": "N",
+      "mode": "starts",
+      "question": "Book-length fictional narrative usually written in prose.",
+      "answer": "novel"
+    },
+    {
+      "letter": "O",
+      "mode": "starts",
+      "question": "Large musical ensemble with strings, woodwinds, brass, and percussion.",
+      "answer": "orchestra"
+    },
+    {
+      "letter": "P",
+      "mode": "starts",
+      "question": "American poet who wrote The Bell Jar.",
+      "answer": "Plath"
+    },
+    {
+      "letter": "Q",
+      "mode": "starts",
+      "question": "French square dance traditionally performed by four couples.",
+      "answer": "quadrille"
+    },
+    {
+      "letter": "R",
+      "mode": "starts",
+      "question": "Match between the ending sounds of two words.",
+      "answer": "rhyme"
+    },
+    {
+      "letter": "S",
+      "mode": "starts",
+      "question": "Storyteller who postpones her execution by entertaining King Shahryar.",
+      "answer": "Scheherazade"
+    },
+    {
+      "letter": "T",
+      "mode": "starts",
+      "question": "Highest standard male voice in a four-part choir.",
+      "answer": "tenor"
+    },
+    {
+      "letter": "U",
+      "mode": "starts",
+      "question": "Background music written to accompany a film scene.",
+      "answer": "underscore"
+    },
+    {
+      "letter": "V",
+      "mode": "starts",
+      "question": "Literary term for writing arranged in metrical lines.",
+      "answer": "verse"
+    },
+    {
+      "letter": "W",
+      "mode": "starts",
+      "question": "English humorist who created the valet Jeeves.",
+      "answer": "Wodehouse"
+    },
+    {
+      "letter": "X",
+      "mode": "contains",
+      "question": "Verse line of twelve syllables in classical French poetry.",
+      "answer": "alexandrine"
+    },
+    {
+      "letter": "Y",
+      "mode": "starts",
+      "question": "Japanese folkloric beings such as kappa and tengu.",
+      "answer": "yokai"
+    },
+    {
+      "letter": "Z",
+      "mode": "starts",
+      "question": "Figure linking two words through different senses of one verb.",
+      "answer": "zeugma"
+    }
+  ]
+}
